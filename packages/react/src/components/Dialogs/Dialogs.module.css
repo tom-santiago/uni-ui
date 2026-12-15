@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Dialogs — Material Design 3
+   Scrim + caixa centralizada (basic) ou tela cheia (fullscreen).
+   ========================================================================== */
+
+.container {
+  position: fixed;
+  inset: 0;
+  /* z-index (tokens): Z_MODAL */
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(0, 0, 0, 0.4);
+  animation: scrimIn 150ms ease-out;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  /* Elevation do tema (prop `shadow`); fallback para o nível 4 do M3. */
+  box-shadow: var(--dlg-elevation, var(--md-sys-elevation-level4));
+  outline: none;
+  transition: box-shadow 0.2s ease;
+  animation: dialogIn 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Variante basic — caixa centralizada (raio 28dp, 280–560px)
+   Obs.: `basic`/`size` ficam no container (root); por isso os seletores
+   combinam com descendência (`.basic .dialog`), não no mesmo elemento.
+   -------------------------------------------------------------------------- */
+
+.basic .dialog {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.small .dialog {
+  min-width: 280px;
+  max-width: 280px;
+}
+
+.medium .dialog {
+  min-width: 280px;
+  max-width: 400px;
+}
+
+.large .dialog {
+  min-width: 280px;
+  max-width: 560px;
+}
+
+/* --------------------------------------------------------------------------
+   Variante fullscreen — tela cheia com cabeçalho e barra de ações fixos
+   -------------------------------------------------------------------------- */
+
+.fullscreen.container {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.fullscreen .dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: none;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Cabeçalho
+   -------------------------------------------------------------------------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 24px 0;
+}
+
+/* Título à esquerda, botão de fechar à direita (padrão M3 basic dialog). */
+.header .title {
+  flex: 1 1 auto;
+}
+
+.fullscreen .header {
+  min-height: 56px;
+  padding: 8px 8px 8px 24px;
+}
+
+/* Botão de fechar: ícone neutro (on-surface-variant) com círculo visível
+   o tempo todo — a borda sutil comunica ao usuário que ali há um botão. */
+.iconButton {
+  --dlg-icon-color: var(--md-sys-color-on-surface-variant, #49454f);
+  /* mesma cor da borda dos botões de ação (outline) — primary */
+  --dlg-icon-border: var(--md-sys-color-primary, #65558f);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  color: var(--dlg-icon-color);
+  background: transparent;
+  border: 2px solid var(--dlg-icon-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.iconButton:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--dlg-icon-color) 8%,
+    transparent
+  );
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--dlg-icon-color);
+  outline-offset: 2px;
+}
+
+.iconButton svg {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--md-sys-typescale-title-large-font, inherit);
+  font-size: var(--md-sys-typescale-title-large-size, 1.375rem);
+  font-weight: var(--md-sys-typescale-title-large-weight, 400);
+  line-height: var(--md-sys-typescale-title-large-line-height, 1.75rem);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking, 0px);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   Corpo
+   -------------------------------------------------------------------------- */
+
+.body {
+  padding: 16px 24px;
+  font-family: var(--md-sys-typescale-body-medium-font, inherit);
+  font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+  font-weight: var(--md-sys-typescale-body-medium-weight, 400);
+  line-height: var(--md-sys-typescale-body-medium-line-height, 1.25rem);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking, 0.25px);
+  color: var(--md-sys-color-on-surface-variant);
+  overflow-y: auto;
+}
+
+.fullscreen .body {
+  flex: 1 1 auto;
+  padding: 8px 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Ações
+   -------------------------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  /* Na direção `row`, o botão esquerdo fica na ponta inicial e o direito na ponta final */
+  justify-content: space-between;
+  gap: 8px;
+  padding: 24px;
+}
+
+/* `buttonsActionsPosition: "end"`: os botões juntos, lado a lado na
+   ponta final da barra (padrão M3 para ações em linha). */
+.actionsEnd {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 24px;
+}
+
+.actions:empty {
+  display: none;
+}
+
+.actionsEnd:empty {
+  display: none;
+}
+
+/* Ações empilhadas (padrão M3 no basic): coluna, um botão em cima do
+   outro, com largura total e raio de pílula. */
+.basic .actionsStacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 24px;
+}
+
+.basic .actionsStacked:empty {
+  display: none;
+}
+
+.basic .actionsStacked .actionButton {
+  width: 100%;
+  border-radius: 999px;
+}
+
+/* Variante `text` ganha borda outline de 2px na cor do botão (estilo M3
+   outlined), tanto empilhado quanto lado a lado. */
+.basic .actionButtonOutline {
+  border: 2px solid var(--btn-fg, var(--md-sys-color-primary));
+}
+
+.fullscreen .actions {
+  min-height: 56px;
+  padding: 8px 16px;
+}
+
+/* Botões de ação sem tamanho customizado: texto de label (padrão M3) */
+.actionButton {
+  font-family: var(--md-sys-typescale-label-large-font, inherit);
+  font-size: var(--md-sys-typescale-label-large-size, 0.875rem);
+  font-weight: var(--md-sys-typescale-label-large-weight, 500);
+  line-height: var(--md-sys-typescale-label-large-line-height, 1.25rem);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking, 0.1px);
+}
+
+/* --------------------------------------------------------------------------
+   Animações
+   -------------------------------------------------------------------------- */
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Acessibilidade — reduz movimento
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .dialog {
+    animation: none;
+  }
+}
+
+/* ===== Responsividade (padrão M3: telas compactas) ===== */
+
+@media (min-width: 480px) {
+  .container {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    padding: 12px;
+  }
+
+  /* Em telas estreitas o min-width de 280px pode estourar o viewport.
+     Obs.: tamanho fica no container, `dialog` é o filho — seletores
+     de descendência (não compostos, que nunca casariam). */
+  .small .dialog,
+  .medium .dialog,
+  .large .dialog {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,108 @@
+/* ============================================================
+   ScrollHint — indicador de rolagem (seta para baixo)
+   Usa CSS variables (--scroll-hint-*) + animação de bounce
+   ============================================================ */
+
+.scroll-hint {
+  --scroll-hint-size: 48px;
+  --scroll-hint-duration: 400ms;
+  --scroll-hint-bounce-duration: 1500ms;
+
+  position: fixed;
+  /* z-index (tokens): Z_SCROLL_HINT */
+  z-index: 9000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-on-surface);
+
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--scroll-hint-duration) ease,
+    transform var(--scroll-hint-duration) ease;
+  pointer-events: none;
+}
+
+/* ── Círculo ─────────────────────────────────────────────── */
+.scroll-hint-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scroll-hint-size);
+  height: var(--scroll-hint-size);
+  border-radius: 9999px;
+  background: var(--md-sys-color-surface);
+  border-width: var(--hint-border-width, 2px);
+  border-style: var(--hint-border-style, solid);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--shadow, 0 4px 14px rgba(0, 0, 0, 0.18));
+}
+
+.scroll-hint-arrow {
+  width: calc(var(--scroll-hint-size) * 0.5);
+  height: calc(var(--scroll-hint-size) * 0.5);
+  display: block;
+}
+
+/* ── Animação de bounce (sobe e desce) ───────────────────── */
+.scroll-hint-bounce .scroll-hint-circle {
+  animation: scroll-hint-bounce var(--scroll-hint-bounce-duration) ease-in-out
+    infinite;
+}
+
+@keyframes scroll-hint-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* ── Estado oculto (após rolar) ──────────────────────────── */
+.scroll-hint-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+/* ── Posições ────────────────────────────────────────────── */
+.scroll-hint-bottom-center {
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+}
+
+.scroll-hint-bottom-left {
+  left: 24px;
+  bottom: 24px;
+}
+
+.scroll-hint-bottom-right {
+  right: 24px;
+  bottom: 24px;
+}
+
+.scroll-hint-center {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Ajusta o transform do estado oculto para posições com translateX/Y */
+.scroll-hint-bottom-center.scroll-hint-hidden {
+  transform: translateX(-50%) translateY(12px);
+}
+.scroll-hint-center.scroll-hint-hidden {
+  transform: translate(-50%, -50%) translateY(12px);
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-bounce .scroll-hint-circle {
+    animation: none;
+  }
+}

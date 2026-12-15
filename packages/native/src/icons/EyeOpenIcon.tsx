@@ -1,0 +1,18 @@
+import { BaseSvg, Circle, Path } from "./BaseSvg";
+import type { StrokeIconProps } from "./BaseSvg";
+
+export type EyeOpenIconProps = StrokeIconProps;
+
+/**
+ * Ícone "EyeOpenIcon" — olho aberto — estilo Material 3.
+ *
+ * @example <EyeOpenIcon />
+ */
+export function EyeOpenIcon({ ...props }: StrokeIconProps) {
+  return (
+    <BaseSvg {...props}>
+      <Path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+      <Circle cx="12" cy="12" r="3" />
+    </BaseSvg>
+  );
+}

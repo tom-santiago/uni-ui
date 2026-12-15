@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+
+# Builds e artefatos
+dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# React Native / iOS / Android
+rn-test-app/ios/
+rn-test-app/android/
+.rn-test-bundle*
+
+# Ambiente / editores
+.env
+.env.*
+.DS_Store
+.idea/
+
+# SO
+Thumbs.db

@@ -1,0 +1,164 @@
+/* ============================================================
+   CheckBox — Material 3 (M3)
+   Caixa de 18x18px centralizada num alvo de toque de 40px
+   (min-height do label), como no MDK/MDW.
+   --cb-accent/--cb-mark são injetadas via inline style pela prop
+   `color` (padrão da biblioteca); os valores abaixo são fallback.
+   ============================================================ */
+
+.container {
+    --cb-accent: var(--md-sys-color-primary);
+    /* Fallback do mark quando `color` não é informado. */
+    --cb-mark: var(--md-sys-color-on-primary);
+    /* Unchecked: caixa vazia (transparente) só com a borda na cor de
+       destaque — mesma ideia do Radio não selecionado. */
+    --cb-box: transparent;
+    --cb-border: var(--cb-accent);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    /* Alvo de toque M3: a linha do checkbox ocupa no mínimo 40px. */
+    min-height: 40px;
+    padding: 0 4px;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    /* Tipografia via tokens de tema (com fallback) */
+    font-family: var(--md-sys-typescale-body-medium-font, inherit);
+    font-size: var(--md-sys-typescale-body-medium-size, 14px);
+    line-height: var(--md-sys-typescale-body-medium-line-height, 20px);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* ── Caixa (18x18) ─────────────────────────────────────── */
+.box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--cb-border);
+    border-radius: 2px;
+    background: var(--cb-box);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* ── Checkmark / traço ─────────────────────────────────── */
+/* M3: o check cresce em scale com fade (180ms standard easing),
+   sem rotação adicional (rotação fixa de -45° do traço CSS). */
+.mark {
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--cb-mark);
+    border-bottom: 2px solid var(--cb-mark);
+    /* O translateY(-1.5px) compensa o deslocamento óptico do "L"
+       rotacionado: sem ele o check aparece ~1.5px abaixo do centro
+       da caixa. Ele é aplicado antes do rotate na cadeia de
+       transforms, então desloca reto na tela (independente da rotação). */
+    transform: translateY(-1.5px) rotate(-45deg) scale(0);
+    transform-origin: center;
+    opacity: 0;
+    transition:
+        transform 0.18s cubic-bezier(0.2, 0, 0, 1),
+        opacity 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Input nativo (oculto, acessível) ──────────────────── */
+/* Cobre toda a área do label para receber os cliques. */
+.native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    border: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+/* ── Rótulo ────────────────────────────────────────────── */
+.label {
+    line-height: 1.4;
+}
+
+/* ============================================================
+   Estados
+   ============================================================ */
+
+/* Checked — caixa preenchida com o par de contraste (--cb-mark
+   é injetada com o on-* da cor selecionada). */
+.checked {
+    --cb-box: var(--cb-accent);
+    --cb-border: var(--cb-accent);
+}
+.checked .mark {
+    transform: translateY(-1.5px) rotate(-45deg) scale(1);
+    opacity: 1;
+}
+
+/* Indeterminate — caixa preenchida com traço horizontal. */
+.indeterminate {
+    --cb-box: var(--cb-accent);
+    --cb-border: var(--cb-accent);
+}
+.indeterminate .mark {
+    width: 10px;
+    height: 2px;
+    border: none;
+    background: var(--cb-mark);
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* ── Hover (state layer M3) ────────────────────────────── */
+/* Unchecked: overlay de on-surface 8% sobre a caixa (MDK).
+   Preenchido: overlay de on-surface 8% sobre o accent. */
+.container:hover:not(.disabled) .box {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 8%,
+        var(--cb-box, transparent)
+    );
+}
+.container.checked:hover:not(.disabled) .box,
+.container.indeterminate:hover:not(.disabled) .box {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 8%,
+        var(--cb-accent)
+    );
+}
+
+/* ── Focus visible (anel de foco) ──────────────────────── */
+.native:focus-visible ~ .box,
+.container:has(.native:focus-visible) .box {
+    outline: 2px solid var(--cb-accent);
+    outline-offset: 2px;
+}
+
+/* ── Disabled ──────────────────────────────────────────── */
+.disabled {
+    cursor: not-allowed;
+}
+.disabled .box {
+    --cb-box: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 24%, transparent);
+    --cb-border: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 40%, transparent);
+    /* --cb-mark é sobreposta pela regra do estado (checked/indeterminate),
+       então o traço/check precisa ser neutralizado aqui também. */
+    --cb-mark: transparent;
+    opacity: 0.6;
+}
+/* Disabled unchecked segue o mesmo padrão: caixa vazia só com a borda. */
+.container.disabled:not(.checked):not(.indeterminate) .box {
+    --cb-box: transparent;
+}
+.disabled .label {
+    color: var(--md-sys-color-on-surface-variant);
+}

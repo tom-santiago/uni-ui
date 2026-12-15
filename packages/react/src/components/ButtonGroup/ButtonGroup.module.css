@@ -1,0 +1,257 @@
+/* ============================================================
+   ButtonGroup — botões segmentados (Material 3 Segmented Buttons)
+   Mesma técnica do Button: cores via tokens diretos do tema
+   (--md-sys-color-*) por variante de módulo.
+
+   Especificação (Material 3):
+   - Container: pill (border-radius full), borda 1px, altura 40px.
+   - Segmentos: largura igual (fill), padding horizontal 12px,
+     separados por divisores de 1px.
+   - Selecionado: preenchido (secondary container) + checkmark.
+   - Não selecionado: transparente, texto on-surface.
+   ============================================================ */
+
+/* ─ Container (pill segmented) ─ */
+.container {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* limita largura fixa (dimension) ao espaco disponivel em telas estreitas */
+  max-width: 100%;
+
+  min-height: 40px;
+
+  color: var(--md-sys-color-on-surface);
+  background: transparent;
+  box-shadow: var(--shadow, none);
+  /* Mesma espessura de borda do TextField outlined (2px) */
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--md-sys-color-outline-variant);
+  /* border-radius vem da classe shape-* aplicada pelo componente
+     (shape-extra-small | shape-small | shape-medium | shape-large | shape-extra-large) */
+
+  font-family: inherit;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ─ Item (segmento) ─ */
+.item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  /* Tipografia explícita (label-large), pois o container aplica a
+     typescale do `padding` (label-small) que não serve para o rótulo. */
+  font-family: var(--md-sys-typescale-label-large-font, inherit);
+  font-weight: var(--md-sys-typescale-label-large-weight, 500);
+  font-size: var(--md-sys-typescale-label-large-size, 14px);
+  line-height: var(--md-sys-typescale-label-large-line-height, 20px);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking, normal);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  padding: 0 12px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Divisores entre segmentos (mesma espessura da borda do container) */
+.item + .item {
+  border-left: 2px solid var(--md-sys-color-outline-variant);
+}
+
+/* ─ Checkmark do segmento selecionado ─ */
+.check {
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+/* ─ Hover / Active ─ */
+.item:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 8%,
+    transparent
+  );
+}
+
+.item:active:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* ─ Selecionado (preenchido + checkmark) ─
+   A cor vem do token --selected-bg/--selected-color definido pela
+   variante (segmented → primary-container). */
+/* M3 não muda o peso da fonte no selecionado — só cor/fundo e ícone. */
+.item.selected {
+  background-color: var(--selected-bg);
+  color: var(--selected-color);
+}
+
+.item.selected:hover:not(:disabled) {
+  background-color: var(--selected-bg);
+}
+
+/* ─ Disabled ─
+   O container desabilitado mantém pointer-events para exibir o cursor
+   not-allowed; cada botão usa seu próprio `disabled` nativo. */
+.container.disabled {
+  cursor: not-allowed;
+}
+
+.item:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+
+/* ─ Variante Segmented ─
+   Fallback dos tokens de destaque: o par real (--selected-bg/color)
+   é injetado via inline style a partir da prop `color` (padrão Button). */
+.variant_segmented {
+  --selected-bg: var(--md-sys-color-primary-container);
+  --selected-color: var(--md-sys-color-on-primary-container);
+}
+
+/* Sem moldura externa no container: cada segmento desenha a própria
+   borda (grisa nos não selecionados, primária no selecionado).
+   Seletor composto para ter precedência sobre a borda base do container. */
+.container.variant_segmented {
+  border-width: 0;
+}
+
+/* Cada segmento ganha borda própria de 2px (outline-variant) */
+.variant_segmented .item {
+  border: 2px solid var(--md-sys-color-outline-variant);
+}
+
+/* Vizinhos se sobrepõem 2px para os divisores não duplicarem a
+   espessura — o divisor visível é a borda esquerda do item da direita. */
+.variant_segmented .item + .item {
+  margin-left: -2px;
+}
+
+/* Cantos externos acompanham o raio do container (o overflow clipado
+   arredondaria os cantos quadrados das pontas sem isso). */
+.variant_segmented .item:first-child {
+  border-top-left-radius: inherit;
+  border-bottom-left-radius: inherit;
+}
+
+.variant_segmented .item:last-child {
+  border-top-right-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+/* Selecionado: borda completa na cor primária do tema, com 4px de
+   espessura. Como `box-sizing: border-box` mantém o tamanho externo
+   fixo, os 4px crescem para dentro do segmento (mesmo comportamento
+   do underline da variante outlined). */
+.variant_segmented .item.selected {
+  border-color: var(--md-sys-color-primary);
+  border-width: 4px;
+}
+
+/* O divisor à direita do selecionado pertence ao próximo item (desenha
+   por cima por causa do margin-left: -2px) — também fica primário. */
+.variant_segmented .item.selected + .item {
+  border-left-color: var(--md-sys-color-primary);
+}
+
+/* ─ Variante Outlined ─
+   Apenas a borda inferior visível (sem bordas laterais ou superior).
+   Todos os botões compartilham o mesmo fundo (surface-container).
+   Selecionado: a borda inferior fica mais grossa e muda para a cor primária.
+   Sem divisores entre segmentos. */
+/* Seletor composto (.container.variant_outlined) para ter precedência
+   sobre as classes globais de shape (`.shape-*`), que também têm
+   especificidade de classe única. O raio é zerado apenas embaixo —
+   assim a linha de baixo fica totalmente reta, sem cantos arredondados
+   cortando a borda inferior. */
+.container.variant_outlined {
+  /* Container sem borda em nenhum lado (topo, esquerda e direita):
+     a única linha visível é a de baixo, desenhada pelos itens
+     (sem duplicação de borda). */
+  border-width: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--md-sys-color-surface-container);
+}
+
+/* Remove divisores entre segmentos no Outlined */
+.variant_outlined .item + .item {
+  border-left: none;
+}
+
+/* O Outlined usa underline como indicador — esconde o checkmark */
+.variant_outlined .check {
+  display: none;
+}
+
+/* Trilho inferior: todos os itens desenham a linha (mesma espessura
+   da borda base), para que a seleção apenas mude a cor de um trecho.
+   O trilho é esmaecido (60%) para que o trecho selecionado (primary,
+   intensidade total, 4px de espessura) se destaque nitidamente nos
+   temas claro e escuro. */
+.variant_outlined .item {
+  border-bottom: 2px solid
+    color-mix(in srgb, var(--md-sys-color-outline) 60%, transparent);
+}
+
+/* Selecionado: o trilho fica mais grosso (4px) e na cor de destaque */
+.variant_outlined .selected {
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+  border-bottom-width: 4px;
+  border-bottom-color: var(--selected-bg, var(--md-sys-color-primary));
+  border-radius: 0;
+}
+
+.variant_outlined .selected:hover:not(:disabled) {
+  background: transparent;
+}
+
+/* Hover no Outlined: leve fundo, sem alterar o underline */
+.variant_outlined .item:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 8%,
+    transparent
+  );
+}
+
+.variant_outlined .item:active:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+}

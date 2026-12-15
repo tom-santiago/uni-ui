@@ -1,0 +1,51 @@
+:root {
+  /* Extra Small */
+  --extra-small-padding-y: 10px;
+  --extra-small-padding-x: 12px;
+
+  /* Small */
+  --small-padding-y: 14px;
+  --small-padding-x: 16px;
+
+  /* Medium */
+  --medium-padding-y: 22px;
+  --medium-padding-x: 24px;
+
+  /* Large */
+  --large-padding-y: 38px;
+  --large-padding-x: 48px;
+
+  /* Extra Large */
+  --extra-large-padding-y: 54px;
+  --extra-large-padding-x: 64px;
+}
+
+/* Extra Small */
+.padding-extra_small {
+  --padding-y: var(--extra-small-padding-y);
+  --padding-x: var(--extra-small-padding-x);
+}
+
+/* Small */
+.padding-small {
+  --padding-y: var(--small-padding-y);
+  --padding-x: var(--small-padding-x);
+}
+
+/* Medium */
+.padding-medium {
+  --padding-y: var(--medium-padding-y);
+  --padding-x: var(--medium-padding-x);
+}
+
+/* Large */
+.padding-large {
+  --padding-y: var(--large-padding-y);
+  --padding-x: var(--large-padding-x);
+}
+
+/* Extra Large */
+.padding-extra_large {
+  --padding-y: var(--extra-large-padding-y);
+  --padding-x: var(--extra-large-padding-x);
+}

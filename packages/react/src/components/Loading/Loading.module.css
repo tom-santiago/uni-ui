@@ -1,0 +1,266 @@
+/* ============================================================
+   Loading — indicador de carregamento
+   Tipos: spinner (clássico), dots, bars, ring, pulse
+   Usa tokens diretos do tema (--md-sys-color-*) + color-mix()
+   ============================================================ */
+
+.uni-loading {
+  --loading-color: var(--md-sys-color-primary);
+  --loading-size: 32px;
+  --loading-stroke: 3px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  color: var(--loading-color);
+}
+
+/* ── Sizes ─────────────────────────────────────────────── */
+.uni-loading-small {
+  --loading-size: 20px;
+  --loading-stroke: 2px;
+}
+
+.uni-loading-medium {
+  --loading-size: 32px;
+  --loading-stroke: 3px;
+}
+
+.uni-loading-large {
+  --loading-size: 48px;
+  --loading-stroke: 4px;
+}
+
+/* ── Color variants (aplicam a cor de destaque) ────────── */
+.uni-loading-secondary {
+  --loading-color: var(--md-sys-color-secondary);
+}
+.uni-loading-tertiary {
+  --loading-color: var(--md-sys-color-tertiary);
+}
+.uni-loading-quaternary {
+  --loading-color: var(--md-sys-color-tertiary);
+}
+.uni-loading-error {
+  --loading-color: var(--md-sys-color-error);
+}
+.uni-loading-warning {
+  --loading-color: var(--md-sys-color-error);
+}
+.uni-loading-info {
+  --loading-color: var(--md-sys-color-secondary);
+}
+.uni-loading-success {
+  --loading-color: var(--md-sys-color-tertiary);
+}
+
+/* ── Label ─────────────────────────────────────────────── */
+.uni-loading-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface, inherit);
+  white-space: nowrap;
+}
+
+/* ── Overlay (tela cheia, semi-transparente) ───────────── */
+.uni-loading-overlay {
+  position: fixed;
+  inset: 0;
+  /* z-index (tokens): Z_LOADING_OVERLAY */
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(
+    in srgb,
+    var(--loading-overlay-color, var(--md-sys-color-surface, #fff))
+      calc(var(--loading-overlay-opacity, 0.7) * 100%),
+    transparent
+  );
+  backdrop-filter: blur(4px);
+}
+
+/* ── Solid (tela cheia, fundo sólido/opaco) ────────────── */
+.uni-loading-solid {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--loading-solid-color, var(--md-sys-color-surface, #fff));
+}
+
+/* ============================================================
+   Spinner — o clássico círculo girando (arco parcial rotacionando)
+   ============================================================ */
+.uni-loading-spinner {
+  display: block;
+  width: var(--loading-size);
+  height: var(--loading-size);
+  border-radius: 50%;
+  border: var(--loading-stroke) solid transparent;
+  border-top-color: var(--loading-color);
+  border-right-color: var(--loading-color);
+  animation: uni-loading-spin 0.8s linear infinite;
+}
+
+@keyframes uni-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   Dots — três pontos pulsando em sequência
+   ============================================================ */
+.uni-loading-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--loading-stroke) * 1.5);
+}
+
+.uni-loading-dot {
+  display: block;
+  width: var(--loading-stroke);
+  height: var(--loading-stroke);
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 50%;
+  background: var(--loading-color);
+  animation: uni-loading-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.uni-loading-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.uni-loading-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes uni-loading-dot-pulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Bars — três barras verticais pulsando em sequência
+   ============================================================ */
+.uni-loading-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: calc(var(--loading-stroke) * 1.2);
+  height: var(--loading-size);
+}
+
+.uni-loading-bar {
+  display: block;
+  width: var(--loading-stroke);
+  min-width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--loading-color);
+  transform-origin: bottom;
+  animation: uni-loading-bar-bounce 1s ease-in-out infinite;
+}
+
+.uni-loading-bar:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.uni-loading-bar:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes uni-loading-bar-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Ring — anel com dois arcos girando em velocidades diferentes
+   ============================================================ */
+.uni-loading-ring {
+  position: relative;
+  display: block;
+  width: var(--loading-size);
+  height: var(--loading-size);
+}
+
+.uni-loading-ring-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: var(--loading-stroke) solid transparent;
+  border-top-color: var(--loading-color);
+  animation: uni-loading-spin 0.9s linear infinite;
+}
+
+/* Segundo arco (via pseudo-elemento) girando em sentido/velocidade oposta */
+.uni-loading-ring-arc::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--loading-stroke) * 1.5);
+  border-radius: 50%;
+  border: var(--loading-stroke) solid transparent;
+  border-bottom-color: var(--loading-color);
+  animation: uni-loading-spin-reverse 1.4s linear infinite;
+}
+
+@keyframes uni-loading-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ============================================================
+   Pulse — círculo que pulsa (cresce e diminui)
+   ============================================================ */
+.uni-loading-pulse {
+  display: block;
+  width: var(--loading-size);
+  height: var(--loading-size);
+  border-radius: 50%;
+  background: var(--loading-color);
+  animation: uni-loading-pulse-scale 1.4s ease-in-out infinite;
+}
+
+@keyframes uni-loading-pulse-scale {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── Acessibilidade: respeita preferência por menos movimento ── */
+@media (prefers-reduced-motion: reduce) {
+  .uni-loading-spinner,
+  .uni-loading-dot,
+  .uni-loading-bar,
+  .uni-loading-ring-arc,
+  .uni-loading-ring-arc::before,
+  .uni-loading-pulse {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "rn-test-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App de teste React Native (CLI bare, sem Expo) para validar a lib uni-ui-react-native via Metro.",
+  "scripts": {
+    "bundle": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output /tmp/rn-test-bundle.jsbundle --assets-dest /tmp/rn-test-assets"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-native": "^0.89.0",
+    "react-native-svg": "^15.16.2",
+    "uni-ui-react-native": "*"
+  },
+  "devDependencies": {
+    "@react-native-community/cli": "^21.1.2",
+    "@react-native/babel-preset": "^0.89.0",
+    "@react-native/community-cli-plugin": "^0.89.0",
+    "@react-native/metro-config": "^0.89.0",
+    "@types/react": "^19.1.1"
+  }
+}

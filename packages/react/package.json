@@ -1,0 +1,57 @@
+{
+  "name": "uni-ui-react",
+  "version": "1.0.2",
+  "description": "Componentes Material 3 para React (React.js / Next.js).",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.cjs.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc --emitDeclarationOnly"
+  },
+  "dependencies": {
+    "uni-ui-core": "*"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  },
+  "license": "MIT",
+  "author": "Tom Santiago",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tom-santiago/uni-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tom-santiago/uni-ui/issues"
+  },
+  "homepage": "https://github.com/tom-santiago/uni-ui#readme",
+  "keywords": [
+    "material",
+    "material3",
+    "m3",
+    "ui",
+    "react",
+    "react-native",
+    "components",
+    "design-system",
+    "design system"
+  ]
+}

@@ -1,0 +1,238 @@
+/* ============================================================
+   Switch — Material 3 (M3)
+   Track 52x32px, handle 16px (off) / 24px (on) / 28px (pressed).
+   Estados: off, on, hovered, focused, pressed, disabled.
+   Mesma técnica do Button/CheckBox: usa tokens diretos do tema
+   (--md-sys-color-*) e classes CSS Modules + color-mix().
+
+   Custom props (remapeadas pelas classes de variante):
+   - --switch-accent: cor de destaque (appearance.background)
+   - dimensões de track/handle (appearance.size)
+   ============================================================ */
+
+.uni-switch {
+  --switch-accent: var(--md-sys-color-primary);
+
+  --switch-track-width: 52px;
+  --switch-track-height: 32px;
+  --switch-track-padding: 4px;
+  --switch-handle-off: 16px;
+  --switch-handle-on: 24px;
+  --switch-handle-pressed: 28px;
+  --switch-translate-on: 20px;
+  --switch-translate-pressed: 18px;
+
+  color: var(--md-sys-color-on-surface);
+  border: 2px solid transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: color 0.2s ease;
+}
+
+/* ── Variantes de tamanho (remapeiam as dimensões) ──────── */
+.uni-switch-size-extra_small {
+  --switch-track-width: 40px;
+  --switch-track-height: 26px;
+  --switch-track-padding: 3px;
+  --switch-handle-off: 12px;
+  --switch-handle-on: 18px;
+  --switch-handle-pressed: 21px;
+  --switch-translate-on: 15px;
+  --switch-translate-pressed: 13px;
+}
+
+.uni-switch-size-small {
+  --switch-track-width: 46px;
+  --switch-track-height: 28px;
+  --switch-track-padding: 3px;
+  --switch-handle-off: 14px;
+  --switch-handle-on: 21px;
+  --switch-handle-pressed: 24px;
+  --switch-translate-on: 17px;
+  --switch-translate-pressed: 15px;
+}
+
+.uni-switch-size-large {
+  --switch-track-width: 58px;
+  --switch-track-height: 36px;
+  --switch-track-padding: 4px;
+  --switch-handle-off: 18px;
+  --switch-handle-on: 27px;
+  --switch-handle-pressed: 32px;
+  --switch-translate-on: 22px;
+  --switch-translate-pressed: 20px;
+}
+
+.uni-switch-size-extra_large {
+  --switch-track-width: 64px;
+  --switch-track-height: 40px;
+  --switch-track-padding: 4px;
+  --switch-handle-off: 20px;
+  --switch-handle-on: 30px;
+  --switch-handle-pressed: 36px;
+  --switch-translate-on: 24px;
+  --switch-translate-pressed: 22px;
+}
+
+/* ── Variantes de cor (remapeiam a cor de destaque) ─────── */
+.uni-switch-secondary {
+  --switch-accent: var(--md-sys-color-secondary);
+}
+.uni-switch-tertiary {
+  --switch-accent: var(--md-sys-color-tertiary);
+}
+.uni-switch-error {
+  --switch-accent: var(--md-sys-color-error);
+}
+.uni-switch-warning {
+  --switch-accent: var(--md-sys-color-error);
+}
+.uni-switch-info {
+  --switch-accent: var(--md-sys-color-secondary);
+}
+.uni-switch-success {
+  --switch-accent: var(--md-sys-color-tertiary);
+}
+
+/* ── Track (52x32 no padrão) ────────────────────────────── */
+.uni-switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--switch-track-width);
+  height: var(--switch-track-height);
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: calc(var(--switch-track-height) / 2);
+  background: var(--md-sys-color-surface-variant, transparent);
+  box-shadow: var(--shadow, none);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--switch-track-padding);
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ── Handle (thumb) ─────────────────────────────────────── */
+.uni-switch-handle {
+  display: inline-block;
+  width: var(--switch-handle-off);
+  height: var(--switch-handle-off);
+  border-radius: 50%;
+  background: var(--md-sys-color-outline);
+  transition:
+    transform 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* ── Input nativo (oculto, acessível) ───────────────────── */
+.uni-switch-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  border: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* ── Rótulo ─────────────────────────────────────────────── */
+.uni-switch-label {
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Estados
+   ============================================================ */
+
+/* On — track preenchida com o accent, handle maior à direita */
+.uni-switch-checked .uni-switch-track {
+  background: var(--switch-accent);
+  border-color: var(--switch-accent);
+}
+.uni-switch-checked .uni-switch-handle {
+  width: var(--switch-handle-on);
+  height: var(--switch-handle-on);
+  background: var(--md-sys-color-on-primary);
+  transform: translateX(var(--switch-translate-on));
+}
+
+/* ── Hover (state layer) ────────────────────────────────── */
+.uni-switch:hover:not(.uni-switch-disabled) .uni-switch-track {
+  background: color-mix(
+    in srgb,
+    var(--switch-accent) 10%,
+    transparent
+  );
+}
+.uni-switch-checked:hover:not(.uni-switch-disabled) .uni-switch-track {
+  background: color-mix(
+    in srgb,
+    var(--switch-accent) 88%,
+    black
+  );
+}
+
+/* ── Pressed (handle cresce) ────────────────────────────── */
+.uni-switch:active:not(.uni-switch-disabled) .uni-switch-handle {
+  width: var(--switch-handle-pressed);
+  height: var(--switch-handle-pressed);
+}
+.uni-switch-checked:active:not(.uni-switch-disabled) .uni-switch-handle {
+  transform: translateX(var(--switch-translate-pressed));
+}
+
+/* ── Focus visible (anel de foco) ───────────────────────── */
+.uni-switch-native:focus-visible ~ .uni-switch-track,
+.uni-switch:has(.uni-switch-native:focus-visible) .uni-switch-track {
+  outline: 2px solid var(--switch-accent);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ───────────────────────────────────────────── */
+.uni-switch-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.uni-switch-disabled .uni-switch-track {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 32%,
+    transparent
+  );
+  box-shadow: none;
+}
+.uni-switch-disabled .uni-switch-handle {
+  background: var(--md-sys-color-outline);
+}
+
+.uni-switch-disabled.uni-switch-checked .uni-switch-track {
+  background: color-mix(
+    in srgb,
+    var(--switch-accent) 32%,
+    transparent
+  );
+  border-color: transparent;
+}
+.uni-switch-disabled .uni-switch-label {
+  color: var(--md-sys-color-on-surface);
+}

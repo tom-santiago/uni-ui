@@ -1,0 +1,15 @@
+/* Base — altura da cadeia raiz para que `flex: 1` funcione no web.
+   No React Native, o equivalente é a tela ter dimensões (automático).
+   No web, `html` e `body` precisam de `height: 100%` para que os filhos
+   (ex.: `#root`) possam resolver `height: 100%` e o `flex` tenha espaço. */
+
+:root {
+    --md-ref-palette-black: #000000;
+    --md-ref-palette-white: #ffffff;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--md-sys-color-background);
+}

@@ -1,0 +1,125 @@
+/* ============================================================
+   Card — Material 3
+   Filled/tonal: as cores (--card-bg/--card-fg/--card-hover) são
+   injetadas via inline style pela prop `color` (padrão primary);
+   os outros variantes usam os tokens diretos do tema. O state
+   layer só existe em cards interativos e mistura a cor de
+   destaque com o fundo via color-mix() (opacidades oficiais
+   --md-sys-state-*).
+   ============================================================ */
+
+.container {
+    --card-bg: var(--md-sys-color-primary);
+    --card-hover: var(--md-sys-color-primary);
+    border: none;
+    background-color: var(--card-bg);
+    color: var(--card-fg, var(--md-sys-color-on-primary));
+    /* --padding-y/--padding-x vêm da classe global padding-* no elemento
+       (padrão Button); fallback extra-small evita padding colapsado. */
+    padding:
+        var(--padding-y, var(--extra-small-padding-y))
+        var(--padding-x, var(--extra-small-padding-x));
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Card interativo (com onClick): cursor pointer + sem seleção de texto */
+.container.interactive {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* OUTLINED — borda 2px na cor do tema (fundo transparente, texto on-surface) */
+.container.outlined {
+    --card-bg: transparent;
+    --card-hover: var(--md-sys-color-on-surface);
+    border: 2px solid var(--md-sys-color-outline);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* ─ Content ─ linha de conteúdo (ícones + children), mesmo padrão do Button.
+   O wrapper só existe quando há ícones. */
+.content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Título — tipografia M3 title-medium via tokens (com fallback) */
+.cardTitle {
+    font-family: var(--md-sys-typescale-title-medium-font, inherit);
+    font-weight: var(--md-sys-typescale-title-medium-weight, 500);
+    font-size: var(--md-sys-typescale-title-medium-size, 16px);
+    line-height: var(--md-sys-typescale-title-medium-line-height, 24px);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking, normal);
+    margin: 0 0 8px;
+}
+
+/* STATE LAYER — só em cards interativos; hover e focus com as
+   opacidades oficiais M3, cada uma na sua regra. */
+.container.interactive:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--card-hover) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%),
+        var(--card-bg)
+    );
+}
+
+.container.interactive:focus-visible {
+    background-color: color-mix(
+        in srgb,
+        var(--card-hover) calc(var(--md-sys-state-focus-state-layer-opacity) * 100%),
+        var(--card-bg)
+    );
+    /* Anel de foco visível para navegação por teclado (o state layer
+       de fundo sozinho fica sutil sobre superfícies claras). */
+    /* --card-fg é o par de contraste da variante (ex.: on-primary em
+       filled), garantindo o anel visível contra o próprio fundo. */
+    outline: 2px solid var(--card-fg, var(--md-sys-color-primary));
+    outline-offset: -2px;
+}
+
+.container.interactive:active {
+    background-color: var(--card-bg);
+}
+
+/* TONAL — o par tonal (ex.: primary-container/on-primary-container) é
+   injetado via inline style (prop `color` + tonal); a regra existe como
+   fallback para `color:` caso a injeção não aconteça. */
+.container.tonal {
+    color: var(--card-fg, var(--md-sys-color-on-primary-container));
+}
+
+/* ELEVATED — surface-container-high + sombra de elevação level1 */
+.container.elevated {
+    --card-bg: var(--md-sys-color-surface-container-high);
+    --card-hover: var(--md-sys-color-on-surface);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+/* ─ Disabled ─ opacidade M3 (0.38). O pointer-events foi removido
+   para que o cursor not-allowed seja visível; a interatividade já é
+   desligada no componente quando disabled. */
+.disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    box-shadow: none;
+}

@@ -1,0 +1,180 @@
+/* ============================================================
+   Radio — Material 3 (M3)
+   Círculo 18x18px dentro de um alvo de toque de 40x40px.
+   Estados: unselected, selected, disabled.
+
+   Mesma técnica do Button/CheckBox: usa tokens diretos do tema
+   (--md-sys-color-*) e classes CSS Modules. Trocar as props muda as
+   cores e estilos automaticamente.
+   ============================================================ */
+
+.uni-radio {
+  --radio-accent: var(--md-sys-color-primary);
+  --radio-size: 18px;
+  --radio-dot-size: 12px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* ── Variantes de tamanho (remapeiam círculo/ponto) ─────── */
+.uni-radio-size-extra_small {
+  --radio-size: 14px;
+  --radio-dot-size: 9px;
+}
+.uni-radio-size-small {
+  --radio-size: 16px;
+  --radio-dot-size: 10px;
+}
+.uni-radio-size-large {
+  --radio-size: 21px;
+  --radio-dot-size: 14px;
+}
+.uni-radio-size-extra_large {
+  --radio-size: 24px;
+  --radio-dot-size: 16px;
+}
+
+/* ── Círculo (18x18 no padrão) ──────────────────────────── */
+.uni-radio-circle {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: 50%;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* ── Ponto central ──────────────────────────────────────── */
+.uni-radio-dot {
+  width: var(--radio-dot-size);
+  height: var(--radio-dot-size);
+  border-radius: 50%;
+  background: transparent;
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 0.15s ease;
+}
+
+/* ── Input nativo (oculto, acessível) ───────────────────── */
+/* Cobre toda a área do label para receber os cliques. */
+.uni-radio-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  border: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* ── Rótulo ─────────────────────────────────────────────── */
+.uni-radio-label {
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Estados
+   ============================================================ */
+
+/* Selected — invertido: o círculo 18px fica sem preenchimento (a borda
+   externa continua a mesma do estado não selecionado) e o ponto
+   interno 8px leva a cor de destaque. A cor de destaque é o token
+   primary do tema (pode ser remapeado pelas classes de variante
+   .uni-radio-{color}). */
+.uni-radio-selected .uni-radio-circle {
+  background: transparent;
+}
+.uni-radio-selected .uni-radio-dot {
+  background: var(--radio-accent);
+  transform: scale(1);
+}
+
+/* ── Hover / active (alvo de toque) ─────────────────────── */
+.uni-radio:hover:not(.uni-radio-disabled) .uni-radio-circle {
+  background: color-mix(
+    in srgb,
+    var(--radio-accent) 10%,
+    transparent
+  );
+}
+/* O hover do selecionado usa o mesmo state-layer leve da regra geral
+   de hover (accent 10%) — não preenchia mais o círculo com accent. */
+
+/* ── Focus visible (anel de foco) ───────────────────────── */
+.uni-radio-native:focus-visible ~ .uni-radio-circle,
+.uni-radio:has(.uni-radio-native:focus-visible) .uni-radio-circle {
+  outline: 2px solid var(--radio-accent);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ───────────────────────────────────────────── */
+.uni-radio-disabled {
+  cursor: not-allowed;
+}
+.uni-radio-disabled .uni-radio-circle {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 24%,
+    transparent
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 40%,
+    transparent
+  );
+  opacity: 0.6;
+}
+.uni-radio-disabled .uni-radio-dot {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 60%,
+    transparent
+  );
+}
+.uni-radio-disabled .uni-radio-label {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* ============================================================
+   Variantes de cor (remapeiam a cor de destaque)
+   ============================================================ */
+.uni-radio-primary {
+  --radio-accent: var(--md-sys-color-primary);
+}
+.uni-radio-secondary {
+  --radio-accent: var(--md-sys-color-secondary);
+}
+.uni-radio-error {
+  --radio-accent: var(--md-sys-color-error);
+}
+.uni-radio-warning {
+  --radio-accent: var(--md-sys-color-error);
+}
+.uni-radio-info {
+  --radio-accent: var(--md-sys-color-secondary);
+}
+.uni-radio-success {
+  --radio-accent: var(--md-sys-color-tertiary);
+}
+.uni-radio-tertiary {
+  --radio-accent: var(--md-sys-color-tertiary);
+}

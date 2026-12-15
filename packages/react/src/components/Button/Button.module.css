@@ -1,0 +1,203 @@
+/* ============================================================
+   Button — Material 3
+   Cores vêm de tokens diretos do tema (--md-sys-color-*),
+   aplicados pelas classes de variante/cor do módulo.
+   As camadas de estado (hover/focus) misturam a cor de destaque
+   com transparência via color-mix() (tokens oficiais
+   --md-sys-state-*-state-layer-opacity); no :active o tinte sum
+   e o ripple fica como único feedback.
+   ============================================================ */
+
+/* Cores do par (--btn-bg/--btn-fg) são injetadas via inline style pelo
+   componente (utils/color.ts → resolveM3ColorPair), funcionando para
+   qualquer token de ColorNamesTypes. Fallbacks locais para quando a
+   prop `color` não chega (ex.: SSR/primeiro paint): comportamento do
+   variant "text". */
+.container {
+  --btn-bg: var(--md-sys-color-primary);
+  --btn-fg: var(--md-sys-color-on-primary);
+  --btn-hover: var(--md-sys-color-primary);
+}
+
+/* Outlined/text: fundo transparente, texto primary (igual ao M3) */
+.container.outlined {
+  --btn-bg: transparent;
+  --btn-fg: var(--md-sys-color-primary);
+  --btn-hover: var(--md-sys-color-on-surface);
+}
+
+.container.textBtn {
+  --btn-bg: transparent;
+  --btn-fg: var(--md-sys-color-primary);
+  --btn-hover: var(--md-sys-color-primary);
+}
+
+.container {
+  border: none;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg, var(--md-sys-color-on-surface));
+  /* limita largura fixa (dimension) ao espaco disponivel, evitando overflow em telas estreitas */
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--padding-y) var(--padding-x);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  /* M3: state layer faz fade in/out; elevacao anima em 280ms (standard easing) */
+  transition:
+    background-color 200ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 280ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* OUTLINED — borda 2px e fundo transparente (cores do tema) */
+.container.outlined {
+  border: 2px solid var(--md-sys-color-outline);
+  background-color: transparent;
+}
+
+/* ELEVATED — sombra de elevação level1 em repouso */
+.container.elevated {
+  --btn-bg: var(--md-sys-color-surface-container-high);
+  --btn-fg: var(--md-sys-color-primary);
+  --btn-hover: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+/* Conteudo acima da onda de ripple */
+.content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* SPINNER — indicador M3 (arco girando) herdando a cor do botao */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: uni-spinner 800ms linear infinite;
+}
+
+@keyframes uni-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.6s;
+  }
+}
+
+/* RIPPLE — onda estilo M3 nascendo no ponto do clique. A animação
+   (scale/opacity) é controlada pelo componente via Web Animations API
+   (keyframes `RIPPLE_KEYFRAMES` no TSX), o que permite encolher a onda
+   ao soltar o ponteiro e removê-la no fim. Cor herdada do texto do
+   botão (on-primary / on-surface). Reduzir movimento é tratado no JS
+   (as ondas nem são criadas sob prefers-reduced-motion). */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  pointer-events: none;
+  /* Base invisivel: a animacao (WAAPI) assume opacidade/scale do primeiro
+     quadro; evita flash se a animacao ainda nao aplicou ou ja terminou */
+  opacity: 0;
+}
+
+/* STATE LAYER — a cor "on" do botão aplicada sobre o container com a
+   opacidade oficial de hover/focus (tokens M3 em states.css).
+   Os tokens são números decimais; color-mix exige porcentagem, daí o
+   calc(* 1%) — sem isso a regra ficava inválida e o hover tornava o
+   fundo transparente (botão "sumindo"). */
+.container:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--btn-hover) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%),
+    var(--btn-bg, transparent)
+  );
+}
+
+.container:focus-visible {
+  background-color: color-mix(
+    in srgb,
+    var(--btn-hover) calc(var(--md-sys-state-focus-state-layer-opacity) * 100%),
+    var(--btn-bg, transparent)
+  );
+}
+
+/* No clique o tinte do state layer sum, leaving so o ripple como feedback */
+.container:active {
+  background-color: var(--btn-bg, transparent);
+}
+
+/* ELEVATED — M3: hover/focus sobem para level2 */
+.container.elevated:hover,
+.container.elevated:focus-visible {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+/* DISABLED — M3 spec: container on-surface 12%, label on-surface 38%,
+   sem state layer nem ripple. O componente usa aria-disable (em vez do
+   atributo disabled) para manter o botão focável e anunciável por
+   leitores de tela; o JS bloqueia as interações. As seletores cobrem
+   também o :disabled nativo por compatibilidade. */
+.container[aria-disabled="true"],
+.container:disabled {
+  cursor: default;
+  box-shadow: none;
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+
+/* Sem feedback de hover/focus/active quando indisponível */
+.container[aria-disabled="true"]:hover,
+.container[aria-disabled="true"]:focus-visible,
+.container[aria-disabled="true"]:active,
+.container:disabled:hover,
+.container:disabled:focus-visible,
+.container:disabled:active {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+  box-shadow: none;
+}
+
+/* OUTLINED — em disabled mantém fundo transparente, só a borda muda de cor */
+.container.outlined[aria-disabled="true"],
+.container.outlined:disabled {
+  border-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+}

@@ -1,0 +1,54 @@
+{
+  "name": "uni-ui-react-native",
+  "version": "1.0.2",
+  "description": "Componentes Material 3 para React Native (CLI bare, sem Expo).",
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "uni-ui-core": "*"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*",
+    "react-native-svg": "*"
+  },
+  "license": "MIT",
+  "peerDependenciesMeta": {
+    "react-native-svg": {
+      "optional": true
+    }
+  },
+  "author": "Tom Santiago",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tom-santiago/uni-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tom-santiago/uni-ui/issues"
+  },
+  "homepage": "https://github.com/tom-santiago/uni-ui#readme",
+  "keywords": [
+    "material",
+    "material3",
+    "m3",
+    "ui",
+    "react",
+    "react-native",
+    "components",
+    "design-system",
+    "design system"
+  ]
+}

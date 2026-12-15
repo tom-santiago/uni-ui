@@ -1,0 +1,20 @@
+{
+  "name": "uni-ui-monorepo",
+  "private": true,
+  "version": "1.0.2",
+  "description": "Monorepo da lib uni-ui (Material 3) \u2014 web (React/Next.js) e React Native (CLI bare, sem Expo).",
+  "workspaces": [
+    "packages/core",
+    "packages/react",
+    "packages/native",
+    "playground",
+    "rn-test-app"
+  ],
+  "scripts": {
+    "build": "npm run build -w uni-ui-core && npm run build -w uni-ui-react",
+    "typecheck": "npm run typecheck -w uni-ui-react-native",
+    "dev": "npm run dev -w playground",
+    "rn:bundle": "npm run bundle -w rn-test-app"
+  },
+  "license": "ISC"
+}

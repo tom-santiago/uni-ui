@@ -1,0 +1,60 @@
+/* ============================================================
+   Divider — Material 3
+   Variantes de largura: full, inset, middle-inset
+   Orientações: horizontal, vertical
+   ============================================================ */
+
+.divider {
+  --divider-color: var(--md-sys-color-outline-variant);
+  --divider-thickness: 1px;
+
+  margin: 0;
+  padding: 0;
+  border: none;
+  flex-shrink: 0;
+  /* A linha é pintada com background; em modo forced-colors (alto
+     contraste) o sistema anularia a cor e o divider sumiria. */
+  forced-color-adjust: none;
+}
+
+/* ── Horizontal ──────────────────────────────────────────── */
+.horizontal {
+  height: var(--divider-thickness);
+  /* A escala padding-* fornece --padding-y: respiro vertical em volta
+     da linha (mesmas vars que Button/Card consomem). */
+  margin-block: var(--padding-y, 0);
+  background: var(--divider-color);
+}
+
+/* ── Vertical ────────────────────────────────────────────── */
+/* exige container flex: o stretch define a altura; min-height é o
+   fallback para contextos não-flex. */
+.vertical {
+  width: var(--divider-thickness);
+  height: auto;
+  min-height: 24px;
+  align-self: stretch;
+  /* --padding-x dá o respiro horizontal em volta da linha */
+  margin-inline: var(--padding-x, 0);
+  background: var(--divider-color);
+}
+
+/* ── Variantes de largura (apenas horizontal) ─────────────── */
+
+/* Full — 100% da largura (default) */
+.full.horizontal {
+  width: 100%;
+}
+
+/* Inset — margem esquerda 16px (Material 3 spec) */
+.inset.horizontal {
+  margin-left: 16px;
+  width: calc(100% - 16px);
+}
+
+/* Middle-inset — margens de 16px em ambos os lados */
+.middle-inset.horizontal {
+  margin-left: 16px;
+  margin-right: 16px;
+  width: calc(100% - 32px);
+}

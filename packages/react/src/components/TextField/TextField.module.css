@@ -1,0 +1,551 @@
+/* Cores por token do tema (padrao Button): --tf-bg/--tf-fg sao injetadas
+   via inline style pelo componente (utils/color.ts → resolveM3ColorPair),
+   funcionando para qualquer token de ColorNamesTypes; sem a prop `color`,
+   vale o padrao do M3 (surface). O container e o texto do campo consomem
+   essas variaveis. */
+.container {
+    --tf-bg: var(--md-sys-color-surface);
+    --tf-fg: var(--md-sys-color-on-surface);
+    color: var(--tf-fg);
+    background: var(--tf-bg);
+    box-shadow: var(--shadow);
+    box-sizing: border-box;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* fluido: ocupa o espaco disponivel ate 300px, sem estourar telas estreitas */
+    width: 100%;
+    max-width: 300px;
+    font-weight: 600;
+}
+
+/* Placeholder: base no token oficial do M3 para hints (on-surface-variant),
+   atenuado a 70% para nunca ser confundido com valor digitado — vale em
+   todos os temas, inclusive high-contrast onde o token fica idêntico ao
+   conteúdo. */
+.input_field::placeholder {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 70%, transparent);
+    opacity: 1; /* evita a atenuação dupla do user-agent */
+}
+
+.input_field {
+    padding: 12px 14px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: color-mix(
+        in srgb,
+        var(--md-sys-color-outline) 50%,
+        transparent
+    );
+    border-radius: 8px;
+    color: var(--md-sys-color-on-surface);
+    font-size: 16px;
+    font-weight: 400;
+    outline: none;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.input_field:disabled {
+    cursor: not-allowed;
+}
+
+/* Slots de ícone (M3): os do lado direito podem ser <button>
+   (olhinho de senha, limpar, caret) — reset para não herdarem o
+   estilo nativo de botão. */
+.icon_left,
+.icon_right {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+/* Slot de erro (M3): ícone de erro à direita, não interativo.
+   Mesma cor da borda e do texto de erro (seletores compostos para
+   vencerem a especificidade das regras de ícone por variante). */
+.variant_filled .icon_right.error_icon,
+.variant_outlined .icon_right.error_icon {
+    color: var(--md-sys-color-error);
+    cursor: default;
+}
+
+.variant_filled .icon_right.error_icon:hover,
+.variant_outlined .icon_right.error_icon:hover {
+    background: transparent;
+}
+
+.input_field:hover {
+    border-color: var(--md-sys-color-outline);
+    box-shadow: var(--shadow);
+}
+.input_field:focus {
+    border-color: var(--md-sys-color-primary);
+    border-width: 2px;
+    border-style: solid;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 400;
+    box-shadow: var(--shadow);
+}
+
+/* ─────────────────────────────────────────────
+   Variant: Filled (Material 3)
+   Fundo preenchido, cantos superiores arredondados,
+   indicador de foco na borda inferior (1px → 2px),
+   label flutuante e ícones à esquerda/direita.
+   ───────────────────────────────────────────── */
+
+/* ---------- Variant: Filled (original) ----------- */
+.variant_filled .field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    /* Metricas intrinsecas do M3 text field: 16px de padding horizontal
+     e 56px de altura (--tf-height permite ajuste via prop `dimension`) */
+    padding: 0 16px;
+    min-height: var(--tf-height, 56px);
+    /* background handled by variant classes */
+    border-bottom-style: solid;
+    border-bottom-width: 2px;
+    border-bottom-color: color-mix(
+        in srgb,
+        var(--md-sys-color-outline) 50%,
+        transparent
+    );
+    transition:
+        border-bottom-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+.variant_filled .field:global(.primary) {
+    background: var(--md-sys-color-on-primary);
+}
+
+/* Hover (Material 3): linha inferior em destaque e um pouco mais
+   espessa (2px → 3px). O 3º pixel é feito com box-shadow inset para
+   não causar reflow do layout, como já feito na variante outlined. */
+.variant_filled .field:hover {
+    /* state layer M3: 8% da cor de conteudo sobre o fundo do container,
+       funcionando tanto no padrao (surface) quanto nas cores da prop `color` */
+    background: color-mix(in srgb, var(--tf-fg) 8%, transparent);
+    border-bottom-style: solid;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--md-sys-color-on-surface);
+    box-shadow: inset 0 -1px 0 0 var(--md-sys-color-on-surface);
+}
+
+.variant_filled .field:focus-within {
+    border-bottom-style: solid;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--md-sys-color-primary);
+}
+
+.variant_filled .input_field {
+    flex: 1;
+    /* sem padding vertical proprio: a altura vem do min-height do campo
+     e do --padding-y da escala, evitando soma dupla */
+    padding: 0;
+    border: none;
+    background: transparent;
+    /* texto legivel sobre o fundo colorido (padrao ou prop `color`) */
+    color: var(--tf-fg);
+}
+
+.variant_filled .input_field:hover,
+.variant_filled .input_field:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.variant_filled .label {
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+    transition:
+        top 0.2s ease,
+        font-size 0.2s ease,
+        color 0.2s ease;
+}
+
+.variant_filled .label_floated {
+    top: 10px;
+    font-size: 12px;
+    /* atenuado sobre o fundo do container (qualquer cor da prop `color`) */
+    color: color-mix(in srgb, var(--tf-fg) 70%, transparent);
+}
+
+.variant_filled .icon_left,
+.variant_filled .icon_right {
+    display: inline-flex;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    padding: 4px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.variant_filled .icon_left:hover,
+.variant_filled .icon_right:hover {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 8%,
+        transparent
+    );
+}
+
+.variant_filled .feedback_error {
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--md-sys-color-error);
+}
+
+.variant_filled .feedback_helper {
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.variant_filled .feedback_counter {
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: right;
+}
+
+/* Desabilitado (M3): fundo on-surface 12%, conteúdo em 38%,
+   sem state layers nem ícones do slot direito. */
+.variant_filled:has(input:disabled) {
+    --tf-fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 12%,
+        transparent
+    );
+}
+
+.variant_filled:has(input:disabled) .field,
+.variant_filled:has(input:disabled) .field:hover,
+.variant_filled:has(input:disabled) .field:focus-within {
+    background: transparent;
+    border-bottom-color: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 38%,
+        transparent
+    );
+    box-shadow: none;
+}
+
+.variant_filled:has(input:disabled) .icon_right {
+    display: none;
+}
+
+/* ─────────────────────────────────────────────
+   Variant: Outlined (Material 3)
+   Borda completa (1px) com cantos arredondados,
+   fundo transparente, label flutuante com "recorte"
+   na borda superior e foco que engrossa a borda (1px → 2px).
+   ───────────────────────────────────────────── */
+.variant_outlined {
+    padding: 0;
+    gap: 6px;
+}
+
+.variant_outlined .field {
+    /* Fill do campo: transparente em repouso, leve no hover/foco.
+     Reutilizado pelo label flutuante para criar o "recorte" na borda. */
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* Metricas intrinsecas do M3 text field: 16px de padding horizontal
+     e 56px de altura (--tf-height permite ajuste via prop `dimension`) */
+    min-height: var(--tf-height, 56px);
+    padding: 0 16px;
+    background: transparent;
+    border-style: solid;
+    border-width: 2px;
+    border-color: color-mix(
+        in srgb,
+        var(--md-sys-color-outline) 50%,
+        transparent
+    );
+
+    border-radius: 4px;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Hover (Material 3): borda em destaque e um pouco mais espessa
+   (2px → 3px). O 3º pixel usa box-shadow inset para não causar
+   reflow do layout, como já feito no foco. */
+.variant_outlined .field:hover {
+    border-color: var(--md-sys-color-outline);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 4%,
+        transparent
+    );
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+}
+
+/* Foco: borda engrossa de 1px → 2px na cor primária.
+   O 2º px é feito com box-shadow inset para não causar reflow. */
+.variant_outlined .field:focus-within {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+    background: color-mix(in srgb, var(--md-sys-color-primary) 4%, transparent);
+}
+
+.variant_outlined .input_field {
+    flex: 1;
+    min-width: 0;
+    /* sem padding vertical proprio: a altura vem do min-height do campo,
+     evitando soma dupla */
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--tf-fg);
+    font-size: 16px;
+}
+
+.variant_outlined .input_field:hover,
+.variant_outlined .input_field:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.variant_outlined .label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 16px;
+    pointer-events: none;
+    padding: 0 4px;
+    background: transparent;
+    transition:
+        top 0.2s ease,
+        font-size 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.variant_outlined .label_floated {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    background: var(--md-sys-color-surface);
+}
+
+.variant_outlined .icon_left,
+.variant_outlined .icon_right {
+    display: inline-flex;
+    align-items: center;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.variant_outlined .icon_left:hover,
+.variant_outlined .icon_right:hover {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 8%,
+        transparent
+    );
+    color: var(--md-sys-color-on-surface);
+}
+
+.variant_outlined .feedback_error {
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--md-sys-color-error);
+}
+
+.variant_outlined .feedback_helper {
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.variant_outlined .feedback_counter {
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: right;
+}
+
+/* Desabilitado (M3): borda on-surface 12%, conteúdo em 38%,
+   sem state layers nem ícones do slot direito. */
+.variant_outlined:has(input:disabled) {
+    --tf-fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+
+.variant_outlined:has(input:disabled) .field,
+.variant_outlined:has(input:disabled) .field:hover,
+.variant_outlined:has(input:disabled) .field:focus-within {
+    background: transparent;
+    border-color: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 12%,
+        transparent
+    );
+    box-shadow: none;
+}
+
+.variant_outlined:has(input:disabled) .icon_right {
+    display: none;
+}
+
+/* ─────────────────────────────────────────────
+   Estado de erro (validação falhou)
+   Borda vermelha, respeitando o layout de cada variante.
+   Tem especificidade maior que hover/focus para prevalecer.
+   ───────────────────────────────────────────── */
+.variant_filled.has_error .field {
+    border-bottom-color: var(--md-sys-color-error);
+}
+/* M3: conteúdo digitado e label acompanham a cor de erro. */
+.variant_filled.has_error .input_field,
+.variant_filled.has_error .label {
+    color: var(--md-sys-color-error);
+}
+.variant_filled.has_error .field:hover,
+.variant_filled.has_error .field:focus-within {
+    border-bottom-color: var(--md-sys-color-error);
+}
+.variant_filled.has_error .field:hover {
+    box-shadow: inset 0 -1px 0 0 var(--md-sys-color-error);
+}
+
+.variant_outlined.has_error .field {
+    border-color: var(--md-sys-color-error);
+}
+.variant_outlined.has_error .input_field,
+.variant_outlined.has_error .label_floated {
+    color: var(--md-sys-color-error);
+}
+.variant_outlined.has_error .field:hover,
+.variant_outlined.has_error .field:focus-within {
+    border-color: var(--md-sys-color-error);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-error);
+}
+/*vaiante filled_tonal*/
+
+/* ─────────────────────────────────────────────
+   Modo seleção (options)
+   O campo vira um dropdown: input somente leitura com
+   seta (ou botão de limpar) e um menu de opções abaixo.
+   Somente aplicado quando a prop `options` é passada.
+   ───────────────────────────────────────────── */
+.select_menu {
+    /* Altura de um item do menu (mantida em sincronia com .select_option) */
+    --select-option-h: 36px;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    background: var(--md-sys-color-surface-container);
+    border-radius: 4px;
+    /* Altura máxima mostra 3 itens inteiros + metade do 4º (indicador de
+       rolagem): padding-top 8px + 3.5 itens (126px) = 134px. Com mais de
+       3 itens o menu para de crescer e rola internamente. border-box é
+       obrigatório para o max-height incluir o padding vertical. */
+    box-sizing: border-box;
+    max-height: calc(var(--select-option-h) * 3.5 + 8px);
+    overflow-y: auto;
+}
+
+/* menuPosition="top": abre para cima do campo */
+.select_menu_top {
+    top: auto;
+    bottom: calc(100% + 4px);
+}
+
+/* menuPosition="left" / "right": abre lateralmente; o menu usa a
+   largura intrínseca do conteúdo (não estica junto ao campo). */
+.select_menu_left,
+.select_menu_right {
+    top: 0;
+    left: auto;
+    right: auto;
+}
+
+.select_menu_left {
+    right: calc(100% + 4px);
+}
+
+.select_menu_right {
+    left: calc(100% + 4px);
+}
+
+.select_option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    /* Altura fixa: 20px de padding-y + 16px de line-height = 36px
+       (variável --select-option-h do .select_menu depende desse valor) */
+    padding: 10px 16px;
+    line-height: 16px;
+    color: var(--md-sys-color-on-surface);
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.select_option:hover,
+.select_option_active {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) 8%,
+        transparent
+    );
+}
+
+.select_option_selected {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary) 12%,
+        transparent
+    );
+}
+
+.select_option_selected::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    height: 50%;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--md-sys-color-primary);
+}
+
+.select_caret_open {
+    transform: rotate(180deg);
+}

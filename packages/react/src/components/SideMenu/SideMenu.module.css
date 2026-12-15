@@ -1,0 +1,452 @@
+/* SideMenu.module.css — menu lateral (sidebar) do uni-ui-react
+ *
+ * Mesma técnica do Button/CheckBox: usa tokens diretos do tema
+ * (--md-sys-color-*) e classes CSS Modules + color-mix().
+ *
+ * Suporta:
+ * - Colapsado (apenas ícones) via .collapsed
+ * - Responsivo (colapsa em telas ≤ 1024px) via .responsive
+ * - Lado direito via .right
+ * - Submenu accordion via .submenu / .submenuOpen
+ * - Submenu flyout via .flyout / .submenuFlyout
+ */
+
+/* ── Container (nav) ────────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  min-height: 100%;
+  padding: 8px;
+  background-color: var(--md-sys-color-surface);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: var(--md-sys-color-outline-variant);
+  box-shadow: var(--shadow, none);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.25s ease;
+}
+
+/* ── Sized (consome variáveis globais size-*) ───────────── */
+.sized {
+  font-size: 0.9375rem;
+}
+
+/* ── Lado direito ───────────────────────────────────────── */
+.right {
+  border-right-width: 0;
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: var(--md-sys-color-outline-variant);
+}
+
+/* ── Cabeçalho / Rodapé ─────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  min-height: 48px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  min-height: 48px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--md-sys-color-outline-variant);
+}
+
+/* ── Lista de itens ─────────────────────────────────────── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.li {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Item ───────────────────────────────────────────────── */
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    padding 0.25s ease,
+    gap 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover (state layer) */
+.item:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 8%,
+    transparent
+  );
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Focus visível */
+.item:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Pressed */
+.item:active:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) 12%,
+    transparent
+  );
+}
+
+/* ── Ícone ──────────────────────────────────────────────── */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ── Rótulo ─────────────────────────────────────────────── */
+.label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.15s ease 0.15s;
+}
+
+/* ── Badge ──────────────────────────────────────────────── */
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease 0.15s;
+}
+
+.badgeActive {
+  background-color: var(--md-sys-color-primary);
+}
+
+/* ── Chevron (submenu) ──────────────────────────────────── */
+.chevron {
+  flex-shrink: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    transform 0.2s ease,
+    opacity 0.15s ease 0.15s;
+}
+
+.chevronExpanded {
+  transform: rotate(90deg);
+}
+
+/* ── Item ativo ─────────────────────────────────────────── */
+.itemActive {
+  color: var(--md-sys-color-on-primary-container);
+  font-weight: 600;
+  background-color: var(--md-sys-color-primary-container);
+}
+
+.itemActive .icon {
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* ── Desabilitado ───────────────────────────────────────── */
+.itemDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Submenu (accordion) ────────────────────────────────── */
+.submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.submenuOpen {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+/* Itens aninhados: indentação à esquerda */
+.itemChild {
+  padding-left: 44px;
+  font-size: 0.875rem;
+}
+
+/* ── Submenu em modo flyout (popover lateral) ───────────── */
+.flyout .li {
+  position: relative;
+}
+
+.flyout,
+.flyout .list {
+  overflow: visible;
+}
+
+.flyout .submenuFlyout {
+  position: absolute;
+  top: 0;
+  left: calc(100% - 4px);
+  min-width: 200px;
+  max-height: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 50;
+  padding: 6px;
+  margin: 0;
+  background-color: var(--md-sys-color-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+  box-shadow: var(--shadow, var(--md-sys-elevation-level4));
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s ease,
+    transform 0.18s ease;
+  transform: translateX(-6px);
+}
+
+/* Menu à direita: flyout abre para a esquerda */
+.right .submenuFlyout {
+  left: auto;
+  right: calc(100% - 4px);
+  transform: translateX(6px);
+}
+
+.flyout .submenuFlyout.submenuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Itens do flyout: sem indentação (já estão no popover) */
+.flyout .submenuFlyout .itemChild {
+  padding-left: 12px;
+}
+
+/* ── Colapsado (apenas ícones) ──────────────────────────── */
+.collapsed {
+  width: 72px;
+  transition: width 0.25s ease 0.15s;
+}
+
+.collapsed .label {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.collapsed .chevron {
+  opacity: 0;
+  transition:
+    transform 0.2s ease,
+    opacity 0.15s ease;
+}
+
+.collapsed .badge {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Os rótulos dentro do flyout devem continuar visíveis. */
+.collapsed .submenuFlyout .label {
+  opacity: 1;
+}
+
+.collapsed .submenuFlyout .chevron {
+  opacity: 1;
+}
+
+.collapsed .submenuFlyout .badge {
+  opacity: 1;
+}
+
+.collapsed .item {
+  padding: 8px 16px;
+  gap: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    padding 0.25s ease 0.15s,
+    gap 0.25s ease 0.15s;
+}
+
+.collapsed .itemChild {
+  padding-left: 8px;
+}
+
+/* Submenu accordion fica oculto quando colapsado. */
+.collapsed .submenu:not(.submenuFlyout) {
+  display: none;
+}
+
+/* Itens dentro do flyout: alinhados à esquerda. */
+.collapsed .submenuFlyout .item {
+  justify-content: flex-start;
+  padding: 8px 12px;
+  gap: 12px;
+}
+
+.collapsed .submenuFlyout .itemChild {
+  padding-left: 12px;
+}
+
+/* Cabeçalho/rodapé centralizados quando colapsado */
+.collapsed .header,
+.collapsed .footer {
+  justify-content: center;
+  padding: 8px;
+}
+
+/* ── Responsivo: colapsa em telas pequenas ──────────────── */
+@media (max-width: 1024px) {
+  .responsive {
+    width: 72px;
+    transition: width 0.25s ease 0.15s;
+  }
+
+  .responsive .label {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .responsive .chevron {
+    opacity: 0;
+    transition:
+      transform 0.2s ease,
+      opacity 0.15s ease;
+  }
+
+  .responsive .badge {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .responsive .submenuFlyout .label {
+    opacity: 1;
+  }
+
+  .responsive .submenuFlyout .chevron {
+    opacity: 1;
+  }
+
+  .responsive .submenuFlyout .badge {
+    opacity: 1;
+  }
+
+  .responsive .item {
+    padding: 8px 16px;
+    gap: 0;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      padding 0.25s ease 0.15s,
+      gap 0.25s ease 0.15s;
+  }
+
+  .responsive .itemChild {
+    padding-left: 8px;
+  }
+
+  .responsive .submenu:not(.submenuFlyout) {
+    display: none;
+  }
+
+  .responsive .submenuFlyout .item {
+    justify-content: flex-start;
+    padding: 8px 12px;
+    gap: 12px;
+  }
+
+  .responsive .submenuFlyout .itemChild {
+    padding-left: 12px;
+  }
+
+  .responsive .header,
+  .responsive .footer {
+    justify-content: center;
+    padding: 8px;
+  }
+}
+
+/* ── Responsivo: em telas estreitas o flyout fechado não pode
+   gerar overflow horizontal (elemento absoluto ainda conta para
+   a área rolável). Ele só é renderizado/posicionado quando aberto. ── */
+@media (max-width: 480px) {
+  .flyout .submenuFlyout {
+    display: none;
+  }
+
+  .flyout .submenuFlyout.submenuOpen {
+    display: flex;
+    /* mantém o popover dentro da viewport ao abrir */
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 88px);
+  }
+}

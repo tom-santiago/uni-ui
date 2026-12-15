@@ -1,0 +1,37 @@
+/* View — componente unificado (equivalente ao <View> do React Native).
+   Posicionamento/respiro via variáveis CSS locais setadas inline pelo
+   componente (--view-justify/--view-align/--view-py/--view-px/--view-bg),
+   sem depender de classes globais de padding. */
+
+.container {
+    /* Transparente por padrão; a prop `color` preenche --view-bg
+     (utilitário de desenvolvimento para visualizar limites do container). */
+    background-color: var(--view-bg, transparent);
+
+    display: flex;
+
+    /* Eixo principal do pai → justify-content; transversal → align-items. */
+    justify-content: var(--view-justify, flex-start);
+    align-items: var(--view-align, stretch);
+
+    /* Respiro em cada eixo de forma independente (não colide entre si). */
+    padding-block: var(--view-py, 0);
+    padding-inline: var(--view-px, 0);
+
+    /* Permite encolher abaixo do tamanho do conteúdo, respeitando o limite
+    do `flex` (o padrão do CSS é min-width/min-height: auto, que impede). */
+    min-width: 0;
+    min-height: 0;
+    /* Nota: `overflow-wrap` é herdado — defina uma vez no root da aplicação
+    (overflow-wrap: break-word) e ele cobre todos os descendentes, evitando
+    recalcular estilo em cada View (componente mais quente da lib). */
+}
+
+/* flex-direction é estático por direção — classe vale mais que estilo inline. */
+.column {
+    flex-direction: column;
+}
+
+.row {
+    flex-direction: row;
+}

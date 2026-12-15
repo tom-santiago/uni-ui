@@ -1,0 +1,212 @@
+/* ============================================================
+   Accordion — Material 3
+   Lista de itens expansíveis com animação suave de altura.
+   Usa classes globais (text-color-*, border-color-*)
+   que definem variáveis CSS, consumidas via var(--md-sys-color-*, fallback).
+   ============================================================ */
+
+/* ── Container ────────────────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  /* color: inherit; */
+}
+
+.itemDivider {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* ── Cabeçalho (botão) ────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 4px;
+  margin: 0;
+  border: none;
+  /* Tipografia própria (body-medium) — não depende da typescale do
+     container (getTypographyClass), que usa label-small e ficaria
+     pequena/errada para um título de item de lista. */
+  font-family: var(--md-sys-typescale-body-medium-font, inherit);
+  font-size: var(--md-sys-typescale-body-medium-size, 14px);
+  font-weight: var(--md-sys-typescale-body-medium-weight, 500);
+  line-height: var(--md-sys-typescale-body-medium-line-height, 20px);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking, normal);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.header:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-shadow) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%),
+    transparent
+  );
+}
+
+/* O anel de foco usa o contraste (--acc-fg) para ficar visível contra o
+   próprio fundo primary do cabeçalho. */
+.header:focus-visible {
+  outline: 2px solid var(--acc-fg, var(--md-sys-color-primary));
+  outline-offset: 2px;
+}
+
+/* M3: conteúdo desabilitado aplica state constraint de 38% de opacidade. */
+.headerDisabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+/* ── Ícone opcional à esquerda ────────────────────────────── */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+/* ── Título ───────────────────────────────────────────────── */
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Ícone +/− (duas barras; a vertical gira e some) ──────── */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-shadow) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%),
+    transparent
+  );
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.toggleBar {
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  /* Opacidade também transiciona: ao abrir, a barra vertical some
+     suavemente (sem o fade, o "+" virava "−" de forma instantânea) */
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Barra vertical (segunda) — some quando aberto, virando "−" */
+.toggleBar:nth-child(2) {
+  transform: rotate(90deg);
+}
+
+.toggleOpen .toggleBar:nth-child(2) {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+/* ── Painel (conteúdo) — animação via grid-template-rows ──── */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.panelOpen {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.content {
+  padding: 0 4px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: inherit;
+}
+
+/* ============================================================
+   Cores dos cabeçalhos — par (--acc-bg/--acc-fg) é injetado via
+   inline style (padrão Button), com fallback para a cor primary.
+   ============================================================ */
+.list .header:not(:disabled),
+.card .header:not(:disabled) {
+  background-color: var(--acc-bg, var(--md-sys-color-primary));
+  color: var(--acc-fg, var(--md-sys-color-on-primary));
+}
+
+.list .header:not(:disabled):hover,
+.card .header:not(:disabled):hover {
+  background-color: color-mix(
+    in srgb,
+    var(--acc-hover, var(--acc-fg, var(--md-sys-color-on-primary))) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%),
+    var(--acc-bg, var(--md-sys-color-primary))
+  );
+}
+
+/* ============================================================
+   Layout "card" — itens separados como cards (estilo Material elevated)
+   ============================================================ */
+.card {
+  gap: 12px;
+}
+
+.card .header {
+  padding: 18px 20px;
+  border-radius: 0;
+}
+
+/* Cada item vira um card elevado */
+.card .item {
+  background: var(--md-sys-color-surface-container);
+  border-radius: 12px;
+  box-shadow: var(--acc-elevation, var(--md-sys-elevation-level1));
+  overflow: hidden;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Remove o divisor (os cards já estão separados) */
+.card .itemDivider {
+  border-top-width: 0;
+}
+
+/* Conteúdo do card — separação sutil do cabeçalho */
+.card .content {
+  padding: 20px 20px 20px;
+  border: none;
+  margin-top: 0;
+}
+
+/* Chevron (seta) do layout card */
+.chevron {
+  flex-shrink: 0;
+  transition:
+    transform 0.25s ease,
+    color 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
