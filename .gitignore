@@ -22,3 +22,5 @@ rn-test-app/android/
 
 # SO
 Thumbs.db
+.mcp.json
+.kilo/
