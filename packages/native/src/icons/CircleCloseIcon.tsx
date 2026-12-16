@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type CircleCloseIconProps = StrokeIconProps;
 
 /**
- * Ícone "CircleCloseIcon" — cancelar/fechar — estilo Material 3.
+ * Icon "CircleCloseIcon" — cancel/close — Material 3 style.
  *
  * @example <CircleCloseIcon />
  */

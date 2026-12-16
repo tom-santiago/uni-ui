@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type PhoneIconProps = StrokeIconProps;
 
 /**
- * Ícone "PhoneIcon" — telefone — estilo Material 3.
+ * Icon "PhoneIcon" — phone — Material 3 style.
  *
  * @example <PhoneIcon />
  */

@@ -10,34 +10,34 @@ export type ViewDirection = "row" | "column";
 
 export interface ViewProps extends RNViewProps {
   /**
-   * Direção do eixo principal (padrão: `column`, igual ao React Native).
+   * Main axis direction (default: `column`, same as React Native).
    */
   direction?: ViewDirection;
-  /** Proporção de espaço no eixo principal do PAI (modelo RN: `flex: N`). */
+  /** Space share on the PARENT main axis (RN model: `flex: N`). */
   flex?: number;
-  /** Espaço (px) entre os filhos. */
+  /** Space (px) between children. */
   gap?: number;
-  /** Quando `true`, os filhos quebram para a próxima linha quando não couberem. */
+  /** When `true`, children wrap to the next line when they do not fit. */
   wrap?: boolean;
   /**
-   * Cor de fundo por nome de tema M3 (ex.: "primary", "surface").
-   * Resolve via `useTheme()` — requer um `ThemeProvider` ancestor.
+   * Background color by M3 theme name (e.g. "primary", "surface").
+   * Resolves via `useTheme()` — requires an ancestor `ThemeProvider`.
    */
   color?: string;
   /**
-   * Alinhamento dos filhos em termos absolutos (top/center/bottom,
-   * left/center/right) — mesma API do View web.
+   * Child alignment in absolute terms (top/center/bottom,
+   * left/center/right) — same API as web View.
    */
   position?: ViewPosition;
-  /** Respiro vertical (px). */
+  /** Vertical padding (px). */
   paddingVertical?: number;
-  /** Respiro horizontal (px). */
+  /** Horizontal padding (px). */
   paddingHorizontal?: number;
-  /** Dimensões (número = px; limites com nomes do RN). */
+  /** Dimensions (number = px; limits with RN names). */
   dimension?: DimensionProps;
 }
 
-// Valor absoluto → alinhamento FlexLayout, por eixo.
+// Absolute value → FlexLayout alignment, per axis.
 const MAIN_ALIGN: Record<string, ViewStyle["justifyContent"]> = {
   top: "flex-start",
   center: "center",
@@ -50,13 +50,13 @@ const CROSS_ALIGN: Record<string, ViewStyle["alignItems"]> = {
 };
 
 /**
- * View — componente de layout unificado, API idêntica ao View web
- * (que espelha o `<View>` do React Native).
+ * View — unified layout component, API identical to web View
+ * (which mirrors React Native's `<View>`).
  *
  * @example
  * ```tsx
  * <View direction="column" gap={16} paddingHorizontal={24} flex={1}>
- *   <Text>Conteúdo</Text>
+ *   <Text>Content</Text>
  * </View>
  * ```
  */
@@ -87,7 +87,7 @@ export const View = React.memo(function View({
 
     return {
       flexDirection: direction,
-      // !== undefined preserva gap={0}/flex={0}.
+      // !== undefined preserves gap={0}/flex={0}.
       ...(flex !== undefined ? { flex } : {}),
       ...(gap !== undefined ? { gap } : {}),
       ...(wrap ? { flexWrap: "wrap" } : {}),

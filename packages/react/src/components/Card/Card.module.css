@@ -1,11 +1,10 @@
 /* ============================================================
    Card — Material 3
-   Filled/tonal: as cores (--card-bg/--card-fg/--card-hover) são
-   injetadas via inline style pela prop `color` (padrão primary);
-   os outros variantes usam os tokens diretos do tema. O state
-   layer só existe em cards interativos e mistura a cor de
-   destaque com o fundo via color-mix() (opacidades oficiais
-   --md-sys-state-*).
+   Filled/tonal: the colors (--card-bg/--card-fg/--card-hover) are
+   injected via inline style from the `color` prop (default primary);
+   the other variants use direct theme tokens. The state layer only
+   exists on interactive cards and mixes the accent color with the
+   background via color-mix() (official --md-sys-state-* opacities).
    ============================================================ */
 
 .container {
@@ -14,8 +13,8 @@
     border: none;
     background-color: var(--card-bg);
     color: var(--card-fg, var(--md-sys-color-on-primary));
-    /* --padding-y/--padding-x vêm da classe global padding-* no elemento
-       (padrão Button); fallback extra-small evita padding colapsado. */
+    /* --padding-y/--padding-x come from the global padding-* class on the
+       element (Button pattern); extra-small fallback avoids collapsed padding. */
     padding:
         var(--padding-y, var(--extra-small-padding-y))
         var(--padding-x, var(--extra-small-padding-x));
@@ -31,14 +30,14 @@
         border-color 0.2s ease;
 }
 
-/* Card interativo (com onClick): cursor pointer + sem seleção de texto */
+/* Interactive card (with onClick): pointer cursor + no text selection */
 .container.interactive {
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
 }
 
-/* OUTLINED — borda 2px na cor do tema (fundo transparente, texto on-surface) */
+/* OUTLINED — 2px border in the theme color (transparent background, on-surface text) */
 .container.outlined {
     --card-bg: transparent;
     --card-hover: var(--md-sys-color-on-surface);
@@ -46,8 +45,8 @@
     color: var(--md-sys-color-on-surface);
 }
 
-/* ─ Content ─ linha de conteúdo (ícones + children), mesmo padrão do Button.
-   O wrapper só existe quando há ícones. */
+/* ─ Content ─ content row (icons + children), same pattern as Button.
+   The wrapper only exists when there are icons. */
 .content {
     display: flex;
     align-items: center;
@@ -62,7 +61,7 @@
     line-height: 1;
 }
 
-/* Título — tipografia M3 title-medium via tokens (com fallback) */
+/* Title — M3 title-medium typography via tokens (with fallback) */
 .cardTitle {
     font-family: var(--md-sys-typescale-title-medium-font, inherit);
     font-weight: var(--md-sys-typescale-title-medium-weight, 500);
@@ -72,8 +71,8 @@
     margin: 0 0 8px;
 }
 
-/* STATE LAYER — só em cards interativos; hover e focus com as
-   opacidades oficiais M3, cada uma na sua regra. */
+/* STATE LAYER — only on interactive cards; hover and focus with the
+   official M3 opacities, each in its own rule. */
 .container.interactive:hover {
     background-color: color-mix(
         in srgb,
@@ -88,10 +87,10 @@
         var(--card-hover) calc(var(--md-sys-state-focus-state-layer-opacity) * 100%),
         var(--card-bg)
     );
-    /* Anel de foco visível para navegação por teclado (o state layer
-       de fundo sozinho fica sutil sobre superfícies claras). */
-    /* --card-fg é o par de contraste da variante (ex.: on-primary em
-       filled), garantindo o anel visível contra o próprio fundo. */
+    /* Visible focus ring for keyboard navigation (the background state
+       layer alone is too subtle on light surfaces). */
+    /* --card-fg is the variant's contrast pair (e.g. on-primary in
+       filled), guaranteeing the ring is visible against the background. */
     outline: 2px solid var(--card-fg, var(--md-sys-color-primary));
     outline-offset: -2px;
 }
@@ -100,14 +99,14 @@
     background-color: var(--card-bg);
 }
 
-/* TONAL — o par tonal (ex.: primary-container/on-primary-container) é
-   injetado via inline style (prop `color` + tonal); a regra existe como
-   fallback para `color:` caso a injeção não aconteça. */
+/* TONAL — the tonal pair (e.g. primary-container/on-primary-container) is
+   injected via inline style (`color` prop + tonal); the rule exists as a
+   fallback for `color:` in case the injection does not happen. */
 .container.tonal {
     color: var(--card-fg, var(--md-sys-color-on-primary-container));
 }
 
-/* ELEVATED — surface-container-high + sombra de elevação level1 */
+/* ELEVATED — surface-container-high + level1 elevation shadow */
 .container.elevated {
     --card-bg: var(--md-sys-color-surface-container-high);
     --card-hover: var(--md-sys-color-on-surface);
@@ -115,9 +114,9 @@
     box-shadow: var(--md-sys-elevation-level1);
 }
 
-/* ─ Disabled ─ opacidade M3 (0.38). O pointer-events foi removido
-   para que o cursor not-allowed seja visível; a interatividade já é
-   desligada no componente quando disabled. */
+/* ─ Disabled ─ M3 opacity (0.38). pointer-events was removed so the
+   not-allowed cursor stays visible; interactivity is already turned off
+   in the component when disabled. */
 .disabled {
     opacity: 0.38;
     cursor: not-allowed;

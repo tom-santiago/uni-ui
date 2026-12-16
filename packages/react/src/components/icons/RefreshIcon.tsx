@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type RefreshIconProps = StrokeIconProps;
 
 /**
- * Ícone "RefreshIcon" — atualizar/recarregar — estilo Material 3.
+ * "RefreshIcon" — refresh/reload — Material 3 style.
  *
  * @example <RefreshIcon />
  */

@@ -21,10 +21,10 @@ import {
 import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 
-/** Variantes de card (M3 define apenas estas quatro — id. web). */
+/** Card variants (M3 defines only these four — same as web). */
 export type CardVariantNamesTypes = "elevated" | "filled" | "tonal" | "outlined";
 
-/** `DimensionProps` → estilo RN (apenas valores numéricos/px se aplicam). */
+/** `DimensionProps` → RN style (only numeric/px values apply). */
 function resolveDimension(dimension?: DimensionProps): ViewStyle {
   const px = (value: number | string | undefined): number | undefined =>
     typeof value === "number" ? value : undefined;
@@ -47,33 +47,33 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
 }
 
 export interface CardProps {
-  /** Variante visual. Padrão: `"filled"`. */
+  /** Visual variant. Default: `"filled"`. */
   variant?: CardVariantNamesTypes;
-  /** Dimensões customizadas do container (apenas números = px em RN). */
+  /** Custom container dimensions (numbers = px only in RN). */
   dimension?: DimensionProps;
-  /** Desabilita o card (opacidade M3 e interação desligada). */
+  /** Disables the card (M3 opacity and interaction off). */
   disabled?: boolean;
-  /** Título exibido no topo do card. */
+  /** Title shown at the top of the card. */
   title?: React.ReactNode;
   /**
-   * Cor do card nas variantes `filled`/`tonal`. Padrão: `"primary"`.
+   * Card color in the `filled`/`tonal` variants. Default: `"primary"`.
    */
   color?: ColorNamesTypes;
-  /** Escala de espaçamento/raio/tipografia. Padrão: `"extra_small"`. */
+  /** Spacing/radius/typography scale. Default: `"extra_small"`. */
   padding?: PaddingSizeNamesTypes;
-  /** Conteúdo à esquerda (ex.: ícone), com respiro de 8px. */
+  /** Content on the left (e.g. icon), with 8px padding. */
   leftIcon?: React.ReactNode;
-  /** Conteúdo à direita (ex.: ícone), com respiro de 8px. */
+  /** Content on the right (e.g. icon), with 8px padding. */
   rightIcon?: React.ReactNode;
-  /** Conteúdo do card. */
+  /** Card content. */
   children?: React.ReactNode;
-  /** Pressionado (só com card interativo e não desabilitado). */
+  /** Pressed (only with an interactive, non-disabled card). */
   onClick?: () => void;
-  /** Estilo adicional do container. */
+  /** Extra container style. */
   style?: StyleProp<ViewStyle>;
-  // Obs.: `titleAs` e `className` do Card web foram removidos — em RN não há
-  // tags de heading nem classes CSS; o título é renderizado como texto com a
-  // tipografia M3 `title-medium`.
+  // Note: web Card's `titleAs` and `className` were removed — RN has no
+  // heading tags or CSS classes; the title renders as text with the M3
+  // `title-medium` typography.
 }
 
 const FALLBACK = {
@@ -85,7 +85,7 @@ const FALLBACK = {
   shadow: "#000000",
 };
 
-/** Estilo base do container conforme a variante (cores literais do tema). */
+/** Base container style per variant (literal theme colors). */
 function cardVariantStyle(
   variant: CardVariantNamesTypes,
   color: ColorNamesTypes,
@@ -117,8 +117,8 @@ function cardVariantStyle(
       fg: onSurface,
     };
   }
-  // Outlined: fundo transparente + borda `outline` (o web usa 2px;
-  // em RN 1px mantém o hairline legível sem exagerar o container).
+  // Outlined: transparent background + `outline` border (web uses 2px;
+  // in RN 1px keeps the hairline legible without exaggerating the container).
   return {
     container: {
       backgroundColor: "transparent",
@@ -130,14 +130,15 @@ function cardVariantStyle(
 }
 
 /**
- * Card — container Material 3, espelhando o Card web.
+ * Card — Material 3 container, mirroring web Card.
  *
- * Quando `onClick` é informado, o container vira `Pressable` interativo.
+ * When `onClick` is provided, the container becomes an interactive
+ * `Pressable`.
  *
  * @example
  * ```tsx
- * <Card variant="elevated" title="Perfil">Conteúdo</Card>
- * <Card variant="outlined" onClick={open}>Toque aqui</Card>
+ * <Card variant="elevated" title="Profile">Content</Card>
+ * <Card variant="outlined" onClick={open}>Tap here</Card>
  * ```
  */
 export const Card = React.memo(function Card({
@@ -212,8 +213,8 @@ export const Card = React.memo(function Card({
     </>
   );
 
-  // Pressable só quando o card é clicável e ativo — cards estáticos nem
-  // pagam o custo do touch responder.
+  // Pressable only when the card is clickable and active — static cards
+  // do not even pay the cost of touch response.
   if (onClick) {
     return (
       <Pressable

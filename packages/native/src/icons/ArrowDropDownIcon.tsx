@@ -4,7 +4,7 @@ import type { IconProps } from "./BaseSvg";
 export type ArrowDropDownIconProps = IconProps;
 
 /**
- * Ícone "ArrowDropDownIcon" — estilo Material 3.
+ * Icon "ArrowDropDownIcon" — Material 3 style.
  *
  * @example <ArrowDropDownIcon />
  */

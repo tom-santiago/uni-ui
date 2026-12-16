@@ -1,13 +1,13 @@
-// ── Tema ──────────────────────────────────────────────────────
+// -- Theme ------------------------------------------------------
 export { ThemeProvider, useTheme, useThemeOptional } from "./theme/ThemeProvider";
 export type { ThemeProviderProps, ThemeValue } from "./theme/ThemeProvider";
 export { resolveThemeColor, resolveThemeColorPair } from "./theme/themeColors";
 export type { ThemeColorPair } from "./theme/themeColors";
 
-// ── Reexport do core (tema + tokens + tipos) ──────────────────
+// -- Core re-export (theme + tokens + types) ------------------
 export * from "uni-ui-core";
 
-// ── Componentes ───────────────────────────────────────────────
+// -- Components -----------------------------------------------
 export { View } from "./components/View";
 export type { ViewProps, ViewDirection } from "./components/View";
 
@@ -46,10 +46,10 @@ export type {
   LoadingSolidConfig,
 } from "./components/Loading";
 
-// ── Contextos ─────────────────────────────────────────────────
-// O `FormContext` já é definido em `contexts/FormContext.ts` e consumido
-// pelo componente `Form` (que faz o provider). O gating de submit do web
-// (type="submit") vira, em RN, consumo de `isValid` via `useFormContext()`.
+// -- Contexts -------------------------------------------------
+// `FormContext` is defined in `contexts/FormContext.ts` and consumed by
+// the `Form` component (which provides it). The web's submit gating
+// (type="submit") becomes consuming `isValid` via `useFormContext()` in RN.
 export { FormContext, useFormContext } from "./contexts/FormContext";
 export type {
   FormContextProps,
@@ -59,9 +59,9 @@ export type {
   FormValues,
 } from "./contexts/FormContext";
 
-// ── Ícones (SVG via react-native-svg, peer dep opcional) ──────
+// -- Icons (SVG via react-native-svg, optional peer dep) ------
 export * from "./icons";
-// ── Componentes de seleção (CheckBox / Radio / Switch) ───────
+// -- Selection components (CheckBox / Radio / Switch) --------
 export { CheckBox } from "./components/CheckBox";
 export type { CheckBoxProps } from "./components/CheckBox";
 
@@ -71,7 +71,7 @@ export type { RadioProps, RadioAppearanceProps } from "./components/Radio";
 export { Switch } from "./components/Switch";
 export type { SwitchProps, SwitchAppearanceProps } from "./components/Switch";
 
-// ── Formulário (TextField + Form) ─────────────────────────────
+// -- Form (TextField + Form) ----------------------------------
 export { TextField } from "./components/TextField";
 export type {
   TextFieldProps,
@@ -83,7 +83,7 @@ export type {
 export { Form } from "./components/Form";
 export type { FormProps, FormRef } from "./components/Form";
 
-// ── Navegação/seleção (Accordion / ButtonGroup) ──────────────
+// -- Navigation/selection (Accordion / ButtonGroup) -----------
 export { Accordion } from "./components/Accordion";
 export type { AccordionProps, AccordionItem, AccordionVariant } from "./components/Accordion";
 
@@ -94,7 +94,7 @@ export type {
   ButtonGroupVariantNamesTypes,
 } from "./components/ButtonGroup";
 
-// ── Diálogos ───────────────────────────────────────────────────
+// -- Dialogs ---------------------------------------------------
 export { Dialogs } from "./components/Dialogs";
 export type {
   DialogsProps,
@@ -104,10 +104,10 @@ export type {
   DialogsButtons,
 } from "./components/Dialogs";
 
-// ── Pickers (DatePicker / TimePicker) ─────────────────────────
-// Obs.: a casca de modal (surface card em `Modal` com scrim 32%) é
-// duplicada entre os dois arquivos — cada picker a embute inline de
-// propósito para não criar dependência cruzada entre componentes.
+// -- Pickers (DatePicker / TimePicker) -------------------------
+// Note: the modal shell (surface card in a `Modal` with 32% scrim) is
+// duplicated between the two files — each picker embeds it inline on
+// purpose to avoid a cross dependency between components.
 export { DatePicker } from "./components/DatePicker";
 export type {
   DatePickerProps,
@@ -122,7 +122,7 @@ export type {
   TimePickerAppearance,
 } from "./components/TimePicker";
 
-// ── Navegação (Header / SideMenu) e dica de rolagem ──────────
+// -- Navigation (Header / SideMenu) and scroll hint -----------
 export { Header } from "./components/Header";
 export type { HeaderProps, HeaderLink } from "./components/Header";
 

@@ -21,68 +21,69 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
- * Aparência agrupada do Radio — mesma API do web
- * (definida no arquivo do componente no web).
+ * Grouped Radio appearance — same API as web
+ * (defined in the web component file).
  */
 export interface RadioAppearanceProps {
-  /** Escala do círculo. Padrão: "medium" (18px). */
+  /** Circle scale. Default: "medium" (18px). */
   size?: SizesNamesTypes;
-  /** Cor de destaque (atalho para `color`). */
+  /** Accent color (shortcut for `color`). */
   background?: AccentColorNamesTypes;
 }
 
 /**
- * Radio — seguindo o Material 3 (M3) do Google (port do componente web).
+ * Radio — following Google's Material 3 (M3) (port of the web component).
  *
- * Geometria espelha o `Radio.module.css`: círculo de 18x18px (token por
+ * Geometry mirrors `Radio.module.css`: 18x18px circle (token per
  * `appearance.size`: extra_small 14/9, small 16/10, medium 18/12,
- * large 21/14, extra_large 24/16 — círculo/ponto), borda de 2px e ponto
- * central quando selecionado.
+ * large 21/14, extra_large 24/16 — circle/dot), 2px border and central
+ * dot when selected.
  *
- * Estados visuais:
- * - unselected: círculo vazio com borda
- * - selected: círculo com ponto central na cor de destaque
- * - disabled: opacidade reduzida em qualquer estado
+ * Visual states:
+ * - unselected: empty circle with border
+ * - selected: circle with central dot in the accent color
+ * - disabled: reduced opacity in any state
  *
- * Diferenças em relação ao web:
- * - A prop `shadow` foi removida: sombras nativas em RN vêm do tema/
- *   elevation do próprio componente, não de uma prop de sombra.
- * - O resto dos atributos de `<input>` do web (`className`, `id`, `...rest`)
- *   foi removido — sem equivalente em React Native.
- * - `checked` aceita `undefined` (não controlado); com valor, controlado.
+ * Differences vs web:
+ * - The `shadow` prop was removed: native shadows in RN come from the
+ *   component's theme/elevation, not a shadow prop.
+ * - The rest of web `<input>` attributes (`className`, `id`, `...rest`)
+ *   were removed — no React Native equivalent.
+ * - `checked` accepts `undefined` (uncontrolled); with a value it is
+ *   controlled.
  *
- * Acessibilidade:
- * - `Pressable` com `accessibilityRole="radio"` e estado `checked`
+ * Accessibility:
+ * - `Pressable` with `accessibilityRole="radio"` and `checked` state
  *   + `disabled`.
  */
 export interface RadioProps {
-  /** Texto exibido ao lado do círculo. */
+  /** Text shown next to the circle. */
   label?: React.ReactNode;
-  /** Cor de destaque (atalho para `appearance.background`). Padrão: "primary". */
+  /** Accent color (shortcut for `appearance.background`). Default: "primary". */
   color?: AccentColorNamesTypes;
-  /** Valor do radio (usado em grupos). */
+  /** Radio value (used in groups). */
   value?: string;
-  /** Estado marcado. Quando omitido, o estado é controlado internamente. */
+  /** Checked state. When omitted, the state is controlled internally. */
   checked?: boolean;
-  /** Desabilita o Radio. */
+  /** Disables the Radio. */
   disabled?: boolean;
-  /** Chamado com o novo valor (boolean) ao selecionar. */
+  /** Called with the new value (boolean) on selection. */
   onChange?: (checked: boolean) => void;
-  /** Espaço entre o círculo e o rótulo (px). Padrão: 12. */
+  /** Space between the circle and the label (px). Default: 12. */
   gap?: number;
-  /** Configuração de aparência agrupada (tamanho e cor de destaque). */
+  /** Grouped appearance config (size and accent color). */
   appearance?: RadioAppearanceProps;
-  /** Aparência do texto (cor, peso e tamanho). */
+  /** Text appearance (color, weight and size). */
   text?: TextAppearanceProps;
-  /** Aparência da borda (cor, estilo e largura). */
+  /** Border appearance (color, style and width). */
   border?: BorderAppearanceProps;
-  /** Dimensões customizadas do contêiner. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Estilo adicional aplicado ao contêiner. */
+  /** Extra style applied to the container. */
   style?: StyleProp<ViewStyle>;
 }
 
-/** Círculo/ponto (px) por escala de tamanho — Radio.module.css. */
+/** Circle/dot (px) per size scale — Radio.module.css. */
 const SIZE_TOKENS: Record<
   SizesNamesTypes,
   { circle: number; dot: number }
@@ -94,11 +95,11 @@ const SIZE_TOKENS: Record<
   extra_large: { circle: 24, dot: 16 },
 };
 
-/** Largura da borda padrão do círculo (Radio.module.css). */
+/** Default circle border width (Radio.module.css). */
 const DEFAULT_BORDER_WIDTH = 2;
 
 /**
- * Variantes de destaque do CSS → token do tema (mesma remapeagem do
+ * CSS accent variants → theme token (same remapping as
  * `Radio.module.css`: warning→error, info→secondary, success→tertiary).
  */
 const ACCENT_TOKEN: Record<AccentColorNamesTypes, string> = {
@@ -111,7 +112,7 @@ const ACCENT_TOKEN: Record<AccentColorNamesTypes, string> = {
   tertiary: "tertiary",
 };
 
-/** `text.color` (web) → token do tema por nome. */
+/** `text.color` (web) → theme token by name. */
 const TEXT_COLOR_TOKEN: Record<TextColorNamesTypes, string> = {
   primary: "onSurface",
   secondary: "onSurfaceVariant",
@@ -119,7 +120,7 @@ const TEXT_COLOR_TOKEN: Record<TextColorNamesTypes, string> = {
   disabled: "onSurface",
 };
 
-/** Converte dimensões do core para estilos do RN (número = dp; "%" preservado). */
+/** Converts core dimensions to RN styles (number = dp; "%" preserved). */
 function toRNDimension(
   value: number | string | undefined,
 ): number | string | undefined {
@@ -129,12 +130,12 @@ function toRNDimension(
 }
 
 /**
- * Radio — botão de opção M3 com rótulo e modos controlado/não controlado.
+ * Radio — M3 radio button with label and controlled/uncontrolled modes.
  *
  * @example
  * ```tsx
- * <Radio label="Plano mensal" checked={plan === "monthly"} onChange={() => set("monthly")} />
- * <Radio label="Grande" appearance={{ size: "large" }} color="error" />
+ * <Radio label="Monthly plan" checked={plan === "monthly"} onChange={() => set("monthly")} />
+ * <Radio label="Large" appearance={{ size: "large" }} color="error" />
  * ```
  */
 export const Radio = React.memo(function Radio({
@@ -154,7 +155,7 @@ export const Radio = React.memo(function Radio({
   const themeContext = useThemeOptional();
   const theme = themeContext?.theme as Record<string, string> | undefined;
 
-  // Controle não controlado quando `checked` não é informado.
+  // Uncontrolled mode when `checked` is not provided.
   const [internalChecked, setInternalChecked] = React.useState(false);
   const isControlled = typeof checked === "boolean";
   const isChecked = isControlled ? checked : internalChecked;
@@ -162,14 +163,14 @@ export const Radio = React.memo(function Radio({
   const sizeName: SizesNamesTypes = appearance?.size ?? "medium";
   const { circle: circleSize, dot: dotSize } = SIZE_TOKENS[sizeName];
 
-  // `appearance.background` tem prioridade sobre o atalho `color` (web).
+  // `appearance.background` takes priority over the `color` shortcut (web).
   const accentName = appearance?.background ?? color;
   const accent = theme
     ? resolveThemeColor(theme, ACCENT_TOKEN[accentName])
     : undefined;
   const accentColor = accent ?? theme?.primary;
 
-  // Borda: prop `border` quando informada, senão outline de 2px do CSS.
+  // Border: `border` prop when given, otherwise the CSS 2px outline.
   const borderWidth = border?.width ?? DEFAULT_BORDER_WIDTH;
   const borderColor =
     (border?.color
@@ -179,7 +180,7 @@ export const Radio = React.memo(function Radio({
       : undefined) ??
     (theme?.outline ?? accentColor);
 
-  // Texto (Radio.module.css: 14px, onSurface).
+  // Text (Radio.module.css: 14px, onSurface).
   const textColor = text?.color
     ? (theme
         ? resolveThemeColor(theme, TEXT_COLOR_TOKEN[text.color])
@@ -187,7 +188,7 @@ export const Radio = React.memo(function Radio({
     : theme?.onSurface;
 
   const handlePress = React.useCallback(() => {
-    if (isChecked) return; // radio: seleção é unidirecional (como no input nativo)
+    if (isChecked) return; // radio: selection is one-way (like the native input)
     if (!isControlled) setInternalChecked(true);
     onChange?.(true);
   }, [isChecked, isControlled, onChange]);
@@ -198,7 +199,7 @@ export const Radio = React.memo(function Radio({
         flexDirection: "row",
         alignItems: "center",
         paddingHorizontal: 4,
-        // gap={0} é válido — só ignoramos `undefined`.
+        // gap={0} is valid — we only ignore `undefined`.
         gap,
         opacity: disabled ? 0.6 : 1,
       },
@@ -233,7 +234,7 @@ export const Radio = React.memo(function Radio({
       accessibilityState={{ checked: isChecked, disabled }}
       disabled={disabled}
       onPress={handlePress}
-      // `value` não tem equivalente nativo; mantido no contrato da API.
+      // `value` has no native equivalent; kept in the API contract.
       testID={value}
       style={containerStyle}
     >
@@ -242,8 +243,8 @@ export const Radio = React.memo(function Radio({
           width: circleSize,
           height: circleSize,
           borderWidth,
-          // `border.style` da prop só tem efeito visual no web; RN só
-          // suporta bordas sólidas — ignorado aqui.
+          // The prop's `border.style` only has a visual effect on web; RN
+          // only supports solid borders — ignored here.
           borderRadius: circleSize / 2,
           borderColor,
           backgroundColor: "transparent",
@@ -257,7 +258,7 @@ export const Radio = React.memo(function Radio({
         <RNText
           style={{
             fontSize: text?.size ?? 14,
-            // O core usa números de peso (formato CSS); o cast só alinha os tipos.
+            // Core uses weight numbers (CSS format); the cast only aligns the types.
             fontWeight: text?.weight as TextStyle["fontWeight"],
             color: textColor,
           }}

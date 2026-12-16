@@ -1,11 +1,11 @@
 /* ============================================================
    Radio — Material 3 (M3)
-   Círculo 18x18px dentro de um alvo de toque de 40x40px.
-   Estados: unselected, selected, disabled.
+   18x18px circle inside a 40x40px touch target.
+   States: unselected, selected, disabled.
 
-   Mesma técnica do Button/CheckBox: usa tokens diretos do tema
-   (--md-sys-color-*) e classes CSS Modules. Trocar as props muda as
-   cores e estilos automaticamente.
+   Same technique as Button/CheckBox: uses theme tokens directly
+   (--md-sys-color-*) and CSS Modules classes. Changing the props
+   changes colors and styles automatically.
    ============================================================ */
 
 .uni-radio {
@@ -25,7 +25,7 @@
   color: var(--md-sys-color-on-surface);
 }
 
-/* ── Variantes de tamanho (remapeiam círculo/ponto) ─────── */
+/* ── Size variants (remap circle/dot) ───────────────────── */
 .uni-radio-size-extra_small {
   --radio-size: 14px;
   --radio-dot-size: 9px;
@@ -43,7 +43,7 @@
   --radio-dot-size: 16px;
 }
 
-/* ── Círculo (18x18 no padrão) ──────────────────────────── */
+/* ── Circle (18x18 standard) ────────────────────────────── */
 .uni-radio-circle {
   position: relative;
   flex: 0 0 auto;
@@ -60,7 +60,7 @@
     border-color 0.2s ease;
 }
 
-/* ── Ponto central ──────────────────────────────────────── */
+/* ── Center dot ─────────────────────────────────────────── */
 .uni-radio-dot {
   width: var(--radio-dot-size);
   height: var(--radio-dot-size);
@@ -71,8 +71,8 @@
   transition: transform 0.15s ease;
 }
 
-/* ── Input nativo (oculto, acessível) ───────────────────── */
-/* Cobre toda a área do label para receber os cliques. */
+/* ── Native input (hidden, accessible) ──────────────────── */
+/* Covers the whole label area to receive clicks. */
 .uni-radio-native {
   position: absolute;
   inset: 0;
@@ -86,20 +86,19 @@
   z-index: 1;
 }
 
-/* ── Rótulo ─────────────────────────────────────────────── */
+/* ── Label ──────────────────────────────────────────────── */
 .uni-radio-label {
   line-height: 1.4;
 }
 
 /* ============================================================
-   Estados
+   States
    ============================================================ */
 
-/* Selected — invertido: o círculo 18px fica sem preenchimento (a borda
-   externa continua a mesma do estado não selecionado) e o ponto
-   interno 8px leva a cor de destaque. A cor de destaque é o token
-   primary do tema (pode ser remapeado pelas classes de variante
-   .uni-radio-{color}). */
+/* Selected - inverted: the 18px circle loses its fill (the outer
+   border stays the same as the unselected state) and the inner 8px
+   dot takes the accent color. The accent is the theme primary token
+   (can be remapped by the .uni-radio-{color} variant classes). */
 .uni-radio-selected .uni-radio-circle {
   background: transparent;
 }
@@ -108,7 +107,7 @@
   transform: scale(1);
 }
 
-/* ── Hover / active (alvo de toque) ─────────────────────── */
+/* ── Hover / active (touch target) ──────────────────────── */
 .uni-radio:hover:not(.uni-radio-disabled) .uni-radio-circle {
   background: color-mix(
     in srgb,
@@ -116,10 +115,10 @@
     transparent
   );
 }
-/* O hover do selecionado usa o mesmo state-layer leve da regra geral
-   de hover (accent 10%) — não preenchia mais o círculo com accent. */
+/* Selected hover uses the same light state layer as the general hover
+   rule (accent 10%) - it no longer fills the circle with accent. */
 
-/* ── Focus visible (anel de foco) ───────────────────────── */
+/* ── Focus visible (focus ring) ────────────────────────── */
 .uni-radio-native:focus-visible ~ .uni-radio-circle,
 .uni-radio:has(.uni-radio-native:focus-visible) .uni-radio-circle {
   outline: 2px solid var(--radio-accent);

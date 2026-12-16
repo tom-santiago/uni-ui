@@ -26,20 +26,20 @@ import "./css/padding.css";
 import "./css/elevation.css";
 
 /**
- * Valor aceito por `setTheme`:
- * - um nome de tema embutido (ex: "dark", "light-high-contrast");
- * - ou um esquema de cores customizado (MaterialColorScheme).
+ * Value accepted by `setTheme`:
+ * - a built-in theme name (e.g. "dark", "light-high-contrast");
+ * - or a custom color scheme (MaterialColorScheme).
  */
 export type ThemeValue = ThemeName | MaterialColorScheme;
 
 interface ThemeContextValue {
-  /** Esquema de cores ativo. */
+  /** Active color scheme. */
   theme: MaterialColorScheme;
-  /** Nome do tema ativo ("custom" quando um esquema customizado é usado). */
+  /** Active theme name ("custom" when a custom scheme is used). */
   themeName: string;
   /**
-   * Troca o tema em runtime.
-   * Aceita um nome de tema embutido ou um esquema customizado.
+   * Switches the theme at runtime.
+   * Accepts a built-in theme name or a custom scheme.
    */
   setTheme: (value: ThemeValue) => void;
 }
@@ -48,9 +48,9 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export interface ThemeProviderProps {
   /**
-   * Tema inicial.
-   * Aceita um nome de tema embutido ou um esquema customizado.
-   * Pode ser trocado em runtime via `setTheme` do `useTheme()`.
+   * Initial theme.
+   * Accepts a built-in theme name or a custom scheme.
+   * Can be switched at runtime via `useTheme()`'s `setTheme`.
    */
   theme?: ThemeValue;
   children: ReactNode;
@@ -84,9 +84,9 @@ export function ThemeProvider({
       root.style.setProperty(key, value);
     }
 
-    // Sombra automática: tema claro → sombra escura, tema dark → sombra clara.
-    // As elevações (--md-sys-elevation-level*) usam --md-sys-color-shadow,
-    // então sobrescrevê-la aqui adapta a cor da sombra a qualquer tema.
+    // Automatic shadow: light theme -> dark shadow, dark theme -> light shadow.
+    // Elevations (--md-sys-elevation-level*) use --md-sys-color-shadow,
+    // so overriding it here adapts the shadow color to any theme.
     const isDark = current.name.startsWith("dark");
     root.style.setProperty(
       "--md-sys-color-shadow",
@@ -114,7 +114,7 @@ export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
 
   if (!context) {
-    throw new Error("useTheme deve ser utilizado dentro de um ThemeProvider.");
+    throw new Error("useTheme must be used inside a ThemeProvider.");
   }
 
   return context;

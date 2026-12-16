@@ -14,14 +14,14 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
- * Loading — indicador de carregamento, mesma API do Loading web.
+ * Loading — loading indicator, same API as web Loading.
  *
- * Tipos de animação:
- * - `spinner` (padrão): `ActivityIndicator` nativo.
- * - `dots`: três pontos pulsando em sequência (`Animated`).
- * - `bars`: três barras verticais pulsando em sequência (`Animated`).
- * - `ring`: anel — aproximação via `ActivityIndicator` com espessura.
- * - `pulse`: círculo que cresce e diminui (`Animated`).
+ * Animation types:
+ * - `spinner` (default): native `ActivityIndicator`.
+ * - `dots`: three dots pulsing in sequence (`Animated`).
+ * - `bars`: three vertical bars pulsing in sequence (`Animated`).
+ * - `ring`: ring — approximation via `ActivityIndicator` with thickness.
+ * - `pulse`: circle that grows and shrinks (`Animated`).
  */
 export type LoadingType = "spinner" | "dots" | "bars" | "ring" | "pulse";
 export type LoadingSize = "small" | "medium" | "large";
@@ -36,48 +36,48 @@ export type LoadingColor =
   | "success";
 
 export interface LoadingOverlayConfig {
-  /** Cor de fundo do overlay (nome de tema ou literal de cor). Padrão: cor de fundo do tema. */
+  /** Overlay background color (theme name or color literal). Default: theme background color. */
   color?: string;
-  /** Opacidade do fundo (0 a 1). Padrão: 0.7. */
+  /** Background opacity (0 to 1). Default: 0.7. */
   opacity?: number;
 }
 
 export interface LoadingSolidConfig {
-  /** Cor de fundo sólida (nome de tema ou literal de cor). Padrão: cor de fundo do tema. */
+  /** Solid background color (theme name or color literal). Default: theme background color. */
   color?: string;
 }
 
 export interface LoadingProps {
-  /** Tipo de animação. Padrão: `"spinner"`. */
+  /** Animation type. Default: `"spinner"`. */
   type?: LoadingType;
-  /** Tamanho do indicador. Padrão: `"medium"`. */
+  /** Indicator size. Default: `"medium"`. */
   size?: LoadingSize;
-  /** Cor de destaque. Padrão: `"primary"`. */
+  /** Accent color. Default: `"primary"`. */
   color?: LoadingColor;
-  /** Texto opcional exibido ao lado do indicador. */
+  /** Optional text shown next to the indicator. */
   label?: string;
   /**
-   * Quando `true`, ocupa a tela inteira com fundo semi-transparente.
-   * Também aceita `{ color?: string; opacity?: number }`.
-   * Com `solid`, `solid` vence. Padrão: `false`.
+   * When `true`, fills the whole screen with a semi-transparent
+   * background. Also accepts `{ color?: string; opacity?: number }`.
+   * With `solid`, `solid` wins. Default: `false`.
    */
   overlay?: boolean | LoadingOverlayConfig;
   /**
-   * Quando `true`, ocupa a tela inteira com fundo sólido.
-   * Também aceita `{ color?: string }`. Padrão: `false`.
+   * When `true`, fills the whole screen with a solid background.
+   * Also accepts `{ color?: string }`. Default: `false`.
    */
   solid?: boolean | LoadingSolidConfig;
-  // Obs.: `className` do web foi removido — em RN não há classes CSS.
+  // Note: web's `className` was removed — RN has no CSS classes.
 }
 
-// Diâmetro do indicador em px por tamanho (espelha o CSS web: 20/32/48).
+// Indicator diameter in px per size (mirrors web CSS: 20/32/48).
 const SIZE_PX: Record<LoadingSize, number> = {
   small: 20,
   medium: 32,
   large: 48,
 };
 
-// Espessura do traço por tamanho (CSS web: --loading-stroke 2/3/4).
+// Stroke thickness per size (web CSS: --loading-stroke 2/3/4).
 const STROKE_PX: Record<LoadingSize, number> = {
   small: 2,
   medium: 3,
@@ -85,11 +85,11 @@ const STROKE_PX: Record<LoadingSize, number> = {
 };
 
 /**
- * Tokens fora do M3 (`warning`/`info`/`success`/`quaternary`) seguem o
- * mapeamento do CSS web: warning→error, info→secondary,
- * success/quaternary→tertiary. Se o tema (ou o mapping) não resolver,
- * a string da própria prop é usada como literal de cor — cobre o caso
- * de o consumidor passar um hex.
+ * Non-M3 tokens (`warning`/`info`/`success`/`quaternary`) follow the web
+ * CSS mapping: warning→error, info→secondary,
+ * success/quaternary→tertiary. If the theme (or the mapping) does not
+ * resolve, the prop string itself is used as a color literal — covers
+ * the case of the consumer passing a hex.
  */
 const WEB_COLOR_ALIAS: Partial<Record<LoadingColor, string>> = {
   quaternary: "tertiary",
@@ -102,11 +102,11 @@ function useLoadingColor(color: LoadingColor, theme: object | undefined): string
   return React.useMemo(() => {
     const resolved = resolveThemeColor(theme ?? {}, color)
       ?? resolveThemeColor(theme ?? {}, WEB_COLOR_ALIAS[color] ?? color);
-    return resolved ?? color; // fallback: usa o token como literal (ex.: hex)
+    return resolved ?? color; // fallback: use the token as a literal (e.g. hex)
   }, [color, theme]);
 }
 
-/** Animação de pulso 0→1→0 contínua com atraso escalonado por índice. */
+/** Continuous 0→1→0 pulse animation with staggered delay per index. */
 function usePulseLoop(durationMs: number, delayMs: number): Animated.Value {
   const value = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => {
@@ -298,12 +298,13 @@ const PULSE = React.memo(function Pulse({ size, color }: PulseProps) {
 });
 
 /**
- * Loading — espelhamento RN do Loading web. `overlay`/`solid` cobrem a
- * tela inteira (`absoluteFill`) com fundo do tema e o indicador centralizado.
+ * Loading — RN mirror of web Loading. `overlay`/`solid` cover the whole
+ * screen (`absoluteFill`) with a theme background and a centered
+ * indicator.
  *
  * @example
  * ```tsx
- * <Loading size="large" color="primary" label="Carregando..." />
+ * <Loading size="large" color="primary" label="Loading..." />
  * <Loading solid overlay />
  * ```
  */
@@ -319,14 +320,14 @@ export const Loading = React.memo(function Loading({
   const accent = useLoadingColor(color, theme);
 
   const isSolid = solid === true || typeof solid === "object";
-  // Precedência idêntica ao web: com `solid`, o modo overlay é ignorado.
+  // Same precedence as web: with `solid`, overlay mode is ignored.
   const isOverlay = !isSolid && (overlay === true || typeof overlay === "object");
   const isFullscreen = isSolid || isOverlay;
 
   const overlayOpacity =
     typeof overlay === "object" ? overlay.opacity ?? 0.7 : 0.7;
 
-  // Nome de tema OU literal de cor (hex) — tenta resolver no tema primeiro.
+  // Theme name OR color literal (hex) — tries to resolve in the theme first.
   const resolveBg = React.useCallback(
     (name: string | undefined, fallbackToken: string): string => {
       if (!name) {
@@ -356,8 +357,8 @@ export const Loading = React.memo(function Loading({
       case "bars":
         return <BARS size={sizePx} stroke={strokePx} color={accent} />;
       case "ring":
-        // Sem arcos desenhados em RN puro (ActivityIndicator não expõe
-        // strokeWidth): o spinner nativo é a aproximação mais performática.
+        // No drawn arcs in pure RN (ActivityIndicator does not expose
+        // strokeWidth): the native spinner is the most performant approximation.
         return (
           <ActivityIndicator
             size={size === "medium" ? sizePx : size}
@@ -381,7 +382,7 @@ export const Loading = React.memo(function Loading({
     <RNView
       style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
       accessibilityRole="progressbar"
-      accessibilityLabel={label ?? "Carregando"}
+      accessibilityLabel={label ?? "Loading"}
     >
       {renderAnimation()}
       {label != null && (
@@ -405,7 +406,7 @@ export const Loading = React.memo(function Loading({
   if (isFullscreen) {
     return (
       <RNView style={[StyleSheet.absoluteFill, { zIndex: 9999 }]} accessibilityViewIsModal>
-        {/* Camada de fundo separada: a opacidade do scrim não afeta o indicador. */}
+        {/* Separate background layer: the scrim opacity does not affect the indicator. */}
         <RNView
           style={[
             StyleSheet.absoluteFill,

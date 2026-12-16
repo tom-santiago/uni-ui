@@ -49,30 +49,30 @@ export type TextFieldType =
 
 export type { DateFormat };
 
-/** Slot de apoio: helper e mensagem de erro do campo (paridade com o web). */
+/** Support slot: field helper and error message (parity with web). */
 export interface TextFieldFeedback {
   helper?: string;
   error?: string;
 }
 
 /**
- * Mensagens de erro padrão por tipo (mesmas do web — UX: o usuário sabe o
- * que corrigir). Sem mensagem aqui, vale `DEFAULT_ERROR_TEXT`.
+ * Default error messages per type (same as web — UX: the user knows what
+ * to fix). Without a message here, `DEFAULT_ERROR_TEXT` applies.
  */
 const TYPE_ERROR_MESSAGES: Partial<Record<TextFieldType, string>> = {
-  email: "E-mail inválido",
-  phone: "Telefone inválido: use DDD + 9 dígitos",
-  date: "Data inválida para o formato selecionado",
+  email: "Invalid email",
+  phone: "Invalid phone: use area code + 9 digits",
+  date: "Invalid date for the selected format",
 };
 
-/** Dicas de formato por tipo (placeholder padrão quando o usuário não fornece). */
+/** Format hints per type (default placeholder when the user does not provide one). */
 const TYPE_PLACEHOLDER_HINTS: Partial<Record<TextFieldType, string>> = {
-  email: "nome@exemplo.com",
+  email: "name@example.com",
   phone: "(12) 3456-7890",
-  url: "https://exemplo.com",
+  url: "https://example.com",
 };
 
-/** `keyboardType` por tipo — equivalente nativo do `inputMode` do web. */
+/** `keyboardType` per type — native equivalent of web `inputMode`. */
 const TYPE_KEYBOARD_TYPES: Partial<
   Record<TextFieldType, NonNullable<TextInputProps["keyboardType"]>>
 > = {
@@ -80,104 +80,105 @@ const TYPE_KEYBOARD_TYPES: Partial<
   email: "email-address",
   number: "numeric",
   url: "url",
-  // `search` não tem análogo em `KeyboardTypeOptions` do RN: teclado padrão.
+  // `search` has no analogue in RN's `KeyboardTypeOptions`: default keyboard.
   date: "number-pad",
   time: "numbers-and-punctuation",
 };
 
 const DEFAULT_ERROR_TEXT = "Error";
 
-/** Altura base de cada linha em modo `multiline` (aproximação do `rows` web). */
+/** Base height of each line in `multiline` mode (approximation of web `rows`). */
 const LINE_HEIGHT = 24;
 
 export interface TextFieldProps {
-  /** Variante visual. Padrão: `"filled"`. */
+  /** Visual variant. Default: `"filled"`. */
   variant?: TextFieldVariant;
-  /** Dimensões do campo (apenas números = px em RN). */
+  /** Field dimensions (numbers = px only in RN). */
   dimension?: DimensionProps;
   disabled?: boolean;
   /**
-   * Rótulo do campo. No web um label flutua ao focar/preencher; em RN a
-   * aproximação é renderizá-lo acima do campo em texto pequeno.
+   * Field label. On web a label floats on focus/fill; in RN the
+   * approximation is rendering it above the field in small text.
    */
   label?: string;
-  /**
-   * Chave do campo dentro do `Form` (`values`). Omitida, cai no `label`.
-   * Sem nenhuma das duas o campo opera de forma isolada (o web usa o
-   * `useId` do DOM como último fallback — improdutivo em RN).
+/**
+   * Field key inside the `Form` (`values`). When omitted, falls back to
+   * `label`. Without either, the field operates in isolation (web uses
+   * the DOM's `useId` as a last fallback — unproductive in RN).
    */
   name?: string;
-  /**
-   * Campo obrigatório: participa da agregação do `Form` — vazio, bloqueia o
-   * submit e revela o erro após a tentativa de submit.
+/**
+   * Required field: takes part in the `Form` aggregation — when empty it
+   * blocks submit and reveals the error after the submit attempt.
    */
   required?: boolean;
-  /**
-   * Validador do campo: recebe o valor atual e retorna uma mensagem de erro
-   * (`string`) ou `undefined` (válido). Exibida no blur ou na tentativa de
-   * submit; participa da agregação de erros do Form.
+/**
+   * Field validator: receives the current value and returns an error
+   * message (`string`) or `undefined` (valid). Shown on blur or on submit
+   * attempt; takes part in the Form's error aggregation.
    */
   validate?: (value: string) => string | undefined;
-  /** Token de cor de destaque da variante `filled` (par bg/contraste M3). */
+  /** Accent color token of the `filled` variant (M3 bg/contrast pair). */
   color?: ColorNamesTypes;
-  /** Ícone exibido à esquerda (mesmo slot do web; RN sem decorators nativos). */
+  /** Icon shown on the left (same slot as web; RN has no native decorators). */
   leftIcon?: React.ReactNode;
-  /** Ícone exibido à direita (cede para limpar/olhinho quando aplicável). */
+  /** Icon shown on the right (yields to clear/eye toggle when applicable). */
   rightIcon?: React.ReactNode;
   placeholder?: string;
   type?: TextFieldType;
-  /** Mensagens de apoio: erro com prioridade sobre o helper. */
+  /** Support messages: error takes priority over the helper. */
   feedback?: TextFieldFeedback;
-  /** Formato da máscara/validação do tipo `date`. Padrão: `"DD/MM/YYYY"`. */
+  /** Mask/validation format of the `date` type. Default: `"DD/MM/YYYY"`. */
   dateFormat?: DateFormat;
-  /** Mostra `valor.length` (ou `atual/máximo`) no slot de apoio. */
+  /** Shows `value.length` (or `current/max`) in the support slot. */
   characterCount?: boolean;
-  /** Limita a digitação do campo. */
+  /** Limits the field input. */
   maxLength?: number;
-  /** Permite múltiplas linhas de texto. */
+  /** Allows multiple lines of text. */
   multiline?: boolean;
-  /** Número de linhas quando `multiline` está ativo. Padrão: 2. */
+  /** Number of lines when `multiline` is active. Default: 2. */
   rows?: number;
-  /**
-   * Valor do campo. Informado, o campo vira controlado; omitido, o controle
-   * é interno (valor inicial: `defaultValues` do Form ou `defaultValue`).
+/**
+   * Field value. When provided, the field becomes controlled; when
+   * omitted, control is internal (initial value: Form's `defaultValues`
+   * or `defaultValue`).
    */
   value?: string;
-  /** Valor inicial do campo não controlado. */
+  /** Initial value of the uncontrolled field. */
   defaultValue?: string;
-  /** Chamado a cada mudança de valor (após máscara/validador de tipo). */
+  /** Called on every value change (after type mask/validator). */
   onChange?: (value: string) => void;
-  /** Chamado no blur do campo. */
+  /** Called on field blur. */
   onBlur?: () => void;
-  /** Foca o campo na montagem. */
+  /** Focuses the field on mount. */
   autoFocus?: boolean;
-  /** Só leitura (permite foco/seleção; `disabled` bloqueia totalmente). */
+  /** Read-only (allows focus/selection; `disabled` blocks everything). */
   readOnly?: boolean;
 }
 
 /**
- * TextField — campo de texto Material 3 para React Native.
+ * TextField — Material 3 text field for React Native.
  *
- * Port do web `packages/react/src/components/TextField`: mesmo conjunto de
- * tipos/máscaras/validação e a mesma integração com `FormContext`
- * (registro de valor/validade/erro, exibição condicionada a
- * `submitAttempted`/foco e reset via `resetToken`).
+ * Port of web `packages/react/src/components/TextField`: same set of
+ * types/masks/validation and the same `FormContext` integration
+ * (value/validity/error registration, display gated on
+ * `submitAttempted`/focus, and reset via `resetToken`).
  *
- * Desvios em relação ao web (documentados por decisão de port):
- * - **Label**: sem animação flutuante de M3 — o label é renderizado acima
- *   do campo em texto pequeno (aproximação estática).
- * - **Variantes**: `filled` = fundo tonal (surfaceContainerHighest) + borda
- *   inferior; `outlined` = borda de 1px com cantos arredondados; estado de
- *   erro pinta borda e texto com a cor `error` do tema.
- * - **Props descartadas** (só DOM): `className`, atributos HTML e o modo
- *   seleção (`options`, `clearable`, `menuPosition`, `shadow` — dropdown
- *   DOM-específico). Sem `size`/`dense`: altura intrínseca do `TextInput`.
- * - **Teclado**: `inputMode` do web vira `keyboardType` por tipo
- *   (email→email-address, number→numeric, phone→phone-pad); `password` usa
- *   `secureTextEntry` (+ alternância de visibilidade como no web).
- * - **Decorator slots**: `leftIcon`/`rightIcon` (homólogos de
- *   startDecorator/endDecorator do M3, que no web são `leftIcon` + slot
- *   direito).
+ * Deviations from web (documented port decisions):
+ * - **Label**: no M3 floating animation — the label is rendered above
+ *   the field in small text (static approximation).
+ * - **Variants**: `filled` = tonal background (surfaceContainerHighest) +
+ *   bottom border; `outlined` = 1px border with rounded corners; the
+ *   error state paints border and text with the theme `error` color.
+ * - **Dropped props** (DOM-only): `className`, HTML attributes and the
+ *   selection mode (`options`, `clearable`, `menuPosition`, `shadow` —
+ *   DOM-specific dropdown). No `size`/`dense`: intrinsic `TextInput` height.
+ * - **Keyboard**: web's `inputMode` becomes `keyboardType` per type
+ *   (email→email-address, number→numeric, phone→phone-pad); `password`
+ *   uses `secureTextEntry` (+ visibility toggle like on web).
+ * - **Decorator slots**: `leftIcon`/`rightIcon` (analogues of M3
+ *   startDecorator/endDecorator, which on web are `leftIcon` + a right
+ *   slot).
  */
 export const TextField: React.FC<TextFieldProps> = ({
   variant = "filled",
@@ -209,7 +210,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   const theme = themeContext?.theme;
   const formContext = useFormContext();
 
-  // Chave estável do campo no Form: `name` explícito > label.
+  // Stable field key in the Form: explicit `name` > label.
   const fieldKey = name ?? label ?? null;
   const {
     setFieldValue,
@@ -222,8 +223,9 @@ export const TextField: React.FC<TextFieldProps> = ({
     defaultValues,
   } = formContext ?? {};
 
-  // Controlled/uncontrolled: sem `value`, o estado é interno (padrão React).
-  // O valor inicial vem de `defaultValues` do Form ou de `defaultValue`.
+  // Controlled/uncontrolled: without `value`, state is internal (React
+  // convention). The initial value comes from the Form's `defaultValues`
+  // or from `defaultValue`.
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState(() => {
     const initial = fieldKey != null ? defaultValues?.[fieldKey] : undefined;
@@ -235,10 +237,10 @@ export const TextField: React.FC<TextFieldProps> = ({
   const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // ── Validação ──────────────────────────────────────────────────────────
-  // Invalidade de formato é crua (independe de foco); a exibição segue a
-  // regra do web: erro próprio cede espaço em foco, obrigatório/cruzado
-  // persistem e "Campo obrigatório" só aparece após submit tentado.
+  // ── Validation ───────────────────────────────────────────────────────
+  // Format invalidity is raw (independent of focus); display follows the
+  // web rule: own error yields space on focus, required/cross persist
+  // and "Required field" only appears after a submit attempt.
   const isPhoneInvalid =
     type === "phone" && value.length > 0 && !isValidPhone(value);
   const isEmailInvalid =
@@ -248,38 +250,39 @@ export const TextField: React.FC<TextFieldProps> = ({
     value.length > 0 &&
     !isValidDate({ date: value, format: dateFormat });
 
-  // Validador customizado do campo: mensagem = inválido, `undefined` = ok.
+  // Custom field validator: message = invalid, `undefined` = ok.
   const validateMessage = validate?.(value);
   const formatMessage =
     isPhoneInvalid || isEmailInvalid || isDateInvalid
       ? (feedback?.error ?? TYPE_ERROR_MESSAGES[type] ?? DEFAULT_ERROR_TEXT)
       : undefined;
-  // Obrigatório vazio: a mensagem só aparece na tentativa de submit (M3:
-  // nunca "brigar" antes da interação), independente de foco.
+  // Empty required: the message only appears on the submit attempt (M3:
+  // never "fight" before interaction), regardless of focus.
   const requiredMessage =
     required && value.length === 0 && submitAttempted
-      ? (feedback?.error ?? "Campo obrigatório")
+      ? (feedback?.error ?? "Required field")
       : undefined;
-  // Validação entre campos (prop `validate` do Form): exibida após submit
-  // bloqueado — o erro indica OUTRO campo, então não some com o foco aqui.
+  // Cross-field validation (the Form's `validate` prop): shown after a
+  // blocked submit — the error points to ANOTHER field, so it does not
+  // disappear on focus here.
   const crossMessage =
     fieldKey != null && submitAttempted ? crossErrors?.[fieldKey] : undefined;
-  // A mensagem própria do campo cede espaço enquanto em foco (o usuário
-  // está corrigindo); obrigatório/cruzada persistem — explicam o bloqueio.
+  // The field's own message yields space while focused (the user is
+  // fixing it); required/cross persist — they explain the block.
   const ownMessage = validateMessage ?? formatMessage;
   const displayMessage =
     crossMessage ??
     (!isFocused ? (ownMessage ?? requiredMessage) : requiredMessage);
   const hasError = displayMessage !== undefined;
 
-  // ── Valor/máscaras (controlled ou interno + onChange sempre notificado) ─
+  // ── Value/masks (controlled or internal + onChange always notified) ──
   const setValue = (next: string) => {
     if (!isControlled) setInternalValue(next);
     onChange?.(next);
   };
 
-  // Wrapper para a assinatura do RN (`onChangeText` entrega texto puro —
-  // sem evento sintético de input HTML como no web).
+  // Wrapper for the RN signature (`onChangeText` delivers plain text —
+  // no HTML synthetic input event like on web).
   const handleTextChange = (text: string) => {
     switch (type) {
       case "phone":
@@ -303,15 +306,15 @@ export const TextField: React.FC<TextFieldProps> = ({
       case "password":
         handleChangePassword({ text, setValue });
         break;
-      // time, url, search e texto simples: valor direto.
+      // time, url, search and plain text: direct value.
       default:
         setValue(text);
     }
   };
 
-  // ── Cores do tema (M3) ─────────────────────────────────────────────────
-  // Fallbacks neutros quando não há ThemeProvider (o campo funciona
-  // isolado, como no web via tokens CSS).
+  // ── Theme colors (M3) ────────────────────────────────────────────────
+  // Neutral fallbacks when there is no ThemeProvider (the field works
+  // in isolation, like on web via CSS tokens).
   const palette = useMemo(() => {
     const tokens = theme ?? {};
     return {
@@ -325,8 +328,8 @@ export const TextField: React.FC<TextFieldProps> = ({
     };
   }, [theme]);
 
-  // `filled`: fundo tonal — par de contraste do token `color` ou
-  // surfaceContainerHighest (padrão M3) quando não há cor.
+  // `filled`: tonal background — contrast pair of the `color` token or
+  // surfaceContainerHighest (M3 default) when there is no color.
   const colorPair = useMemo(
     () => (color ? resolveThemeColorPair(theme ?? {}, color) : null),
     [color, theme],
@@ -335,7 +338,7 @@ export const TextField: React.FC<TextFieldProps> = ({
     variant === "filled"
       ? (colorPair?.bg ?? palette.surfaceContainerHighest)
       : "transparent";
-  // Com par de cor, o texto/ícones consomem o fg do par (como no web).
+  // With a color pair, text/icons consume the pair's fg (like on web).
   const contentColor = colorPair ? colorPair.fg : palette.onSurface;
 
   const borderColor = hasError
@@ -344,7 +347,7 @@ export const TextField: React.FC<TextFieldProps> = ({
       ? palette.primary
       : palette.outline;
 
-  // ── Slot de apoio (M3): erro > contador de caracteres > helper ─────────
+  // ── Support slot (M3): error > character count > helper ────────────────
   const supportText = hasError
     ? (displayMessage ?? DEFAULT_ERROR_TEXT)
     : characterCount
@@ -354,16 +357,16 @@ export const TextField: React.FC<TextFieldProps> = ({
       : feedback?.helper;
   const supportColor = hasError ? palette.error : palette.variantFg;
 
-  // ── Integridade no formulário: valor, validade, erro e reset ───────────
-  // Valor vivo no Form: notificado a cada mudança do input.
+  // ── Form integrity: value, validity, error and reset ─────────────────
+  // Live value in the Form: notified on every input change.
   useEffect(() => {
     if (fieldKey == null) return;
     setFieldValue?.(fieldKey, value);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, value]);
 
-  // Validade (crua, sem gate de foco): só campos `required` participam da
-  // agregação do Form; os demais nunca bloqueiam o submit.
+  // Validity (raw, without a focus gate): only `required` fields take
+  // part in the Form aggregation; the others never block submit.
   const isFieldValid =
     value.length > 0 &&
     !validateMessage &&
@@ -376,15 +379,15 @@ export const TextField: React.FC<TextFieldProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, required, isFieldValid]);
 
-  // Mensagem de erro do próprio campo (validador/tipo): alimenta o
-  // "validar tudo" na tentativa de submit e o `errors` do contexto.
+  // The field's own error message (validator/type): feeds the "validate
+  // all" on the submit attempt and the context's `errors`.
   useEffect(() => {
     if (fieldKey == null) return;
     setError?.(fieldKey, validateMessage ?? formatMessage);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, validateMessage, formatMessage]);
 
-  // Cleanup ao desmontar: o campo sai da agregação e do registro de erros.
+  // Cleanup on unmount: the field leaves the aggregation and error registry.
   useEffect(
     () => () => {
       if (fieldKey == null) return;
@@ -392,13 +395,13 @@ export const TextField: React.FC<TextFieldProps> = ({
       setError?.(fieldKey, undefined);
       // eslint-disable-next-line react-hooks/exhaustive-deps
     },
-    // Captura única: limpa exatamente o registro desta instância.
+    // Single capture: cleans exactly this instance's registration.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 
-  // `reset()` do Form: campos com estado interno voltam ao valor inicial
-  // (valor não controlado) quando o token muda.
+  // Form `reset()`: fields with internal state go back to the initial
+  // value (uncontrolled value) when the token changes.
   const firstResetRun = useRef(true);
   useEffect(() => {
     if (firstResetRun.current) {
@@ -413,15 +416,15 @@ export const TextField: React.FC<TextFieldProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetToken]);
 
-  // Teclado por tipo (equivalente RN ao `inputMode` do web). Senha tem
-  // teclado padrão — o `secureTextEntry` cuida da ocultação.
+  // Keyboard per type (RN equivalent of web's `inputMode`). Password
+  // gets the default keyboard — `secureTextEntry` handles masking.
   const isPassword = type === "password";
   const keyboardType = isPassword ? undefined : TYPE_KEYBOARD_TYPES[type];
   const effectivePlaceholder =
     placeholder ?? TYPE_PLACEHOLDER_HINTS[type] ?? label;
 
-  // Altura do container do campo: `multiline` deriva de `rows`; caso
-  // contrário vale o mínimo M3 (56), ajustável por `dimension.height`.
+  // Field container height: `multiline` derives from `rows`; otherwise
+  // the M3 minimum (56) applies, adjustable via `dimension.height`.
   const fieldHeight: number | undefined = multiline
     ? rows * LINE_HEIGHT + 16
     : dimension?.height != null && typeof dimension.height === "number"
@@ -489,16 +492,16 @@ export const TextField: React.FC<TextFieldProps> = ({
           secureTextEntry={isPassword && !showPassword}
           keyboardType={keyboardType}
         />
-        {/* Slot direito (M3): erro > alternância de senha > limpar > rightIcon. */}
+        {/* Right slot (M3): error > password toggle > clear > rightIcon. */}
         {hasError ? (
           <View style={styles.iconRight}>
-            <ErrorIcon size={20} color={palette.error} title="Erro de validação" />
+            <ErrorIcon size={20} color={palette.error} title="Validation error" />
           </View>
         ) : isPassword && !disabled && !readOnly ? (
           <Pressable
             onPress={() => setShowPassword((v) => !v)}
             accessibilityRole="button"
-            accessibilityLabel={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            accessibilityLabel={showPassword ? "Hide password" : "Show password"}
             style={styles.iconRight}
           >
             {showPassword ? (
@@ -511,7 +514,7 @@ export const TextField: React.FC<TextFieldProps> = ({
           <Pressable
             onPress={() => setValue("")}
             accessibilityRole="button"
-            accessibilityLabel="Limpar campo"
+            accessibilityLabel="Clear field"
             style={styles.iconRight}
           >
             <CircleCloseIcon size={20} color={palette.variantFg} />
@@ -550,12 +553,12 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     borderBottomWidth: 2,
   },
-  // Filled: indicador de foco na borda inferior + cantos superiores arredondados.
+  // Filled: focus indicator on the bottom border + rounded top corners.
   field_filled: {
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8,
   },
-  // Outlined: borda completa de 1px com cantos arredondados.
+  // Outlined: full 1px border with rounded corners.
   field_outlined: {
     borderWidth: 1,
     borderRadius: 4,

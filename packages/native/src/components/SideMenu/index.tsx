@@ -25,104 +25,104 @@ import {
 import { ChevronDownIcon, ChevronRightIcon } from "../../icons";
 
 /**
- * Item do SideMenu. Mesma API do web — suporta ícone + rótulo, badge,
- * estado desabilitado e sub-opções (`children`, exibidas como
- * accordion aninhado).
+ * SideMenu item. Same API as the web — supports icon + label, badge,
+ * disabled state, and sub-options (`children`, displayed as a nested
+ * accordion).
  */
 export interface SideMenuItem {
-  /** Identificador único do item (usado em `value`/`onChange`). */
+  /** Unique item id (used in `value`/`onChange`). */
   id: string;
-  /** Rótulo do item. Opcional — se omitido, exibe apenas o ícone. */
+  /** Item label. Optional — when omitted, only the icon is shown. */
   label?: string;
-  /** Ícone. Opcional — se omitido, exibe apenas o texto. */
+  /** Icon. Optional — when omitted, only the text is shown. */
   icon?: React.ReactNode;
-  /** Badge opcional (ex.: contagem de notificações). */
+  /** Optional badge (e.g. notification count). */
   badge?: string | number;
-  /** Desabilita o item. */
+  /** Disables the item. */
   disabled?: boolean;
   /**
-   * Sub-opções. Se presente, o item vira um "menu expansível"
-   * (accordion): os filhos são exibidos aninhados quando expandido.
+   * Sub-options. When present, the item becomes an "expansible menu"
+   * (accordion): children are displayed nested when expanded.
    */
   children?: SideMenuItem[];
 }
 
 export interface SideMenuAppearance {
   /**
-   * Token M3 usado no destaque do item ativo (modo tonal).
-   * Padrão: `"secondary"` → par `secondary-container` /
-   * `on-secondary-container`.
+   * M3 token used for the active item highlight (tonal mode).
+   * Default: `"secondary"` → `secondary-container` /
+   * `on-secondary-container` pair.
    */
   background?: string;
   /**
-   * Força o estado colapsado (apenas ícones).
-   * - `true`: sempre colapsado.
-   * - `false`/`undefined`: expandido.
+   * Forces the collapsed state (icons only).
+   * - `true`: always collapsed.
+   * - `false`/`undefined`: expanded.
    *
-   * Obs.: o modo responsivo do web (`responsive`) não existe em RN —
-   * o drawer tem largura fixa e sempre mostra rótulos.
+   * Note: the web's responsive mode (`responsive`) does not exist in RN —
+   * the drawer has a fixed width and always shows labels.
    */
   collapsed?: boolean;
 }
 
 export interface SideMenuProps {
-  /** Lista de itens do menu. */
+  /** List of menu items. */
   items: SideMenuItem[];
   /**
-   * Controla a abertura do drawer (no web o menu é uma sidebar fixa;
-   * em RN o componente é um drawer sobreposto, então precisa de
-   * `open`/`onClose` como qualquer Modal-based drawer).
+   * Controls the drawer open state (on the web the menu is a fixed
+   * sidebar; in RN the component is an overlay drawer, so it needs
+   * `open`/`onClose` like any Modal-based drawer).
    */
   open: boolean;
-  /** Chamado quando o drawer é fechado (backdrop / voltar de Android). */
+  /** Called when the drawer is closed (backdrop / Android back). */
   onClose?: () => void;
-  /** Id do item ativo (controlado). */
+  /** Active item id (controlled). */
   value?: string;
-  /** Chamado com o id do item selecionado (somente itens folha). */
+  /** Called with the selected item's id (leaf items only). */
   onChange?: (id: string) => void;
   /**
-   * Lado do menu. Padrão: `"left"`. (O `side` do web permanece; apenas
-   * a direção da animação muda.)
+   * Menu side. Default: `"left"`. (The web's `side` remains; only the
+   * animation direction changes.)
    */
   side?: "left" | "right";
-  /** Aparência do componente (destaque do item ativo e colapso). */
+  /** Component appearance (active item highlight and collapse). */
   appearance?: SideMenuAppearance;
-  /** Estilo do texto dos itens (cor semântica, peso e tamanho). */
+  /** Item text style (semantic color, weight, and size). */
   text?: TextAppearanceProps;
-  /** Dimensões customizadas do painel (apenas números = px em RN). */
+  /** Custom panel dimensions (numbers only = px in RN). */
   dimension?: DimensionProps;
-  /** Conteúdo extra no topo (ex.: logo, avatar, título). */
+  /** Extra content at the top (e.g. logo, avatar, title). */
   header?: React.ReactNode;
-  /** Conteúdo extra no rodapé (ex.: perfil, logout). */
+  /** Extra content in the footer (e.g. profile, logout). */
   footer?: React.ReactNode;
-  /** Rótulo acessível do menu. Padrão: "Menu lateral". */
+  /** Accessible label for the menu. Default: "Side menu". */
   ariaLabel?: string;
-  /** Estilo adicional do painel (substitui o `className` do web). */
+  /** Additional panel style (replaces the web's `className`). */
   style?: StyleProp<ViewStyle>;
 }
 
-/** Largura do painel colapsado (apenas ícones). */
+/** Collapsed panel width (icons only). */
 const COLLAPSED_WIDTH = 72;
-/** Largura do painel expandido (padrão quando `dimension.width` não é número). */
+/** Expanded panel width (default when `dimension.width` is not a number). */
 const EXPANDED_WIDTH = 280;
-/** Duração da animação de slide (aceleração/desaceleração M3 simplificada). */
+/** Slide animation duration (simplified M3 easing). */
 const SLIDE_MS = 250;
 
 /**
- * SideMenu — menu lateral (drawer) Material 3 para React Native.
+ * SideMenu — Material 3 side menu (drawer) for React Native.
  *
- * Diferenças em relação ao web (`packages/react`):
- * - No web o SideMenu é uma sidebar estática na página; em RN ele é um
- *   **drawer** (`Modal` com slide lateral + backdrop), por isso ganha
- *   as props `open`/`onClose`.
- * - `submenuMode="flyout"` foi **removido**: flyout é conceito de
- *   hover do navegador e não tem análogo em toque. Os submenus são
- *   sempre accordion (expansão aninhada abaixo do item).
- * - O modo responsivo (`responsive`, colapso automático ≤1024px) foi
- *   **removido**: em RN o drawer tem largura fixa e não há colapso
- *   automático — use `appearance.collapsed` diretamente.
- * - `border`/`shadow` (do container) não existem: o painel é uma
- *   superfície lisa, como no drawer do web.
+ * Differences from the web (`packages/react`):
+ * - On the web the SideMenu is a static sidebar in the page; in RN it
+ *   is a **drawer** (`Modal` with lateral slide + backdrop), so it gains
+ *   the `open`/`onClose` props.
+ * - `submenuMode="flyout"` was **removed**: flyout is a browser hover
+ *   concept with no touch analog. Submenus are always accordions
+ *   (nested expansion below the item).
+ * - The responsive mode (`responsive`, auto-collapse at ≤1024px) was
+ *   **removed**: in RN the drawer has a fixed width and no auto-collapse
+ *   — use `appearance.collapsed` directly.
+ * - `border`/`shadow` (of the container) do not exist: the panel is a
+ *   smooth surface, like the web drawer.
  */
 export const SideMenu: React.FC<SideMenuProps> = ({
   items,
@@ -136,7 +136,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
   dimension,
   header,
   footer,
-  ariaLabel = "Menu lateral",
+  ariaLabel = "Side menu",
   style,
 }) => {
   const themeCtx = useThemeOptional();
@@ -152,8 +152,8 @@ export const SideMenu: React.FC<SideMenuProps> = ({
         ? dimension.width
         : EXPANDED_WIDTH);
 
-  // Controla montagem do Modal + animação de entrada/saída: o drawer
-  // desliza ao abrir e ao fechar antes de desmontar.
+  // Controls Modal mounting + enter/exit animation: the drawer slides
+  // on open and on close before unmounting.
   const [mounted, setMounted] = useState(false);
   const progress = useMemo(() => new Animated.Value(0), []);
 
@@ -177,13 +177,13 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Fecha submenus abertos sempre que o drawer fechar/abrir de novo.
+  // Collapses open submenus whenever the drawer closes/reopens.
   useEffect(() => {
     if (!open) setExpandedIds(new Set());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Estado interno dos submenus expandidos (accordion).
+  // Internal state of expanded submenus (accordion).
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
   const toggleExpanded = useCallback((id: string) => {
@@ -210,7 +210,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     [theme],
   );
 
-  // Par de cores do item ativo (tonal — container/on-container).
+  // Active item color pair (tonal — container/on-container).
   const activePair = useMemo(
     () =>
       resolveThemeColorPair(
@@ -221,7 +221,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     [theme, appearance?.background],
   );
 
-  // Cor semântica do texto dos itens (`text.color` do web).
+  // Semantic color for item text (the web's `text.color`).
   const textColor = useMemo(() => {
     if (text?.color) {
       return resolveThemeColor(theme ?? {}, text.color) ?? onSurface;
@@ -241,7 +241,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     () =>
       progress.interpolate({
         inputRange: [0, 1],
-        // Fora da tela: o painel entra pela lateral indicada em `side`.
+        // Off-screen: the panel enters from the side given by `side`.
         outputRange:
           side === "left"
             ? [-panelWidth, 0]
@@ -252,7 +252,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
 
   const renderItem = (item: SideMenuItem, depth: number): React.ReactNode => {
     const hasChildren = !!item.children?.length;
-    // Item ativo: id próprio OU (tem filhos e algum filho é o valor ativo).
+    // Active item: its own id OR (has children and one child is the active value).
     const isActive =
       value === item.id ||
       (hasChildren && item.children!.some((child) => child.id === value));
@@ -325,7 +325,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
           ) : null}
         </Pressable>
 
-        {/* Submenu (accordion) — flyout do web removido em RN. */}
+        {/* Submenu (accordion) — the web flyout was removed in RN. */}
         {hasChildren && isExpanded ? (
           <RNView accessibilityRole="group">{item.children!.map((child) => renderItem(child, depth + 1))}</RNView>
         ) : null}
@@ -342,10 +342,10 @@ export const SideMenu: React.FC<SideMenuProps> = ({
       onRequestClose={() => onClose?.()}
     >
       <RNView style={styles.root}>
-        {/* Backdrop: toque fecha o drawer */}
+        {/* Backdrop: tap closes the drawer */}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Fechar menu"
+          accessibilityLabel="Close menu"
           style={styles.backdrop}
           onPress={() => onClose?.()}
         />
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.32)", // scrim 32% — padrão dos drawers M3.
+    backgroundColor: "rgba(0, 0, 0, 0.32)", // 32% scrim — M3 drawer standard.
   },
   panel: {
     flex: 1,
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     paddingTop: 52,
   },
   panelLeft: {
-    // Alinhado à esquerda; o slide usa translateX.
+    // Aligned to the left; the slide uses translateX.
   },
   panelRight: {
     alignSelf: "flex-end",
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 12,
     paddingHorizontal: 12,
-    borderRadius: 28, // pill M3 de navigation drawer.
+    borderRadius: 28, // M3 navigation drawer pill.
   },
   itemCollapsed: {
     justifyContent: "center",

@@ -3,49 +3,48 @@
 import type { ReactNode } from "react";
 
 /**
- * Propriedades base compartilhadas por todos os ícones da lib.
+ * Base properties shared by all library icons.
  *
- * Mesma semântica de valores entre web e React Native (`number` = px),
- * seguindo o padrão de `DimensionProps` do View.
+ * Same value semantics on web and React Native (`number` = px),
+ * following View's `DimensionProps` pattern.
  */
 export interface IconProps {
-  /** Tamanho do ícone (largura e altura). Número = px ou string CSS. Padrão: 24. */
+  /** Icon size (width and height). Number = px or CSS string. Default: 24. */
   size?: number | string;
-  /** Cor do ícone (traço outline ou preenchimento solid). Padrão: "currentColor". */
+  /** Icon color (outline stroke or solid fill). Default: "currentColor". */
   color?: string;
-  /** Classe CSS adicional. */
+  /** Additional CSS class. */
   className?: string;
   /**
-   * Rótulo acessível: quando informado, o ícone vira informativo
-   * (`role="img"` + `<title>`); sem ele é decorativo (`aria-hidden`).
+   * Accessible label: when provided, the icon becomes informative
+   * (`role="img"` + `<title>`); without it, it is decorative (`aria-hidden`).
    */
   title?: string;
 }
 
-/** Props dos ícones outline (traço/stroke) — a maioria da lib. */
+/** Props for outline (stroke) icons — most of the library. */
 export interface StrokeIconProps extends IconProps {
-  /** Espessura do traço. Padrão: 2. */
+  /** Stroke width. Default: 2. */
   strokeWidth?: number;
 }
 
-/** Variantes visuais de um ícone que tem par filled/outline no M3. */
+/** Visual variants for an icon that has a filled/outline pair in M3. */
 export type IconVisualVariant = "solid" | "outline";
 
 /**
- * Props dos ícones "bivalentes": aceitam `variant` para escolher entre o
- * glifo preenchido ("solid", padrão M3) e o contorno ("outline").
- * Ex.: `<FavoriteIcon variant="outline" />` substitui o antigo
- * `FavoriteBorderIcon`.
+ * Props for "bivalent" icons: accept `variant` to choose between the
+ * filled glyph ("solid", M3 default) and the outline ("outline").
+ * E.g. `<FavoriteIcon variant="outline" />`.
  */
 export interface VariantIconProps extends IconProps {
-  /** "solid" (preenchido, padrão) ou "outline" (só contorno). */
+  /** "solid" (filled, default) or "outline" (outline only). */
   variant?: IconVisualVariant;
 }
 
 interface BaseSvgProps extends IconProps {
   /**
-   * "outline" = desenho a traço (stroke); "solid" = preenchimento (fill).
-   * Padrão: "outline".
+   * "outline" = stroke drawing; "solid" = fill.
+   * Default: "outline".
    */
   variant?: "outline" | "solid";
   strokeWidth?: number;
@@ -53,12 +52,12 @@ interface BaseSvgProps extends IconProps {
 }
 
 /**
- * Base SVG de todos os ícones — wrapper web.
+ * SVG base for all icons — web wrapper.
  *
- * React Native: o elemento `<svg>` não existe na RN e não há como renderizar
- * SVG sem alguma camada nativa. Para portar a lib sem depender disso, este é o
- * ÚNICO ponto de troca: em um ambiente RN, re-implemente `BaseSvg` (ex.: com
- * paths convertidos) — os 21 ícones continuam exatamente iguais.
+ * React Native: the `<svg>` element does not exist in RN and SVG cannot be
+ * rendered without a native layer. To port the library without depending on
+ * that, this is the ONLY swap point: in an RN environment, re-implement
+ * `BaseSvg` (e.g. with converted paths) — all icons stay exactly the same.
  */
 export function BaseSvg({
   size = 24,

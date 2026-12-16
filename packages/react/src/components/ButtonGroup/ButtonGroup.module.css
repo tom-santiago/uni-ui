@@ -1,14 +1,14 @@
 /* ============================================================
-   ButtonGroup — botões segmentados (Material 3 Segmented Buttons)
-   Mesma técnica do Button: cores via tokens diretos do tema
-   (--md-sys-color-*) por variante de módulo.
+   ButtonGroup — segmented buttons (Material 3 Segmented Buttons)
+   Same technique as Button: colors via direct theme tokens
+   (--md-sys-color-*) per module variant.
 
-   Especificação (Material 3):
-   - Container: pill (border-radius full), borda 1px, altura 40px.
-   - Segmentos: largura igual (fill), padding horizontal 12px,
-     separados por divisores de 1px.
-   - Selecionado: preenchido (secondary container) + checkmark.
-   - Não selecionado: transparente, texto on-surface.
+   Specification (Material 3):
+   - Container: pill (full border-radius), 1px border, 40px height.
+   - Segments: equal width (fill), 12px horizontal padding,
+     separated by 1px dividers.
+   - Selected: filled (secondary container) + checkmark.
+   - Not selected: transparent, on-surface text.
    ============================================================ */
 
 /* ─ Container (pill segmented) ─ */
@@ -18,7 +18,7 @@
   gap: 0;
   overflow: hidden;
   box-sizing: border-box;
-  /* limita largura fixa (dimension) ao espaco disponivel em telas estreitas */
+  /* caps fixed width (dimension) to available space on narrow screens */
   max-width: 100%;
 
   min-height: 40px;
@@ -26,11 +26,11 @@
   color: var(--md-sys-color-on-surface);
   background: transparent;
   box-shadow: var(--shadow, none);
-  /* Mesma espessura de borda do TextField outlined (2px) */
+  /* Same border thickness as the outlined TextField (2px) */
   border-width: 2px;
   border-style: solid;
   border-color: var(--md-sys-color-outline-variant);
-  /* border-radius vem da classe shape-* aplicada pelo componente
+  /* border-radius comes from the shape-* class applied by the component
      (shape-extra-small | shape-small | shape-medium | shape-large | shape-extra-large) */
 
   font-family: inherit;
@@ -41,7 +41,7 @@
     box-shadow 0.2s ease;
 }
 
-/* ─ Item (segmento) ─ */
+/* ─ Item (segment) ─ */
 .item {
   position: relative;
   display: inline-flex;
@@ -54,8 +54,8 @@
   border-radius: 0;
   background: transparent;
   color: inherit;
-  /* Tipografia explícita (label-large), pois o container aplica a
-     typescale do `padding` (label-small) que não serve para o rótulo. */
+  /* Explicit typography (label-large), since the container applies the
+     `padding` typescale (label-small), which does not fit the label. */
   font-family: var(--md-sys-typescale-label-large-font, inherit);
   font-weight: var(--md-sys-typescale-label-large-weight, 500);
   font-size: var(--md-sys-typescale-label-large-size, 14px);
@@ -70,12 +70,12 @@
     color 0.2s ease;
 }
 
-/* Divisores entre segmentos (mesma espessura da borda do container) */
+/* Dividers between segments (same thickness as the container border) */
 .item + .item {
   border-left: 2px solid var(--md-sys-color-outline-variant);
 }
 
-/* ─ Checkmark do segmento selecionado ─ */
+/* ─ Selected segment checkmark ─ */
 .check {
   flex-shrink: 0;
   display: inline-flex;
@@ -104,10 +104,10 @@
   z-index: 1;
 }
 
-/* ─ Selecionado (preenchido + checkmark) ─
-   A cor vem do token --selected-bg/--selected-color definido pela
-   variante (segmented → primary-container). */
-/* M3 não muda o peso da fonte no selecionado — só cor/fundo e ícone. */
+/* ─ Selected (filled + checkmark) ─
+   The color comes from the --selected-bg/--selected-color tokens defined
+   by the variant (segmented -> primary-container). */
+/* M3 does not change the font weight on the selected item — only color/background and the icon. */
 .item.selected {
   background-color: var(--selected-bg);
   color: var(--selected-color);
@@ -118,8 +118,8 @@
 }
 
 /* ─ Disabled ─
-   O container desabilitado mantém pointer-events para exibir o cursor
-   not-allowed; cada botão usa seu próprio `disabled` nativo. */
+   The disabled container keeps pointer-events to show the not-allowed
+   cursor; each button uses its own native `disabled`. */
 .container.disabled {
   cursor: not-allowed;
 }
@@ -132,34 +132,34 @@
 
 
 
-/* ─ Variante Segmented ─
-   Fallback dos tokens de destaque: o par real (--selected-bg/color)
-   é injetado via inline style a partir da prop `color` (padrão Button). */
+/* ─ Segmented variant ─
+   Fallback for the accent tokens: the real pair (--selected-bg/color)
+   is injected via inline style from the `color` prop (Button default). */
 .variant_segmented {
   --selected-bg: var(--md-sys-color-primary-container);
   --selected-color: var(--md-sys-color-on-primary-container);
 }
 
-/* Sem moldura externa no container: cada segmento desenha a própria
-   borda (grisa nos não selecionados, primária no selecionado).
-   Seletor composto para ter precedência sobre a borda base do container. */
+/* No outer frame on the container: each segment draws its own border
+   (gray on unselected, primary on selected).
+   Compound selector to take precedence over the container's base border. */
 .container.variant_segmented {
   border-width: 0;
 }
 
-/* Cada segmento ganha borda própria de 2px (outline-variant) */
+/* Each segment gets its own 2px border (outline-variant) */
 .variant_segmented .item {
   border: 2px solid var(--md-sys-color-outline-variant);
 }
 
-/* Vizinhos se sobrepõem 2px para os divisores não duplicarem a
-   espessura — o divisor visível é a borda esquerda do item da direita. */
+/* Neighbors overlap by 2px so dividers do not double the thickness —
+   the visible divider is the right item's left border. */
 .variant_segmented .item + .item {
   margin-left: -2px;
 }
 
-/* Cantos externos acompanham o raio do container (o overflow clipado
-   arredondaria os cantos quadrados das pontas sem isso). */
+/* Outer corners follow the container radius (the clipped overflow would
+   round the square corners at the ends without this). */
 .variant_segmented .item:first-child {
   border-top-left-radius: inherit;
   border-bottom-left-radius: inherit;
@@ -170,62 +170,61 @@
   border-bottom-right-radius: inherit;
 }
 
-/* Selecionado: borda completa na cor primária do tema, com 4px de
-   espessura. Como `box-sizing: border-box` mantém o tamanho externo
-   fixo, os 4px crescem para dentro do segmento (mesmo comportamento
-   do underline da variante outlined). */
+/* Selected: full border in the theme's primary color, 4px thick.
+   Since `box-sizing: border-box` keeps the outer size fixed, the 4px
+   grow inward into the segment (same behavior as the outlined variant's
+   underline). */
 .variant_segmented .item.selected {
   border-color: var(--md-sys-color-primary);
   border-width: 4px;
 }
 
-/* O divisor à direita do selecionado pertence ao próximo item (desenha
-   por cima por causa do margin-left: -2px) — também fica primário. */
+/* The divider to the right of the selected item belongs to the next item
+   (drawn on top because of margin-left: -2px) — also turns primary. */
 .variant_segmented .item.selected + .item {
   border-left-color: var(--md-sys-color-primary);
 }
 
-/* ─ Variante Outlined ─
-   Apenas a borda inferior visível (sem bordas laterais ou superior).
-   Todos os botões compartilham o mesmo fundo (surface-container).
-   Selecionado: a borda inferior fica mais grossa e muda para a cor primária.
-   Sem divisores entre segmentos. */
-/* Seletor composto (.container.variant_outlined) para ter precedência
-   sobre as classes globais de shape (`.shape-*`), que também têm
-   especificidade de classe única. O raio é zerado apenas embaixo —
-   assim a linha de baixo fica totalmente reta, sem cantos arredondados
-   cortando a borda inferior. */
+/* ─ Outlined variant ─
+   Only the bottom border visible (no side or top borders).
+   All buttons share the same background (surface-container).
+   Selected: the bottom border gets thicker and turns the primary color.
+   No dividers between segments. */
+/* Compound selector (.container.variant_outlined) to take precedence
+   over the global shape classes (`.shape-*`), which also have single-class
+   specificity. The radius is zeroed only at the bottom — so the bottom
+   line stays perfectly straight, without rounded corners cutting the
+   bottom border. */
 .container.variant_outlined {
-  /* Container sem borda em nenhum lado (topo, esquerda e direita):
-     a única linha visível é a de baixo, desenhada pelos itens
-     (sem duplicação de borda). */
+  /* Container with no border on any side (top, left and right):
+     the only visible line is the bottom one, drawn by the items
+     (no duplicated border). */
   border-width: 0;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
   background: var(--md-sys-color-surface-container);
 }
 
-/* Remove divisores entre segmentos no Outlined */
+/* Removes dividers between segments in Outlined */
 .variant_outlined .item + .item {
   border-left: none;
 }
 
-/* O Outlined usa underline como indicador — esconde o checkmark */
+/* Outlined uses an underline as the indicator — hides the checkmark */
 .variant_outlined .check {
   display: none;
 }
 
-/* Trilho inferior: todos os itens desenham a linha (mesma espessura
-   da borda base), para que a seleção apenas mude a cor de um trecho.
-   O trilho é esmaecido (60%) para que o trecho selecionado (primary,
-   intensidade total, 4px de espessura) se destaque nitidamente nos
-   temas claro e escuro. */
+/* Bottom track: every item draws the line (same thickness as the base
+   border) so selection only changes the color of one segment.
+   The track is faded (60%) so the selected segment (primary, full
+   intensity, 4px thick) stands out clearly in both light and dark themes. */
 .variant_outlined .item {
   border-bottom: 2px solid
     color-mix(in srgb, var(--md-sys-color-outline) 60%, transparent);
 }
 
-/* Selecionado: o trilho fica mais grosso (4px) e na cor de destaque */
+/* Selected: the track gets thicker (4px) and takes the accent color */
 .variant_outlined .selected {
   background-color: transparent;
   color: var(--md-sys-color-on-surface);
@@ -239,7 +238,7 @@
   background: transparent;
 }
 
-/* Hover no Outlined: leve fundo, sem alterar o underline */
+/* Hover on Outlined: light background, without changing the underline */
 .variant_outlined .item:hover:not(:disabled) {
   background-color: color-mix(
     in srgb,

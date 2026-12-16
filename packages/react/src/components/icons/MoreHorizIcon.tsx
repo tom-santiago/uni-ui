@@ -6,7 +6,7 @@ import type { IconProps } from "./BaseSvg";
 export type MoreHorizIconProps = IconProps;
 
 /**
- * Ícone "MoreHorizIcon" — menu de opções horizontal (⋯) — estilo Material 3.
+ * "MoreHorizIcon" — horizontal overflow menu — Material 3 style.
  *
  * @example <MoreHorizIcon />
  */

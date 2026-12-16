@@ -14,15 +14,15 @@ export const handleChangePhone = ({
   let countryCode = "";
 
   if (isCodeCountry) {
-    // Considera os dois primeiros dígitos como código do país (55)
+    // Treats the first two digits as the country code (55)
     countryCode = numbers.slice(0, 2);
     numbers = numbers.slice(2);
   }
 
-  // Limita o telefone nacional a 11 dígitos
+  // Limits the national phone number to 11 digits
   let phone = numbers.slice(0, 11);
 
-  // Aplica a máscara do telefone
+  // Applies the phone mask
   if (phone.length > 10) {
     phone = phone.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
   } else if (phone.length > 6) {

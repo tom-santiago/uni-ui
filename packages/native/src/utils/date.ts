@@ -1,15 +1,15 @@
 /**
- * Utilidades de data para o TextField (port do web
+ * Date utilities for TextField (port of web
  * `packages/react/src/components/TextField/utils/date.ts` +
  * `validate/date.ts`).
  *
- * Diferença em relação ao web: as funções recebem `text: string` (o valor
- * cru do input) em vez de `React.ChangeEvent<HTMLInputElement>` — em React
- * Native não há evento sintético de input HTML, e a lógica de máscara é a
- * mesma (portada sem alteração).
+ * Difference vs web: the functions receive `text: string` (the raw input
+ * value) instead of `React.ChangeEvent<HTMLInputElement>` — React Native
+ * has no HTML synthetic input event, and the mask logic is the same
+ * (ported unchanged).
  */
 
-/** Formatos de data suportados pela máscara e pela validação. */
+/** Date formats supported by the mask and the validation. */
 export type DateFormat =
   | "DD/MM/YYYY"
   | "MM/DD/YYYY"
@@ -22,28 +22,28 @@ export type DateFormat =
   | "YYYY.MM.DD";
 
 export interface ChangeDate {
-  /** Texto cru digitado no input (sem formatação). */
+  /** Raw text typed in the input (unformatted). */
   text: string;
   setValue: (next: string) => void;
   format?: DateFormat;
 }
 
 /**
- * Aplica a máscara de data conforme o formato selecionado: mantém apenas
- * dígitos e insere o separador do formato entre os segmentos.
+ * Applies the date mask for the selected format: keeps only digits and
+ * inserts the format's separator between segments.
  */
 export const handleChangeDate = ({
   text,
   setValue,
   format = "DD/MM/YYYY",
 }: ChangeDate): string => {
-  // Remove tudo que não for número
+  // Strip everything that is not a digit
   const numbers = text.replace(/\D/g, "").slice(0, 8);
 
-  // Identifica o separador do formato
+  // Identify the format separator
   const separator = format.match(/[^DMY]/)?.[0] ?? "/";
 
-  // Identifica os segmentos do formato
+  // Identify the format segments
   const segments = format.split(/[^DMY]+/);
 
   let formattedValue = "";
@@ -58,7 +58,7 @@ export const handleChangeDate = ({
     formattedValue += part;
     position += part.length;
 
-    // Adiciona o separador quando houver mais números
+    // Add the separator when more digits remain
     if (part.length === segmentLength && position < numbers.length) {
       formattedValue += separator;
     }
@@ -76,9 +76,9 @@ export interface ValidateDate {
 }
 
 /**
- * Valida uma data formatada segundo o formato informado (segmentos
- * numéricos no tamanho certo, dia válido no mês, ano bissexto e — opcional
- * — limites de datas passadas/futuras).
+ * Validates a formatted date against the given format (numeric segments of
+ * the right length, valid day for the month, leap year, and — optionally —
+ * past/future date bounds).
  */
 export const isValidDate = ({
   date,
@@ -86,19 +86,19 @@ export const isValidDate = ({
   acceptPastDates = true,
   acceptFutureDates = true,
 }: ValidateDate): boolean => {
-  // Identifica o separador
+  // Identify the separator
   const separator = format.match(/[^DMY]/)?.[0] ?? "/";
 
-  // Divide o formato e a data em segmentos
+  // Split the format and the date into segments
   const formatParts = format.split(/[^DMY]+/);
   const dateParts = date.split(separator);
 
-  // Verifica a quantidade de segmentos
+  // Check the number of segments
   if (dateParts.length !== formatParts.length) {
     return false;
   }
 
-  // Verifica se todos os segmentos possuem o tamanho correto
+  // Check that every segment has the correct length
   for (let i = 0; i < formatParts.length; i++) {
     if (
       dateParts[i].length !== formatParts[i].length ||
@@ -108,7 +108,7 @@ export const isValidDate = ({
     }
   }
 
-  // Organiza os valores conforme o formato
+  // Map the values according to the format
   const dateValues: Record<string, number> = {};
 
   formatParts.forEach((part, index) => {
@@ -119,12 +119,12 @@ export const isValidDate = ({
   const month = dateValues["MM"];
   const year = dateValues["YYYY"];
 
-  // Valida os limites básicos
+  // Validate the basic bounds
   if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31) {
     return false;
   }
 
-  // Verifica anos bissextos
+  // Check leap years
   const isLeapYear = year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
 
   const daysInMonth = [
@@ -142,26 +142,26 @@ export const isValidDate = ({
     31,
   ];
 
-  // Verifica se o dia existe no mês
+  // Check that the day exists in the month
   if (day > daysInMonth[month - 1]) {
     return false;
   }
 
-  // Converte a data informada em um objeto Date
+  // Convert the given date into a Date object
   const inputDate = new Date(year, month - 1, day);
 
-  // Remove a parte de horário para comparar apenas as datas
+  // Strip the time part to compare dates only
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
   inputDate.setHours(0, 0, 0, 0);
 
-  // Verifica se aceita datas passadas
+  // Check whether past dates are accepted
   if (!acceptPastDates && inputDate < today) {
     return false;
   }
 
-  // Verifica se aceita datas futuras
+  // Check whether future dates are accepted
   if (!acceptFutureDates && inputDate > today) {
     return false;
   }

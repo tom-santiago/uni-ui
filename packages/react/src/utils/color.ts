@@ -1,26 +1,26 @@
 import type { ColorNamesTypes } from "uni-ui-core";
 
-/** Par de cores de contraste resolvido para um token M3 (referências CSS). */
+/** Resolved contrast color pair for an M3 token (CSS references). */
 export interface M3ColorPair {
-  /** Cor de fundo — referência `var(--md-sys-color-*)`. */
+  /** Background color — `var(--md-sys-color-*)` reference. */
   bg: string;
-  /** Cor de contraste (texto/ícone) — referência `var(--md-sys-color-*)`. */
+  /** Contrast color (text/icon) — `var(--md-sys-color-*)` reference. */
   fg: string;
 }
 
 /**
- * Tokens que possuem par oficial `on-*` no M3: as quatro famílias de
- * destaque (com os sufixos `-container` e `-fixed`) e `background`.
+ * Tokens with an official M3 `on-*` pair: the four highlight families
+ * (with `-container` and `-fixed` suffixes) and `background`.
  */
 export const HAS_ON_PAIR = /^(primary|secondary|tertiary|error)(-container|-fixed)?$/;
 
-/** Base do par tonal: a variante tonal usa o token `-container`. */
+/** Tonal pair base: the tonal variant uses the `-container` token. */
 const TONAL_BASE = /^(primary|secondary|tertiary|error)$/;
 
 /**
- * Contrastes que não seguem a convenção `on-*`. Os demais tokens
- * neutros (surface, outline, inversos...) usam `on-surface` como
- * contraste padrão — funciona em ambos os temas.
+ * Contrasts that do not follow the `on-*` convention. The remaining
+ * neutral tokens (surface, outline, inverse...) fall back to `on-surface`
+ * as the default contrast — works in both themes.
  */
 const FG_OVERRIDES: Partial<Record<ColorNamesTypes, string>> = {
   "surface-tint": "on-primary",
@@ -28,17 +28,17 @@ const FG_OVERRIDES: Partial<Record<ColorNamesTypes, string>> = {
 };
 
 /**
- * Resolve um token M3 (`ColorNamesTypes`) no par de contraste oficial:
- * `{ bg, fg }` com referências `var(--md-sys-color-*)` prontas para CSS.
+ * Resolves an M3 token (`ColorNamesTypes`) to the official contrast pair:
+ * `{ bg, fg }` with `var(--md-sys-color-*)` references ready for CSS.
  *
- * Funciona para qualquer token da baseline M3: a convenção `on-<token>`
- * é usada quando existe (primary/secondary/tertiary/error e derivados,
- * background); caso contrário o contraste cai em `on-surface`.
+ * Works for any token in the M3 baseline: the `on-<token>` convention is
+ * used when it exists (primary/secondary/tertiary/error and derivatives,
+ * background); otherwise the contrast falls back to `on-surface`.
  *
- * @param color Token do tema (ex.: `"primary"`, `"surface-variant"`).
- * @param tonal Quando `true`, usa o token `-container` como fundo
- * (ex.: `primary` → `primary-container`), como na variante tonal.
- * @returns O par de variáveis CSS, ou `null` se `color` não for informado.
+ * @param color Theme token (e.g. `"primary"`, `"surface-variant"`).
+ * @param tonal When `true`, uses the `-container` token as background
+ * (e.g. `primary` -> `primary-container`), as in the tonal variant.
+ * @returns The CSS variable pair, or `null` if `color` is not provided.
  *
  * @example
  * ```ts
@@ -53,7 +53,7 @@ export function resolveM3ColorPair(
 ): M3ColorPair | null {
   if (!color) return null;
 
-  // Fundo: base tonal vira o token -container correspondente
+  // Background: tonal base becomes the corresponding -container token
   const bg: string =
     tonal && TONAL_BASE.test(color) ? `${color}-container` : color;
 

@@ -1,6 +1,6 @@
 /* ============================================================
-   ScrollHint — indicador de rolagem (seta para baixo)
-   Usa CSS variables (--scroll-hint-*) + animação de bounce
+   ScrollHint — scroll indicator (down arrow)
+   Uses CSS variables (--scroll-hint-*) + bounce animation
    ============================================================ */
 
 .scroll-hint {
@@ -24,7 +24,7 @@
   pointer-events: none;
 }
 
-/* ── Círculo ─────────────────────────────────────────────── */
+/* ── Circle ─────────────────────────────────────────────── */
 .scroll-hint-circle {
   display: inline-flex;
   align-items: center;
@@ -46,7 +46,7 @@
   display: block;
 }
 
-/* ── Animação de bounce (sobe e desce) ───────────────────── */
+/* ── Bounce animation (up and down) ─────────────────────── */
 .scroll-hint-bounce .scroll-hint-circle {
   animation: scroll-hint-bounce var(--scroll-hint-bounce-duration) ease-in-out
     infinite;
@@ -62,14 +62,14 @@
   }
 }
 
-/* ── Estado oculto (após rolar) ──────────────────────────── */
+/* ── Hidden state (after scrolling) ─────────────────────── */
 .scroll-hint-hidden {
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
 }
 
-/* ── Posições ────────────────────────────────────────────── */
+/* ── Positions ──────────────────────────────────────────── */
 .scroll-hint-bottom-center {
   left: 50%;
   bottom: 24px;
@@ -92,7 +92,7 @@
   transform: translate(-50%, -50%);
 }
 
-/* Ajusta o transform do estado oculto para posições com translateX/Y */
+/* Adjusts the hidden-state transform for positions with translateX/Y */
 .scroll-hint-bottom-center.scroll-hint-hidden {
   transform: translateX(-50%) translateY(12px);
 }
@@ -100,7 +100,7 @@
   transform: translate(-50%, -50%) translateY(12px);
 }
 
-/* Respeita usuários que preferem menos movimento */
+/* Respects users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .scroll-hint-bounce .scroll-hint-circle {
     animation: none;

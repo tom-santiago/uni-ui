@@ -23,58 +23,57 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor } from "../../theme/themeColors";
 import { CloseIcon, MenuIcon } from "../../icons";
 
-/** Link de navegação exibido no drawer do Header. */
+/** Navigation link shown in the Header drawer. */
 export interface HeaderLink {
-  /** Rótulo do link. */
+  /** Link label. */
   label: string;
   /**
-   * Destino do link. Em RN não existe `<a>`: ao pressionar, o link é
-   * aberto via `Linking` (URLs web/deep links), *exceto* quando
-   * `onPress` é informado.
+   * Link destination. RN has no `<a>`: on press the link is opened via
+   * `Linking` (web URLs/deep links), *unless* `onPress` is provided.
    */
   href: string;
-  /** Callback opcional — quando presente, substitui o `Linking`. */
+  /** Optional callback — when present, it replaces `Linking`. */
   onPress?: () => void;
 }
 
 export interface HeaderProps {
-  /** Logo ou ícone à esquerda. */
+  /** Logo or icon on the left. */
   logo?: React.ReactNode;
-  /** Nome da marca / título. */
+  /** Brand name / title. */
   title?: string;
-  /** Links de navegação (exibidos como linhas do drawer mobile). */
+  /** Navigation links (shown as drawer rows on mobile). */
   links?: HeaderLink[];
-  /** Ações à direita (botões, avatares, etc.). */
+  /** Actions on the right (buttons, avatars, etc.). */
   actions?: React.ReactNode;
   /**
-   * Conteúdo extra exibido no drawer, logo abaixo dos links
-   * (ex.: um `<SideMenu>` colapsado). Mesma semântica do web.
+   * Extra content shown in the drawer, right below the links
+   * (e.g. a collapsed `<SideMenu>`). Same semantics as web.
    */
   children?: React.ReactNode;
   /**
-   * Sombra/elevação da barra. Formas aceitas do web:
-   * `"none"` remove a sombra; `ShadowProps` com `theme` usa o nível
-   * pré-definido (`sm` → 1, `md` → 2, `lg` → 3). Formas CSS
-   * (`"0 2px 8px ..."`) e `position`/`blur` numéricos não têm análogo
-   * nativo simples e caem no nível padrão (`md`).
+   * Bar shadow/elevation. Shapes accepted from web:
+   * `"none"` removes the shadow; `ShadowProps` with `theme` uses the
+   * preset level (`sm` → 1, `md` → 2, `lg` → 3). CSS forms
+   * (`"0 2px 8px ..."`) and numeric `position`/`blur` have no simple
+   * native analogue and fall back to the default level (`md`).
    */
   shadow?: ShadowProps | string;
-  /** Dimensões customizadas da barra/drawer (apenas números = px em RN). */
+  /** Custom bar/drawer dimensions (numbers = px only in RN). */
   dimension?: DimensionProps;
-  /** Estilo adicional do container (substitui o `className` do web). */
+  /** Extra container style (replaces web `className`). */
   style?: StyleProp<ViewStyle>;
-  /** Estilo adicional do título. */
+  /** Extra title style. */
   titleStyle?: StyleProp<TextStyle>;
 }
 
-/** Converte `shadow` (API do web) em nível de elevação M3. */
+/** Converts `shadow` (web API) into an M3 elevation level. */
 function resolveElevationLevel(shadow?: ShadowProps | string): ElevationLevel {
   if (shadow === "none") return 0;
   if (typeof shadow === "string") {
     if (shadow === "sm") return 1;
     if (shadow === "lg") return 3;
     if (shadow === "md") return 2;
-    return 2; // string CSS: sem análogo RN — nível padrão do web (`md`).
+    return 2; // CSS string: no RN analogue — web default level (`md`).
   }
   const themeLevel = shadow?.theme;
   if (!themeLevel || themeLevel === "none") return 0;
@@ -86,24 +85,24 @@ function resolveElevationLevel(shadow?: ShadowProps | string): ElevationLevel {
 const DRAWER_DEFAULT_WIDTH = 300;
 
 /**
- * Header — barra de navegação (top app bar) Material 3 para React Native.
+ * Header — Material 3 navigation bar (top app bar) for React Native.
  *
- * Diferenças em relação ao web (`packages/react`):
- * - A elevação por scroll do web (sombra só após rolar) não é aplicada:
- *   em RN o Header não conhece o scroll do pai, então a sombra é
- *   estática (controlada pela prop `shadow`).
- * - A detecção `matchMedia("(max-width: 768px)")` some: em RN o layout
- *   se adapta sozinho — os links vivem no drawer acionável pelo botão
- *   hamburger, que funciona em qualquer tamanho de tela.
- * - Links não são `<a>`: viram `Pressable` com `onPress`. Sem
- *   callback, o `href` é aberto via `Linking` (deep links / URLs web).
+ * Differences vs web (`packages/react`):
+ * - Web's scroll-based elevation (shadow only after scrolling) is not
+ *   applied: in RN the Header does not know the parent's scroll, so the
+ *   shadow is static (controlled by the `shadow` prop).
+ * - The `matchMedia("(max-width: 768px)")` detection is gone: in RN the
+ *   layout adapts by itself — links live in a drawer opened by the
+ *   hamburger button, which works at any screen size.
+ * - Links are not `<a>`: they become `Pressable` with `onPress`. Without
+ *   a callback, `href` is opened via `Linking` (deep links / web URLs).
  *
  * @example
  * ```tsx
  * <Header
  *   title="Uni UI"
- *   links={[{ label: "Início", href: "/" }]}
- *   actions={<Button label="Entrar" />}
+ *   links={[{ label: "Home", href: "/" }]}
+ *   actions={<Button label="Sign in" />}
  * />
  * ```
  */
@@ -120,12 +119,12 @@ function HeaderInner({
 }: HeaderProps) {
   const themeCtx = useThemeOptional();
   const theme = themeCtx?.theme;
-  // Respiro para o notch/status bar (mesmo padrão dos Dialogs — sem
-  // dependência externa de `react-native-safe-area-context`).
+  // Padding for the notch/status bar (same pattern as Dialogs — without
+  // an external `react-native-safe-area-context` dependency).
   const statusBarHeight = StatusBar.currentHeight ?? 0;
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Elevação da barra (substitui a sombra CSS do web por sombra nativa).
+  // Bar elevation (replaces web CSS shadow with a native shadow).
   const elevationLevel = resolveElevationLevel(shadow);
   const barShadow = useMemo(
     () =>
@@ -138,7 +137,7 @@ function HeaderInner({
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const openMenu = useCallback(() => setMenuOpen(true), []);
 
-  // Link do drawer: callback do item ou abertura via Linking.
+  // Drawer link: item callback or opening via Linking.
   const handleLinkPress = useCallback(
     (link: HeaderLink) => {
       closeMenu();
@@ -147,8 +146,8 @@ function HeaderInner({
         return;
       }
       Linking.openURL(link.href).catch(() => {
-        // Deep link inexistente/URL inválida — silencioso, como um
-        // `href` quebrado que não navega na web.
+        // Nonexistent deep link/invalid URL — silent, like a broken
+        // `href` that does not navigate on web.
       });
     },
     [closeMenu],
@@ -202,7 +201,7 @@ function HeaderInner({
         {actions ? <RNView style={styles.actions}>{actions}</RNView> : null}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={menuOpen ? "Fechar menu" : "Abrir menu"}
+          accessibilityLabel={menuOpen ? "Close menu" : "Open menu"}
           hitSlop={8}
           onPress={openMenu}
           style={({ pressed }) => [
@@ -214,8 +213,8 @@ function HeaderInner({
         </Pressable>
       </RNView>
 
-      {/* Drawer lateral (todas as telas — a web mostra o drawer só em
-          ≤768px; em RN o layout se adapta e o hamburger é sempre útil). */}
+      {/* Side drawer (all screens — web shows the drawer only at
+          ≤768px; in RN the layout adapts and the hamburger is always useful). */}
       <Modal
         visible={menuOpen}
         transparent
@@ -224,16 +223,16 @@ function HeaderInner({
         onRequestClose={closeMenu}
       >
         <RNView style={styles.drawerRoot}>
-          {/* Backdrop: toque fecha o drawer */}
+          {/* Backdrop: tap closes the drawer */}
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Fechar menu"
+            accessibilityLabel="Close menu"
             style={styles.backdrop}
             onPress={closeMenu}
           />
           <RNView
             accessibilityRole="dialog"
-            accessibilityLabel={title ?? "Menu de navegação"}
+            accessibilityLabel={title ?? "Navigation menu"}
             style={[
               styles.drawer,
               { backgroundColor: surface, width: drawerWidth },
@@ -243,7 +242,7 @@ function HeaderInner({
               {brandNode}
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Fechar menu"
+                accessibilityLabel="Close menu"
                 hitSlop={8}
                 onPress={closeMenu}
                 style={({ pressed }) => [
@@ -333,12 +332,12 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.32)", // scrim 32% — mesmo dos Dialogs.
+    backgroundColor: "rgba(0, 0, 0, 0.32)", // 32% scrim — same as Dialogs.
   },
   drawer: {
     flex: 1,
     maxWidth: "85%",
-    paddingTop: 64, // respiro de status bar/notch — mesmo padrão dos Dialogs.
+    paddingTop: 64, // status bar/notch padding — same pattern as Dialogs.
     paddingHorizontal: 16,
   },
   drawerHeader: {
@@ -375,6 +374,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// `React.memo` perde tipagem de retorno do componente; a assinatura é
-// reafirmada (o componente continua memoizado — padrão do Form/web).
+// `React.memo` loses the component's return typing; the signature is
+// reasserted (the component stays memoized — Form/web pattern).
 export const Header = React.memo(HeaderInner) as typeof HeaderInner;

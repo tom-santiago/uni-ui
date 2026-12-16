@@ -40,15 +40,15 @@ interface RippleItem {
   size: number;
 }
 
-// Duração total da onda (ms); controlada via Web Animations API
+// Total ripple duration (ms); controlled via Web Animations API
 const RIPPLE_DURATION_MS = 900;
 
-// Escala inicial da onda (0–1): o círculo nasce menor no ponto do clique e
-// cresce até scale(1), cobrindo todo o botão.
+// Initial ripple scale (0–1): the circle starts smaller at the click point
+// and grows to scale(1), covering the whole button.
 const RIPPLE_START_SCALE = 0.1;
 
-// Keyframes da onda: nasce menor com opacidade 0.3, cresce cobrindo o botão
-// e termina transparente (equivalente à antiga keyframe `uni-ripple` no CSS)
+// Ripple keyframes: starts smaller with 0.3 opacity, grows to cover the
+// button and ends transparent (equivalent to the old `uni-ripple` CSS keyframe)
 const RIPPLE_KEYFRAMES: Keyframe[] = [
   { transform: `scale(${RIPPLE_START_SCALE})`, opacity: 0.3 },
   { transform: "scale(1)", opacity: 0.25, offset: 0.7 },
@@ -77,24 +77,24 @@ export const Button = React.memo(function Button({
   padding = "extra_small",
 }: ButtonProps) {
   const formContext = useFormContext();
-  // Dentro de um Form apenas o botão de submit amarra à validade agregada;
-  // cancelar/limpar/excluir não têm relação com a validação do form.
-  // Fora de Form (sem contexto), o botão nunca é bloqueado pela validade.
+  // Inside a Form only the submit button binds to the aggregated validity;
+  // cancel/clear/delete buttons are unrelated to form validation.
+  // Outside a Form (no context), the button is never blocked by validity.
   const isDisabled =
     disabled ||
     (type === "submit" && Boolean(formContext) && !formContext?.isValid);
-  // Loading mantem as cores da variante, mas bloqueia interacao
+  // Loading keeps the variant colors but blocks interaction
   const isBusy = isDisabled || loading;
 
-  // Ref espelhando isBusy para handlers estáveis (React.memo + useCallback)
+  // Ref mirroring isBusy for stable handlers (React.memo + useCallback)
   const isBusyRef = React.useRef(isBusy);
   React.useEffect(() => {
     isBusyRef.current = isBusy;
   }, [isBusy]);
 
-  // Cor da variante (padrao Button): qualquer token de ColorNamesTypes vira
-  // variavel CSS --btn-bg/--btn-fg, consumida pelo container/state layers.
-  // Filled/tonal consomem o par de contraste; outlined/text usam o padrao do CSS.
+  // Variant color (Button convention): any ColorNamesTypes token becomes
+  // the CSS variables --btn-bg/--btn-fg, consumed by the container/state layers.
+  // Filled/tonal consume the contrast pair; outlined/text use the CSS default.
   const styleVars = React.useMemo<React.CSSProperties>(() => {
     const isColorVariant = variant === "filled" || variant === "tonal";
     const pair = isColorVariant ? resolveM3ColorPair(color, variant === "tonal") : null;
@@ -129,8 +129,8 @@ export const Button = React.memo(function Button({
 
   const [ripples, setRipples] = React.useState<RippleItem[]>([]);
   const rippleIdRef = React.useRef(0);
-  // Animações ativas por id de ripple; a remoção acontece no `onfinish`
-  // (sem timers acumulando) e o cleanup do ref cancela ao desmontar
+  // Active animations by ripple id; removal happens in `onfinish`
+  // (no accumulating timers) and the ref cleanup cancels on unmount
   const rippleAnimsRef = React.useRef(new Map<number, Animation>());
 
   React.useEffect(
@@ -146,7 +146,7 @@ export const Button = React.memo(function Button({
     rippleAnimsRef.current.delete(id);
   }, []);
 
-  // Cria uma onda no ponto indicado (ou no centro, usado pelo teclado)
+  // Creates a ripple at the given point (or at the center, used by keyboard)
   const addRipple = React.useCallback(
     (element: HTMLElement, clientX?: number, clientY?: number) => {
       if (isBusyRef.current || prefersReducedMotion()) return;
@@ -155,7 +155,7 @@ export const Button = React.memo(function Button({
       const x = clientX != null ? clientX - rect.left : rect.width / 2;
       const y = clientY != null ? clientY - rect.top : rect.height / 2;
 
-      // Raio ate o canto mais distante do ponto do clique, para a onda cobrir todo o botao
+      // Radius to the farthest corner from the click point, so the ripple covers the whole button
       const radius = Math.hypot(
         Math.max(x, rect.width - x),
         Math.max(y, rect.height - y),
@@ -170,8 +170,8 @@ export const Button = React.memo(function Button({
     [],
   );
 
-  // Ref do <span> do ripple: inicia a animação (WAAPI) ao montar e
-  // cancela ao desmontar
+  // Ripple <span> ref: starts the animation (WAAPI) on mount and
+  // cancels on unmount
   const rippleRefCallback = React.useCallback(
     (id: number) => (element: HTMLSpanElement | null) => {
       const existing = rippleAnimsRef.current.get(id);
@@ -193,11 +193,11 @@ export const Button = React.memo(function Button({
     [removeRipple],
   );
 
-  // A onda sempre roda o ciclo completo (900ms) e se remove no onfinish;
-  // o encolher-ao-soltar do M3 foi removido por causar flash visual no
-  // clique rápido (fim da animação em modo reverso).
+  // The ripple always runs the full cycle (900ms) and removes itself on
+  // onfinish; M3's shrink-on-release was removed because it caused a visual
+  // flash on fast clicks (animation ending in reverse mode).
 
-  // Cancelamento de gesto (ex.: scroll no touch): remove a onda imediatamente
+  // Gesture cancellation (e.g. touch scroll): removes the ripple immediately
   const handlePointerCancel = React.useCallback(() => {
     rippleAnimsRef.current.forEach((animation) => animation.cancel());
     rippleAnimsRef.current.clear();
@@ -212,7 +212,7 @@ export const Button = React.memo(function Button({
     [addRipple],
   );
 
-  // M3: teclado (Enter/espaco) tambem produz ripple, no centro do botao
+  // M3: keyboard (Enter/space) also produces a ripple, at the button center
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLButtonElement>) => {
       if (isBusyRef.current) return;

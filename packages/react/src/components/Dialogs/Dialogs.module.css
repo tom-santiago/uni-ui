@@ -1,6 +1,6 @@
 /* ==========================================================================
    Dialogs — Material Design 3
-   Scrim + caixa centralizada (basic) ou tela cheia (fullscreen).
+   Scrim + centered box (basic) or full screen (fullscreen).
    ========================================================================== */
 
 .container {
@@ -22,7 +22,7 @@
   max-height: calc(100vh - 48px);
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
-  /* Elevation do tema (prop `shadow`); fallback para o nível 4 do M3. */
+  /* Theme elevation (the `shadow` prop); falls back to M3 level 4. */
   box-shadow: var(--dlg-elevation, var(--md-sys-elevation-level4));
   outline: none;
   transition: box-shadow 0.2s ease;
@@ -30,9 +30,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   Variante basic — caixa centralizada (raio 28dp, 280–560px)
-   Obs.: `basic`/`size` ficam no container (root); por isso os seletores
-   combinam com descendência (`.basic .dialog`), não no mesmo elemento.
+   Basic variant - centered box (28dp radius, 280-560px)
+   Note: `basic`/`size` live on the container (root); therefore the
+   selectors combine with a descendant (`.basic .dialog`), not the same element.
    -------------------------------------------------------------------------- */
 
 .basic .dialog {
@@ -57,7 +57,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Variante fullscreen — tela cheia com cabeçalho e barra de ações fixos
+   Fullscreen variant - full screen with fixed header and actions bar
    -------------------------------------------------------------------------- */
 
 .fullscreen.container {
@@ -76,7 +76,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Cabeçalho
+   Header
    -------------------------------------------------------------------------- */
 
 .header {
@@ -86,7 +86,7 @@
   padding: 24px 24px 0;
 }
 
-/* Título à esquerda, botão de fechar à direita (padrão M3 basic dialog). */
+/* Title on the left, close button on the right (M3 basic dialog standard). */
 .header .title {
   flex: 1 1 auto;
 }
@@ -96,11 +96,11 @@
   padding: 8px 8px 8px 24px;
 }
 
-/* Botão de fechar: ícone neutro (on-surface-variant) com círculo visível
-   o tempo todo — a borda sutil comunica ao usuário que ali há um botão. */
+/* Close button: neutral icon (on-surface-variant) with a circle visible
+   all the time - the subtle border tells the user there is a button there. */
 .iconButton {
   --dlg-icon-color: var(--md-sys-color-on-surface-variant, #49454f);
-  /* mesma cor da borda dos botões de ação (outline) — primary */
+  /* same color as the action button border (outline) - primary */
   --dlg-icon-border: var(--md-sys-color-primary, #65558f);
 
   display: inline-flex;
@@ -169,20 +169,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   Ações
+   Actions
    -------------------------------------------------------------------------- */
 
 .actions {
   display: flex;
   align-items: center;
-  /* Na direção `row`, o botão esquerdo fica na ponta inicial e o direito na ponta final */
+  /* In the `row` direction, the left button sits at the start edge and the right one at the end edge */
   justify-content: space-between;
   gap: 8px;
   padding: 24px;
 }
 
-/* `buttonsActionsPosition: "end"`: os botões juntos, lado a lado na
-   ponta final da barra (padrão M3 para ações em linha). */
+/* `buttonsActionsPosition: "end"`: buttons together, side by side at
+   the end edge of the bar (M3 standard for actions in a row). */
 .actionsEnd {
   display: flex;
   align-items: center;
@@ -199,8 +199,8 @@
   display: none;
 }
 
-/* Ações empilhadas (padrão M3 no basic): coluna, um botão em cima do
-   outro, com largura total e raio de pílula. */
+/* Stacked actions (M3 standard in basic): column, one button above the
+   other, full width with pill radius. */
 .basic .actionsStacked {
   display: flex;
   flex-direction: column;
@@ -218,8 +218,8 @@
   border-radius: 999px;
 }
 
-/* Variante `text` ganha borda outline de 2px na cor do botão (estilo M3
-   outlined), tanto empilhado quanto lado a lado. */
+/* The `text` variant gains a 2px outline border in the button color (M3
+   outlined style), both stacked and side by side. */
 .basic .actionButtonOutline {
   border: 2px solid var(--btn-fg, var(--md-sys-color-primary));
 }
@@ -229,7 +229,7 @@
   padding: 8px 16px;
 }
 
-/* Botões de ação sem tamanho customizado: texto de label (padrão M3) */
+/* Action buttons without custom size: label typography (M3 standard) */
 .actionButton {
   font-family: var(--md-sys-typescale-label-large-font, inherit);
   font-size: var(--md-sys-typescale-label-large-size, 0.875rem);
@@ -239,7 +239,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Animações
+   Animations
    -------------------------------------------------------------------------- */
 
 @keyframes scrimIn {
@@ -263,7 +263,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Acessibilidade — reduz movimento
+   Accessibility — reduced motion
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -273,7 +273,7 @@
   }
 }
 
-/* ===== Responsividade (padrão M3: telas compactas) ===== */
+/* ===== Responsiveness (M3 standard: compact screens) ===== */
 
 @media (min-width: 480px) {
   .container {
@@ -286,9 +286,9 @@
     padding: 12px;
   }
 
-  /* Em telas estreitas o min-width de 280px pode estourar o viewport.
-     Obs.: tamanho fica no container, `dialog` é o filho — seletores
-     de descendência (não compostos, que nunca casariam). */
+  /* On narrow screens the 280px min-width can overflow the viewport.
+     Note: the size lives on the container, `dialog` is the child -
+     descendant selectors (not :composed, which would never match). */
   .small .dialog,
   .medium .dialog,
   .large .dialog {

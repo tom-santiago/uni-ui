@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type DragHandleIconProps = StrokeIconProps;
 
 /**
- * Ícone "DragHandleIcon" — alça de arrastar (duas barras) — estilo Material 3.
+ * "DragHandleIcon" — drag handle (two bars) — Material 3 style.
  *
  * @example <DragHandleIcon />
  */

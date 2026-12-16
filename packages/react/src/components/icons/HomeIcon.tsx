@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type HomeIconProps = StrokeIconProps;
 
 /**
- * Ícone "HomeIcon" — início — estilo Material 3.
+ * "HomeIcon" — home — Material 3 style.
  *
  * @example <HomeIcon />
  */

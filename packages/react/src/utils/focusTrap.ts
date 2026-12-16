@@ -1,14 +1,13 @@
 /**
- * Focus trap compartilhado para overlays modais (Dialogs, drawer do
- * Header e afins).
+ * Shared focus trap for modal overlays (Dialogs, the Header drawer, etc.).
  *
- * Enquanto ativo, Tab/Shift+Tab circulam apenas pelos elementos
- * focáveis do container; Shift+Tab no primeiro e Tab no último dão a
- * volta. Elementos fora do fluxo de tab (ex.: `aria-hidden` do painel
- * colapsado) são filtrados.
+ * While active, Tab/Shift+Tab cycle only through the container's focusable
+ * elements; Shift+Tab on the first and Tab on the last wrap around.
+ * Elements outside the tab flow (e.g. `aria-hidden` collapsed panels)
+ * are filtered out.
  */
 
-/** Seletor de elementos focáveis por tag/atributo. */
+/** Selector for focusable elements by tag/attribute. */
 export const FOCUSABLE_SELECTOR = [
   "a[href]",
   "button:not([disabled])",
@@ -19,9 +18,9 @@ export const FOCUSABLE_SELECTOR = [
 ].join(", ");
 
 /**
- * Registra um listener de `keydown` no container que aprisiona o foco
- * dentro de `containerRef.current`. Retorna uma função de limpeza
- * (design de `useEffect`: chame no cleanup).
+ * Registers a `keydown` listener on the container that traps focus
+ * inside `containerRef.current`. Returns a cleanup function
+ * (`useEffect`-style: call it in the cleanup).
  */
 export function trapTabInside(containerRef: {
   current: HTMLElement | null;

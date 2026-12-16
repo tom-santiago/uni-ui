@@ -1,7 +1,7 @@
 /* ============================================================
-   Text — componente de texto
-   Variantes tipográficas + cores do tema + alinhamento
-   Usa tokens diretos do tema (--md-sys-color-*)
+   Text — text component
+   Typography variants + theme colors + alignment
+   Uses theme tokens directly (--md-sys-color-*)
    ============================================================ */
 
 .uni-text {
@@ -15,7 +15,7 @@
 }
 
 /* ============================================================
-   Variantes tipográficas
+   Typography variants
    ============================================================ */
 
 .uni-text-overline {
@@ -104,7 +104,7 @@
 }
 
 /* ============================================================
-   Cores (remapeiam a cor local --text-color)
+   Colors (remap the local --text-color)
    ============================================================ */
 
 .uni-text-default {
@@ -152,7 +152,7 @@
 }
 
 /* ============================================================
-   Alinhamento
+   Alignment
    ============================================================ */
 
 .uni-text-align-left {
@@ -172,7 +172,7 @@
 }
 
 /* ============================================================
-   Modificadores
+   Modifiers
    ============================================================ */
 
 .uni-text-nowrap {

@@ -27,8 +27,8 @@ import {
 } from "uni-ui-react-native";
 
 /**
- * App de teste (RN CLI bare, sem Expo) — valida o bundle Metro da lib
- * nativa importando e renderizando todos os componentes portados do web.
+ * Test app (bare RN CLI, no Expo) — validates the Metro bundle by
+ * importing and rendering every ported component.
  */
 export default function App() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -43,13 +43,13 @@ export default function App() {
   const formRef = useRef<FormRef>(null);
 
   const menuItems: SideMenuItem[] = [
-    { id: "home", label: "Início" },
+    { id: "home", label: "Home" },
     {
-      id: "mais",
+      id: "more",
       label: "SubMenu",
       children: [
-        { id: "filho-a", label: "Filho A" },
-        { id: "filho-b", label: "Filho B" },
+        { id: "child-a", label: "Child A" },
+        { id: "child-b", label: "Child B" },
       ],
     },
   ];
@@ -60,18 +60,21 @@ export default function App() {
         <Header title="uni-ui-react-native" />
 
         <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
-          <Text appearance={{ variant: "headline-small" }}>Componentes</Text>
+          <Text appearance={{ variant: "headline-small" }}>Components</Text>
 
-          {/* Button + variantes + loading */}
+          {/* Button + variants + loading */}
           <View direction="row" gap={8} wrap>
-            <Button label="Abrir diálogo" onClick={() => setDialogOpen(true)} />
+            <Button label="Open dialog" onClick={() => setDialogOpen(true)} />
             <Button label="Tonal" variant="tonal" />
             <Button label="Outlined" variant="outlined" />
-            <Button label="Carregando" loading />
+            <Button label="Loading" loading />
           </View>
 
-          {/* Header: links + ações */}
-          <Button label="Abrir menu lateral" onClick={() => setSideMenuOpen(true)} />
+          {/* Side menu trigger */}
+          <Button
+            label="Open side menu"
+            onClick={() => setSideMenuOpen(true)}
+          />
 
           {/* Loading */}
           <View direction="row" gap={16}>
@@ -81,13 +84,13 @@ export default function App() {
           </View>
 
           {/* Card */}
-          <Card title="Card tonal" variant="tonal">
-            <Text>Conteúdo do card</Text>
+          <Card title="Tonal card" variant="tonal">
+            <Text>Card content</Text>
           </Card>
 
-          {/* Seleção */}
+          {/* Selection controls */}
           <View direction="row" gap={16}>
-            <CheckBox label="Caixa" checked={checked} onChange={setChecked} />
+            <CheckBox label="Checkbox" checked={checked} onChange={setChecked} />
             <Radio label="Radio" checked={radio === "x"} onChange={() => setRadio("x")} />
             <Switch label="Switch" checked={sw} onChange={setSw} />
           </View>
@@ -109,9 +112,9 @@ export default function App() {
             defaultValues={{ email: "" }}
             onChange={(values) => console.log("form ok", values)}
           >
-            <TextField name="email" label="E-mail" variant="outlined" required />
-            <TextField label="Senha" type="password" />
-            <Button label="Enviar" onClick={() => formRef.current?.submit()} />
+            <TextField name="email" label="Email" variant="outlined" required />
+            <TextField label="Password" type="password" />
+            <Button label="Submit" onClick={() => formRef.current?.submit()} />
           </Form>
 
           {/* Accordion */}
@@ -120,42 +123,42 @@ export default function App() {
             expanded={expanded}
             onExpand={setExpanded}
             items={[
-              { id: "1", title: "Item 1", content: <Text>Conteúdo 1</Text> },
-              { id: "2", title: "Item 2", content: <Text>Conteúdo 2</Text> },
+              { id: "1", title: "Item 1", content: <Text>Content 1</Text> },
+              { id: "2", title: "Item 2", content: <Text>Content 2</Text> },
             ]}
           />
 
           {/* Pickers */}
-          <DatePicker value={date} onChange={setDate} label="Selecionar data" />
-          <TimePicker value={time} onChange={setTime} label="Selecionar hora" />
+          <DatePicker value={date} onChange={setDate} label="Select date" />
+          <TimePicker value={time} onChange={setTime} label="Select time" />
 
           <Divider />
 
-          {/* ScrollHintIndicator envolvendo conteúdo rolável */}
+          {/* ScrollHintIndicator wrapping scrollable content */}
           <ScrollHintIndicator>
             <View gap={4}>
               {Array.from({ length: 30 }, (_, i) => (
-                <Text key={i}>Linha {i + 1}</Text>
+                <Text key={i}>Row {i + 1}</Text>
               ))}
             </View>
           </ScrollHintIndicator>
 
           <Space size={{ height: 24 }} />
           <Text appearance={{ variant: "body-small" }}>
-            Se este bundle carregar no dispositivo, tudo foi portado.
+            If this bundle loads on a device, everything was ported.
           </Text>
         </ScrollView>
 
         <Dialogs
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
-          title="Diálogo"
+          title="Dialog"
           buttons={{
-            left: { label: "Cancelar" },
+            left: { label: "Cancel" },
             right: { label: "OK" },
           }}
         >
-          <Text>Conteúdo do diálogo</Text>
+          <Text>Dialog content</Text>
         </Dialogs>
 
         <SideMenu

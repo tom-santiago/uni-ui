@@ -8,44 +8,44 @@ import type { DimensionProps } from "uni-ui-core";
 import { resolveDimensionStyle } from "../../utils/dimension";
 
 /**
- * CheckBox — seguindo o Material 3 (M3) do Google.
+ * CheckBox — following Google's Material 3 (M3).
  *
- * A cor da prop `color` vira as variáveis CSS `--cb-accent` (fundo/borda
- * da caixa) e `--cb-mark` (check/traço, par de contraste on-*), consumidas
- * pelo CSS Module com fallback para os tokens do tema.
+ * The `color` prop becomes the `--cb-accent` CSS variables (box
+ * background/border) and `--cb-mark` (check/tick, on-* contrast pair),
+ * consumed by the CSS Module with theme-token fallbacks.
  *
- * Estados visuais:
- * - unchecked: caixa vazia com borda
- * - checked: caixa preenchida com checkmark
- * - indeterminate: caixa preenchida com traço horizontal
- * - disabled: opacidade reduzida em qualquer estado
+ * Visual states:
+ * - unchecked: empty box with border
+ * - checked: filled box with checkmark
+ * - indeterminate: filled box with a horizontal tick
+ * - disabled: reduced opacity in any state
  *
- * Acessibilidade:
- * - Usa <input type="checkbox"> nativo (oculto) para suporte a teclado e
- *   leitores de tela.
- * - Suporta estado indeterminado via `indeterminate` (propriedade nativa
- *   do input).
+ * Accessibility:
+ * - Uses a native (hidden) <input type="checkbox"> for keyboard and
+ *   screen reader support.
+ * - Supports the indeterminate state via `indeterminate` (native input
+ *   property).
  */
 export interface CheckBoxProps {
-  /** Dimensões customizadas do contêiner. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Desabilita o CheckBox. */
+  /** Disables the CheckBox. */
   disabled?: boolean;
-  /** Rótulo exibido ao lado da caixa. */
+  /** Label displayed next to the box. */
   label?: React.ReactNode;
-  /** Cor de destaque da caixa (padrão `"primary"`). */
+  /** Accent color of the box (default `"primary"`). */
   color?: ColorNamesTypes;
-  /** Estado indeterminado (traço em vez de check). */
+  /** Indeterminate state (tick instead of check). */
   indeterminate?: boolean;
-  /** Estado marcado (controlado). */
+  /** Checked state (controlled). */
   checked?: boolean;
-  /** Id do input (gerado automaticamente quando omitido). */
+  /** Input id (generated automatically when omitted). */
   id?: string;
-  /** Chamado quando o estado muda. */
+  /** Called when the state changes. */
   onChange?: (checked: boolean) => void;
-  /** Classe CSS adicional aplicada ao contêiner. */
+  /** Additional CSS class applied to the container. */
   className?: string;
-  /** Espaço entre a caixa e o rótulo (px). Padrão: 12 (mesmo do Radio/Switch). */
+  /** Space between the box and the label (px). Default: 12 (same as Radio/Switch). */
   gap?: number;
 }
 
@@ -64,14 +64,14 @@ export const CheckBox: React.FC<CheckBoxProps> = React.memo(function CheckBox({
   const autoId = useId().replace(/:/g, "");
   const inputId = id ?? `uni-checkbox-${autoId}`;
 
-  // Par de contraste (mesmo utilitário do Button/Accordion/Card): o
-  // accent é o token informado; o mark usa o on-* correspondente
-  // (fallbacks padrão do resolver quando o token não tem par on-*).
+  // Contrast pair (same utility as Button/Accordion/Card): the accent is
+  // the provided token; the mark uses the corresponding on-*
+  // (resolving default fallbacks when the token has no on-* pair).
   const styleVars = useMemo<React.CSSProperties>(
     () =>
       ({
         ...resolveDimensionStyle(dimension ?? {}),
-        // !== undefined preserva gap={0} (espaço zero é válido).
+        // !== undefined preserves gap={0} (zero gap is valid).
         ...(gap !== undefined ? { gap: `${gap}px` } : {}),
         ...(() => {
           const pair = resolveM3ColorPair(color);
@@ -97,7 +97,7 @@ export const CheckBox: React.FC<CheckBoxProps> = React.memo(function CheckBox({
     [checked, indeterminate, disabled, className],
   );
 
-  // Mantém a propriedade nativa `indeterminate` sincronizada com a prop.
+  // Keeps the native `indeterminate` property in sync with the prop.
   const inputRef = React.useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (inputRef.current) {

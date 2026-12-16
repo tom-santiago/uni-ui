@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type ProfileIconProps = StrokeIconProps;
 
 /**
- * Ícone "ProfileIcon" — perfil/usuário — estilo Material 3.
+ * "ProfileIcon" — profile/user — Material 3 style.
  *
  * @example <ProfileIcon />
  */

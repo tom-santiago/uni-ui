@@ -13,55 +13,55 @@ import type { PaddingSizeNamesTypes } from "uni-ui-core";
 export type ButtonGroupVariantNamesTypes = "segmented" | "outlined";
 
 export interface ButtonGroupOption {
-  /** Identificador único da opção. */
+  /** Unique option identifier. */
   value: string;
-  /** Rótulo exibido no segmento. */
+  /** Label displayed on the segment. */
   label: React.ReactNode;
-  /** Desabilita apenas esta opção. */
+  /** Disables only this option. */
   disabled?: boolean;
 }
 
 export interface ButtonGroupProps {
-  /** Variante visual. Padrão: `"segmented"`. */
+  /** Visual variant. Default: `"segmented"`. */
   variant?: ButtonGroupVariantNamesTypes;
-  /** Dimensões customizadas do container. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Desabilita o grupo inteiro. */
+  /** Disables the whole group. */
   disabled?: boolean;
-  /** Cor de destaque do segmento selecionado (padrão `"primary"`). */
+  /** Accent color of the selected segment (default `"primary"`). */
   color?: ColorNamesTypes;
   padding?: PaddingSizeNamesTypes;
-  /** Opção selecionada (controlado). */
+  /** Selected option (controlled). */
   value?: string;
-  /** Lista de opções (mínimo 2). */
+  /** List of options (minimum 2). */
   options: ButtonGroupOption[];
-  /** Chamado quando a seleção muda. */
+  /** Called when the selection changes. */
   onChange?: (value: string) => void;
-  /** Quantidade de segmentos exibidos (padrão: todos). */
+  /** Number of segments displayed (default: all). */
   visibleCount?: number;
-  /** Exibe o checkmark no segmento selecionado (padrão `false`). */
+  /** Shows a checkmark on the selected segment (default `false`). */
   showIcon?: boolean;
-  /** Rótulo acessível do grupo. */
+  /** Accessible label for the group. */
   label?: string;
   className?: string;
 }
 
 interface ButtonGroupItemProps {
   option: ButtonGroupOption;
-  /** Posição no grupo (para registro de ref e roving tabindex). */
+  /** Position in the group (for ref registration and roving tabindex). */
   index: number;
   selected: boolean;
   disabled: boolean;
   showIcon: boolean;
-  /** Roving tabindex: só o item ativo fica no fluxo de tab. */
+  /** Roving tabindex: only the active item stays in the tab flow. */
   tabIndex: number;
   onSelect: (value: string) => void;
-  /** Callback estável de registro do botão no DOM. */
+  /** Stable callback for registering the button in the DOM. */
   registerRef: (index: number, element: HTMLButtonElement | null) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
 }
 
-/** Segmento individual. Memoizado: só re-renderiza se o próprio estado mudar. */
+/** Individual segment. Memoized: only re-renders if its own state changes. */
 const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
   ({
     option,
@@ -74,8 +74,8 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
     registerRef,
     onKeyDown,
   }) => {
-    // Ref callback estável por instância: evita que o React des-registre
-    // e re-registre o ref do botão a cada render do item.
+    // Stable per-instance ref callback: prevents React from unregistering
+    // and re-registering the button ref on every item render.
     const setRef = useCallback(
       (element: HTMLButtonElement | null) => registerRef(index, element),
       [registerRef, index],
@@ -128,29 +128,29 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = React.memo(
     const autoId = useId().replace(/:/g, "");
     const groupId = `uni-button-group-${autoId}`;
 
-    // Refs dos botões para roving tabindex e navegação por teclado
+    // Button refs for roving tabindex and keyboard navigation
     const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const registerRef = useCallback((index: number, element: HTMLButtonElement | null) => {
       itemRefs.current[index] = element;
     }, []);
 
-    // O grupo exige no mínimo 2 botões; aviso apenas em desenvolvimento.
+    // The group requires at least 2 buttons; warning only in development.
     useEffect(() => {
       if (import.meta.env.DEV && options.length < 2) {
-        console.warn("[ButtonGroup] O grupo de botões exige no mínimo 2 opções.");
+        console.warn("[ButtonGroup] The button group requires at least 2 options.");
       }
     }, [options]);
 
-    // Grupo controlado sem callback não tem como mudar a seleção.
+    // A controlled group without a callback cannot change its selection.
     useEffect(() => {
       if (import.meta.env.DEV && value !== undefined && !onChange) {
         console.warn(
-          "[ButtonGroup] `value` foi informado sem `onChange`; o grupo está controlado e não mudará de seleção.",
+          "[ButtonGroup] `value` was provided without `onChange`; the group is controlled and its selection will not change.",
         );
       }
     }, [value, onChange]);
 
-    // A quantidade exibida é declarada pelo usuário (`visibleCount`).
+    // The displayed count is declared by the user (`visibleCount`).
     const visibleOptions = useMemo(() => {
       if (typeof visibleCount === "number" && visibleCount > 0) {
         return options.slice(0, visibleCount);
@@ -177,8 +177,8 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = React.memo(
       itemRefs.current[index]?.focus();
     }, []);
 
-    // WAI-ARIA radiogroup: setas movem o foco E a seleção (em ciclo,
-    // pulando desabilitados); Home/End vão ao primeiro/último habilitado.
+    // WAI-ARIA radiogroup: arrows move focus AND selection (cyclically,
+    // skipping disabled items); Home/End go to the first/last enabled one.
     const handleKeyDown = useCallback(
       (event: React.KeyboardEvent<HTMLButtonElement>) => {
         const key = event.key;
@@ -201,7 +201,7 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = React.memo(
         if (key === "Home" || key === "End") {
           const forward = key === "End" ? 1 : -1;
           next = forward > 0 ? total - 1 : 0;
-          // varre a extremidade correta até achar um habilitado
+          // scans the correct end until an enabled one is found
           if (isOptionDisabled(visibleOptions[next])) {
             let found = -1;
             for (let step = 0; step < total; step++) {
@@ -237,7 +237,7 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = React.memo(
       [visibleOptions, isOptionDisabled, selectOption, focusItem],
     );
 
-    // Variante → classe de tema (--selected-bg/color vêm do inline style)
+    // Variant -> theme class (--selected-bg/color come from inline style)
     const variantClass =
       variant === "outlined"
         ? styles.variant_outlined
@@ -247,10 +247,10 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = React.memo(
       () =>
         ({
           ...resolveDimensionStyle(dimension ?? {}),
-          // Cor de destaque (padrão Button): o par resolveM3ColorPair vira
-          // as variáveis --selected-bg/--selected-color consumidas pelo CSS.
-          // "segmented" usa o par tonal (ex.: primary-container) — decisão
-          // alinhada ao M3 Expressive; as demais usam o par direto.
+          // Accent color (Button default): the resolveM3ColorPair pair becomes
+          // the --selected-bg/--selected-color variables consumed by the CSS.
+          // "segmented" uses the tonal pair (e.g. primary-container) — a decision
+          // aligned with M3 Expressive; the others use the direct pair.
           ...(() => {
             const pair = resolveM3ColorPair(color, variant === "segmented");
             return pair
@@ -276,8 +276,8 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = React.memo(
       [variantClass, disabled, className, padding],
     );
 
-    // Roving tabindex: o selecionado recebe tabIndex 0; sem seleção, o
-    // primeiro habilitado. Os demais ficam fora do fluxo de tab.
+    // Roving tabindex: the selected item gets tabIndex 0; with no selection,
+    // the first enabled one. The others stay out of the tab flow.
     const selectedVisibleIndex = visibleOptions.findIndex((o) => o.value === value);
     const firstEnabledIndex = visibleOptions.findIndex(
       (o) => !isOptionDisabled(o),

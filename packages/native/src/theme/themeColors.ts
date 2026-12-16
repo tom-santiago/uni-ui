@@ -1,36 +1,36 @@
 /**
- * Resolução de cores do tema Material 3 para React Native.
+ * Material 3 theme color resolution for React Native.
  *
- * Os temas (`MaterialColorScheme`) usam chaves camelCase (`surfaceVariant`);
- * os componentes expõem nomes kebab-case (`"surface-variant"`), mesma API
- * do web. Aqui ficam os helpers de conversão compartilhados.
+ * Themes (`MaterialColorScheme`) use camelCase keys (`surfaceVariant`);
+ * components expose kebab-case names (`"surface-variant"`), same API as
+ * web. This file holds the shared conversion helpers.
  */
 
-/** Tokens que possuem par oficial `on-*` no M3 (mesma regra do web). */
+/** Tokens that have an official `on-*` pair in M3 (same rule as web). */
 const HAS_ON_PAIR = /^(primary|secondary|tertiary|error)(-container|-fixed)?$/;
 
-/** Base do par tonal: a variante tonal usa o token `-container` (id. web). */
+/** Tonal pair base: the tonal variant uses the `-container` token (same as web). */
 const TONAL_BASE = /^(primary|secondary|tertiary|error)$/;
 
 /**
- * Contrastes que não seguem a convenção `on-*` — idêntico ao web
- * (`utils/color.ts`); os demais tokens caem em `on-surface`.
+ * Contrasts that do not follow the `on-*` convention — identical to web
+ * (`utils/color.ts`); other tokens fall back to `on-surface`.
  */
 const FG_OVERRIDES: Record<string, string> = {
   "surface-tint": "on-primary",
   "inverse-surface": "inverse-on-surface",
 };
 
-/** Converte nome kebab-case para a chave camelCase do esquema de cores. */
+/** Converts a kebab-case name to the color scheme camelCase key. */
 function themeColorKey(color: string): string {
   return color.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 }
 
 /**
- * Resolve nome de cor do tema (ex.: `"primary"`, `"surface-variant"`) para o
- * valor literal do esquema (hex).
+ * Resolves a theme color name (e.g. `"primary"`, `"surface-variant"`) to
+ * the scheme's literal value (hex).
  *
- * @returns O valor do token, ou `undefined` se o tema não o possui.
+ * @returns The token value, or `undefined` if the theme does not have it.
  */
 export function resolveThemeColor(
   theme: object,
@@ -39,26 +39,27 @@ export function resolveThemeColor(
   return (theme as Record<string, string>)[themeColorKey(color)];
 }
 
-/** Par de cores de contraste resolvido (valores literais, não referências CSS). */
+/** Resolved contrast color pair (literal values, not CSS references). */
 export interface ThemeColorPair {
-  /** Cor de fundo do token (hex). */
+  /** Token background color (hex). */
   bg: string;
-  /** Cor de contraste — texto/ícone (hex). */
+  /** Contrast color — text/icon (hex). */
   fg: string;
 }
 
 /**
- * Resolve um token M3 no par de contraste `{ bg, fg }` — equivalente
- * nativo do `resolveM3ColorPair` do web, mas devolvendo os hex reais do
- * objeto de tema.
+ * Resolves an M3 token into the contrast pair `{ bg, fg }` — the native
+ * equivalent of web's `resolveM3ColorPair`, returning the real hex values
+ * from the theme object.
  *
- * Convenções (idênticas ao web): quando o par oficial `on-<token>` existe
- * (primary/secondary/tertiary/error e derivados, inclusive `-container` e
- * `-fixed`), o contraste usa `on-<bg>`; senão cai em `on-surface`, com os
- * overrides `surface-tint` e `inverse-surface`.
+ * Conventions (identical to web): when the official `on-<token>` pair
+ * exists (primary/secondary/tertiary/error and derivatives, including
+ * `-container` and `-fixed`), the contrast uses `on-<bg>`; otherwise it
+ * falls back to `on-surface`, with `surface-tint` and `inverse-surface`
+ * overrides.
  *
- * Fallbacks para temas parciais: `bg` tenta o próprio token base e, por
- * fim, `surface`; `fg` tenta `onSurface`.
+ * Fallbacks for partial themes: `bg` tries the base token itself and,
+ * finally, `surface`; `fg` tries `onSurface`.
  *
  * @example
  * ```ts

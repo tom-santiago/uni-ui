@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type NotificationsIconProps = StrokeIconProps;
 
 /**
- * Ícone "NotificationsIcon" — notificações (sino) — estilo Material 3.
+ * Icon "NotificationsIcon" — notifications (bell) — Material 3 style.
  *
  * @example <NotificationsIcon />
  */

@@ -9,7 +9,7 @@ export type ThemeName =
   | "dark-high-contrast";
 
 /**
- * Estrutura de um esquema de cores do Material Theme Builder.
+ * Structure of a Material Theme Builder color scheme.
  */
 export interface MaterialColorScheme {
   primary: string;
@@ -87,16 +87,16 @@ export interface MaterialThemeJson {
 }
 
 /**
- * Tema padrão exportado pelo Material Theme Builder.
+ * Default theme exported by the Material Theme Builder.
  *
- * O JSON deve seguir a mesma estrutura.
+ * The JSON must follow the same structure.
  */
 export const defaultMaterialTheme = materialThemeJson as MaterialThemeJson;
 
 /**
- * Converte um esquema em variáveis CSS.
+ * Converts a scheme into CSS variables.
  *
- * Exemplo:
+ * Example:
  * primary -> --md-sys-color-primary
  */
 export function schemeToCssVars(
@@ -117,7 +117,7 @@ export function schemeToCssVars(
 }
 
 /**
- * Temas disponíveis por padrão.
+ * Themes available by default.
  */
 export const themes = {
   light: defaultMaterialTheme.schemes.light,

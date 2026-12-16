@@ -1,14 +1,14 @@
 /**
- * Utilidade de senha para o TextField (port do web
+ * Password utility for TextField (port of web
  * `packages/react/src/components/TextField/utils/password.ts`).
  *
- * Diferença em relação ao web: recebe `text: string` em vez de
- * `React.ChangeEvent<HTMLInputElement>` — senha não tem máscara: valor
- * direto (a proteção visual é o `secureTextEntry` do RN TextInput).
+ * Difference vs web: receives `text: string` instead of
+ * `React.ChangeEvent<HTMLInputElement>` — password has no mask: direct
+ * value (visual protection is RN TextInput's `secureTextEntry`).
  */
 
 export interface ChangePassword {
-  /** Texto cru digitado no input. */
+  /** Raw text typed in the input. */
   text: string;
   setValue: (next: string) => void;
 }

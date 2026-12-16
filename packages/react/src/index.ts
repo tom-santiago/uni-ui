@@ -91,7 +91,7 @@ export type {
   TimePickerVariant,
 } from "./components/TimePicker";
 
-// Ícones — barrel da pasta; sempre sincronizado.
+// Icons — folder barrel; always in sync.
 export * from "./components/icons";
 
 export { CheckBox } from "./components/CheckBox";
@@ -137,7 +137,7 @@ export type {
   TextAppearance,
 } from "./components/Text";
 
-// ── Sistema de temas ─────────────────────────────────────────
+// ── Theme system ─────────────────────────────────────────────
 export { ThemeProvider, useTheme } from "./styles/ThemeProvider";
 export type { ThemeProviderProps, ThemeValue } from "./styles/ThemeProvider";
 export { themes, defaultMaterialTheme, schemeToCssVars } from "uni-ui-core";
@@ -147,8 +147,8 @@ export type {
   MaterialThemeJson,
 } from "uni-ui-core";
 
-// ── Tokens de design (TS puro, web + RN) ─────────────────────
-// Espelham os CSS tokens de `src/styles/css/` em formato multi-plataforma.
+// ── Design tokens (pure TS, web + RN) ─────────────────────────
+// Mirror the CSS tokens from `src/styles/css/` in a multi-platform format.
 export {
   PADDING_TOKENS,
   getPadding,
@@ -175,7 +175,7 @@ export type {
   TypeRole,
 } from "uni-ui-core";
 
-// Camadas de empilhamento da lib (fonte única de verdade dos z-index).
+// Library stacking layers (single source of truth for z-index).
 export {
   Z_HEADER_BAR,
   Z_DRAWER_OVERLAY,

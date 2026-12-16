@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type SettingsIconProps = StrokeIconProps;
 
 /**
- * Ícone "SettingsIcon" — ajustes/configurações — estilo Material 3.
+ * Icon "SettingsIcon" — settings — Material 3 style.
  *
  * @example <SettingsIcon />
  */

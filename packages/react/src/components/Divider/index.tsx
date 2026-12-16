@@ -8,55 +8,56 @@ import type { ColorNamesTypes } from "uni-ui-core";
 import type { PaddingSizeNamesTypes } from "uni-ui-core";
 
 /**
- * Orientação do Divider (Material 3):
- * - `horizontal` — linha horizontal (padrão)
- * - `vertical`   — linha vertical
+ * Divider orientation (Material 3):
+ * - `horizontal` — horizontal line (default)
+ * - `vertical`   — vertical line
  */
 export type DividerOrientation = "horizontal" | "vertical";
 
 /**
- * Variante de largura (Material 3):
- * - `full`        — ocupa 100% da largura
- * - `inset`       — margem esquerda de 16px (padrão em listas)
- * - `middle-inset`— margens de 16px em ambos os lados
+ * Width variant (Material 3):
+ * - `full`        — takes 100% of the width
+ * - `inset`       — 16px left margin (default in lists)
+ * - `middle-inset`— 16px margins on both sides
  */
 export type DividerWidth = "full" | "inset" | "middle-inset";
 
 export interface DividerProps {
   /**
-   * Dimensões do elemento. Em `orientation="horizontal"` a espessura da
-   * linha é controlada por `thickness` — use `dimension.height` apenas se
-   * quiser sobrescrevê-la conscientemente.
+   * Element dimensions. With `orientation="horizontal"` the line
+   * thickness is controlled by `thickness` — use `dimension.height` only
+   * if you deliberately want to override it.
    */
   dimension?: DimensionProps;
-  /** Cor da linha (token M3). Padrão: `undefined` (outline-variant). */
+  /** Line color (M3 token). Default: `undefined` (outline-variant). */
   color?: ColorNamesTypes;
-  /** Orientação. Padrão: `"horizontal"`. */
+  /** Orientation. Default: `"horizontal"`. */
   orientation?: DividerOrientation;
-  /** Variante de largura. Padrão: `"full"`. */
+  /** Width variant. Default: `"full"`. */
   width?: DividerWidth;
   /**
-   * Espessura da linha em px. Padrão: `1` (spec M3: 1dp).
-   * Extensão da lib — a spec define espessura fixa; valores < 1 são
-   * normalizados para 1.
+   * Line thickness in px. Default: `1` (M3 spec: 1dp).
+   * Library extension — the spec defines a fixed thickness; values < 1
+   * are normalized to 1.
    */
   thickness?: number;
-  /** Escala de respiro ao redor da linha. Padrão: `"extra_small"` (10px). */
+  /** Breathing-space scale around the line. Default: `"extra_small"` (10px). */
   padding?: PaddingSizeNamesTypes;
 
-  /** Classe CSS adicional. */
+  /** Additional CSS class. */
   className?: string;
 }
 
 /**
- * Divider — linha fina que agrupa conteúdo em listas ou containers (Material 3).
+ * Divider — thin line that groups content in lists or containers
+ * (Material 3).
  *
- * Suporta orientação horizontal e vertical, três variantes de largura
- * (`full`, `inset`, `middle-inset`) e cores de destaque.
+ * Supports horizontal and vertical orientation, three width variants
+ * (`full`, `inset`, `middle-inset`) and accent colors.
  *
- * Decorativo por padrão (`aria-hidden`): separação visual não precisa de
- * semântica extra; separadores "significativos" devem viver em contexto
- * que já os anuncie (ex.: listas).
+ * Decorative by default (`aria-hidden`): visual separation needs no
+ * extra semantics; "significant" separators should live in a context
+ * that already announces them (e.g. lists).
  *
  * @example
  * ```tsx
@@ -74,8 +75,8 @@ export const Divider = React.memo(function Divider({
   padding = "extra_small",
   className,
 }: DividerProps) {
-  // Mesma escala do Button/Card: a classe global `padding-*` define
-  // --padding-y/--padding-x, consumidos pelo CSS como respiro da linha.
+  // Same scale as Button/Card: the global `padding-*` class defines
+  // --padding-y/--padding-x, consumed by the CSS as the line's breathing space.
   const classes = [
     styles.divider,
     styles[orientation],
@@ -88,12 +89,12 @@ export const Divider = React.memo(function Divider({
 
   const styleVars = {
     ...resolveDimensionStyle(dimension ?? {}),
-    // Só injeta a var quando desvia do padrão (1px do CSS).
+    // Only injects the var when it deviates from the default (1px from CSS).
     ...(thickness !== 1
       ? { "--divider-thickness": `${Math.max(1, thickness)}px` }
       : {}),
-    // Qualquer token M3 vale como cor: resolve direto a variável do tema
-    // (mesmo padrão de cores via CSS vars do Button/Card).
+    // Any M3 token works as a color: resolves straight to the theme
+    // variable (same CSS-vars color pattern as Button/Card).
     ...(color ? { "--divider-color": `var(--md-sys-color-${color})` } : {}),
   } as React.CSSProperties;
 

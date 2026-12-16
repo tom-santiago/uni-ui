@@ -17,38 +17,38 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
- * Orientação do Divider (Material 3) — mesma API do web.
+ * Divider orientation (Material 3) — same API as web.
  */
 export type DividerOrientation = "horizontal" | "vertical";
 
 /**
- * Variante de largura (Material 3) — mesma API do web.
+ * Width variant (Material 3) — same API as web.
  */
 export type DividerWidth = "full" | "inset" | "middle-inset";
 
 export interface DividerProps extends RNViewProps {
-  /** Dimensões do elemento (número = px). */
+  /** Element dimensions (number = px). */
   dimension?: DimensionProps;
-  /** Cor da linha por nome de tema M3. Padrão: `outlineVariant`. */
+  /** Line color by M3 theme name. Default: `outlineVariant`. */
   color?: ColorNamesTypes;
-  /** Orientação. Padrão: `"horizontal"`. */
+  /** Orientation. Default: `"horizontal"`. */
   orientation?: DividerOrientation;
-  /** Variante de largura. Padrão: `"full"`. */
+  /** Width variant. Default: `"full"`. */
   width?: DividerWidth;
   /**
-   * Espessura da linha (spec M3: 1dp). Valores < 1 são normalizados para 1.
+   * Line thickness (M3 spec: 1dp). Values < 1 are normalized to 1.
    */
   thickness?: number;
-  /** Escala de respiro ao redor da linha. Padrão: `"extra_small"`. */
+  /** Padding scale around the line. Default: `"extra_small"`. */
   padding?: PaddingSizeNamesTypes;
 }
 
-/** Margem (px) das variantes `inset`/`middle-inset` (spec M3: 16dp). */
+/** Margin (px) for `inset`/`middle-inset` variants (M3 spec: 16dp). */
 const INSET = 16;
 
 /**
- * Divider — linha fina que agrupa conteúdo em listas ou containers
- * (Material 3), mesma API do Divider web.
+ * Divider — thin line that groups content in lists or containers
+ * (Material 3), same API as web Divider.
  *
  * @example
  * ```tsx

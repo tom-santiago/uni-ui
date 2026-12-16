@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type CheckCircleIconProps = StrokeIconProps;
 
 /**
- * Ícone "CheckCircleIcon" — círculo com check (sucesso) — estilo Material 3.
+ * "CheckCircleIcon" — circle with check (success) — Material 3 style.
  *
  * @example <CheckCircleIcon />
  */

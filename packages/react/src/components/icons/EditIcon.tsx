@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type EditIconProps = StrokeIconProps;
 
 /**
- * Ícone "EditIcon" — lápis (editar) — estilo Material 3.
+ * "EditIcon" — pencil (edit) — Material 3 style.
  *
  * @example <EditIcon />
  */

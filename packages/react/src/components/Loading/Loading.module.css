@@ -1,6 +1,6 @@
 /* ============================================================
    Loading — indicador de carregamento
-   Tipos: spinner (clássico), dots, bars, ring, pulse
+   Types: spinner (classic), dots, bars, ring, pulse
    Usa tokens diretos do tema (--md-sys-color-*) + color-mix()
    ============================================================ */
 
@@ -33,7 +33,7 @@
   --loading-stroke: 4px;
 }
 
-/* ── Color variants (aplicam a cor de destaque) ────────── */
+/* ── Color variants (apply the accent color) ───────────── */
 .uni-loading-secondary {
   --loading-color: var(--md-sys-color-secondary);
 }
@@ -64,7 +64,7 @@
   white-space: nowrap;
 }
 
-/* ── Overlay (tela cheia, semi-transparente) ───────────── */
+/* ── Overlay (full screen, semi-transparent) ───────────── */
 .uni-loading-overlay {
   position: fixed;
   inset: 0;
@@ -82,7 +82,7 @@
   backdrop-filter: blur(4px);
 }
 
-/* ── Solid (tela cheia, fundo sólido/opaco) ────────────── */
+/* ── Solid (fullscreen, solid/opaque background) ───────── */
 .uni-loading-solid {
   position: fixed;
   inset: 0;
@@ -94,7 +94,7 @@
 }
 
 /* ============================================================
-   Spinner — o clássico círculo girando (arco parcial rotacionando)
+   Spinner - the classic spinning circle (partial arc rotating)
    ============================================================ */
 .uni-loading-spinner {
   display: block;
@@ -114,7 +114,7 @@
 }
 
 /* ============================================================
-   Dots — três pontos pulsando em sequência
+   Dots - three dots pulsing in sequence
    ============================================================ */
 .uni-loading-dots {
   display: inline-flex;
@@ -154,7 +154,7 @@
 }
 
 /* ============================================================
-   Bars — três barras verticais pulsando em sequência
+   Bars - three vertical bars pulsing in sequence
    ============================================================ */
 .uni-loading-bars {
   display: inline-flex;
@@ -212,7 +212,7 @@
   animation: uni-loading-spin 0.9s linear infinite;
 }
 
-/* Segundo arco (via pseudo-elemento) girando em sentido/velocidade oposta */
+/* Second arc (via pseudo-element) spinning in the opposite direction/speed */
 .uni-loading-ring-arc::before {
   content: "";
   position: absolute;
@@ -230,7 +230,7 @@
 }
 
 /* ============================================================
-   Pulse — círculo que pulsa (cresce e diminui)
+   Pulse - circle pulsing (grows and shrinks)
    ============================================================ */
 .uni-loading-pulse {
   display: block;
@@ -253,7 +253,7 @@
   }
 }
 
-/* ── Acessibilidade: respeita preferência por menos movimento ── */
+/* ── Accessibility: respects reduced-motion preference ──── */
 @media (prefers-reduced-motion: reduce) {
   .uni-loading-spinner,
   .uni-loading-dot,

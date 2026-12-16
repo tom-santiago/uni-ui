@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type ArrowForwardIconProps = StrokeIconProps;
 
 /**
- * Ícone "ArrowForwardIcon" — seta para a direita — estilo Material 3.
+ * Icon "ArrowForwardIcon" — right arrow — Material 3 style.
  *
  * @example <ArrowForwardIcon />
  */

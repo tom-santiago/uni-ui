@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type MailIconProps = StrokeIconProps;
 
 /**
- * Ícone "MailIcon" — envelope (e-mail) — estilo Material 3.
+ * Icon "MailIcon" — envelope (email) — Material 3 style.
  *
  * @example <MailIcon />
  */

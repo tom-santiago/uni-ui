@@ -1,8 +1,8 @@
 /* ============================================================
    Accordion — Material 3
-   Lista de itens expansíveis com animação suave de altura.
+   List of expandable items with smooth height animation.
    Usa classes globais (text-color-*, border-color-*)
-   que definem variáveis CSS, consumidas via var(--md-sys-color-*, fallback).
+   that define CSS variables, consumed via var(--md-sys-color-*, fallback).
    ============================================================ */
 
 /* ── Container ────────────────────────────────────────────── */
@@ -18,7 +18,7 @@
   border-top: 1px solid var(--md-sys-color-outline-variant);
 }
 
-/* ── Cabeçalho (botão) ────────────────────────────────────── */
+/* ── Header (button) ────────────────────────────────────── */
 .header {
   display: flex;
   align-items: center;
@@ -27,9 +27,9 @@
   padding: 16px 4px;
   margin: 0;
   border: none;
-  /* Tipografia própria (body-medium) — não depende da typescale do
-     container (getTypographyClass), que usa label-small e ficaria
-     pequena/errada para um título de item de lista. */
+  /* Its own typography (body-medium) — does not depend on the container
+     typescale (getTypographyClass), which uses label-small and would look
+     too small/wrong for a list item title. */
   font-family: var(--md-sys-typescale-body-medium-font, inherit);
   font-size: var(--md-sys-typescale-body-medium-size, 14px);
   font-weight: var(--md-sys-typescale-body-medium-weight, 500);
@@ -51,20 +51,20 @@
   );
 }
 
-/* O anel de foco usa o contraste (--acc-fg) para ficar visível contra o
-   próprio fundo primary do cabeçalho. */
+/* The focus ring uses the contrast color (--acc-fg) to stay visible
+   against the header's own primary background. */
 .header:focus-visible {
   outline: 2px solid var(--acc-fg, var(--md-sys-color-primary));
   outline-offset: 2px;
 }
 
-/* M3: conteúdo desabilitado aplica state constraint de 38% de opacidade. */
+/* M3: disabled content applies the 38% opacity state constraint. */
 .headerDisabled {
   cursor: not-allowed;
   opacity: 0.38;
 }
 
-/* ── Ícone opcional à esquerda ────────────────────────────── */
+/* ── Optional icon on the left ───────────────────────────── */
 .icon {
   display: inline-flex;
   align-items: center;
@@ -73,13 +73,13 @@
   color: inherit;
 }
 
-/* ── Título ───────────────────────────────────────────────── */
+/* ── Title ───────────────────────────────────────────────── */
 .title {
   flex: 1;
   min-width: 0;
 }
 
-/* ── Ícone +/− (duas barras; a vertical gira e some) ──────── */
+/* ── +/- icon (two bars; the vertical one rotates and fades) ── */
 .toggle {
   position: relative;
   display: inline-flex;
@@ -105,14 +105,14 @@
   height: 2px;
   border-radius: 1px;
   background: currentColor;
-  /* Opacidade também transiciona: ao abrir, a barra vertical some
-     suavemente (sem o fade, o "+" virava "−" de forma instantânea) */
+  /* Opacity also transitions: when opening, the vertical bar fades out
+     smoothly (without the fade, "+" became "-" instantly) */
   transition:
     transform 0.25s ease,
     opacity 0.25s ease;
 }
 
-/* Barra vertical (segunda) — some quando aberto, virando "−" */
+/* Vertical bar (second one) — disappears when open, turning into "-" */
 .toggleBar:nth-child(2) {
   transform: rotate(90deg);
 }
@@ -122,7 +122,7 @@
   opacity: 0;
 }
 
-/* ── Painel (conteúdo) — animação via grid-template-rows ──── */
+/* ── Panel (content) — animated via grid-template-rows ───── */
 .panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -146,8 +146,8 @@
 }
 
 /* ============================================================
-   Cores dos cabeçalhos — par (--acc-bg/--acc-fg) é injetado via
-   inline style (padrão Button), com fallback para a cor primary.
+   Header colors — the pair (--acc-bg/--acc-fg) is injected via
+   inline style (Button pattern), with a fallback to the primary color.
    ============================================================ */
 .list .header:not(:disabled),
 .card .header:not(:disabled) {
@@ -165,7 +165,7 @@
 }
 
 /* ============================================================
-   Layout "card" — itens separados como cards (estilo Material elevated)
+   Layout "card" — items separated as cards (Material elevated style)
    ============================================================ */
 .card {
   gap: 12px;
@@ -176,7 +176,7 @@
   border-radius: 0;
 }
 
-/* Cada item vira um card elevado */
+/* Each item becomes an elevated card */
 .card .item {
   background: var(--md-sys-color-surface-container);
   border-radius: 12px;
@@ -187,19 +187,19 @@
     box-shadow 0.2s ease;
 }
 
-/* Remove o divisor (os cards já estão separados) */
+/* Removes the divider (the cards are already separated) */
 .card .itemDivider {
   border-top-width: 0;
 }
 
-/* Conteúdo do card — separação sutil do cabeçalho */
+/* Card content — subtle separation from the header */
 .card .content {
   padding: 20px 20px 20px;
   border: none;
   margin-top: 0;
 }
 
-/* Chevron (seta) do layout card */
+/* Chevron of the card layout */
 .chevron {
   flex-shrink: 0;
   transition:

@@ -12,11 +12,11 @@ import type { DimensionProps } from "uni-ui-core";
 import { ArrowDownIcon } from "../icons";
 
 /**
- * ScrollHint — indicador de rolagem (seta para baixo).
+ * ScrollHint - scroll indicator (down arrow).
  *
- * Mostra uma seta animada (bounce) indicando que há mais conteúdo
- * abaixo. Assim que o usuário rola a tela além de um limite
- * (`scrollThreshold`), o indicador some com uma transição suave.
+ * Shows an animated (bouncing) arrow indicating there is more content
+ * below. As soon as the user scrolls past a threshold
+ * (`scrollThreshold`), the indicator fades out with a smooth transition.
  *
  * @example
  * <ScrollHintIndicator />
@@ -41,55 +41,55 @@ export interface ScrollHintAppearance {
 }
 
 export interface ScrollHintProps {
-  /** Aparência (tamanho nominal e cor de fundo). */
+  /** Appearance (nominal size and background color). */
   appearance?: ScrollHintAppearance;
-  /** Aparência do texto (cor da seta). */
+  /** Text appearance (arrow color). */
   text?: TextAppearanceProps;
-  /** Aparência da borda do círculo. */
+  /** Circle border appearance. */
   border?: BorderAppearanceProps;
-  /** Sombra do círculo. */
+  /** Circle shadow. */
   shadow?: ShadowProps | string;
-  /** Dimensões do círculo (diâmetro). Aceita número (px) ou string. */
+  /** Circle dimensions (diameter). Accepts a number (px) or a string. */
   dimension?: DimensionProps;
   /**
-   * Posição na tela. Padrão: "bottom-center".
-   * - "bottom-center": centralizado na parte inferior.
-   * - "bottom-left": canto inferior esquerdo.
-   * - "bottom-right": canto inferior direito.
-   * - "center": centro da tela.
+   * Screen position. Default: "bottom-center".
+   * - "bottom-center": centered at the bottom.
+   * - "bottom-left": bottom-left corner.
+   * - "bottom-right": bottom-right corner.
+   * - "center": center of the screen.
    */
   position?: ScrollHintPosition;
   /**
-   * Quantos pixels de rolagem (scroll) até o indicador sumir.
-   * Padrão: 80.
+   * How many pixels of scrolling until the indicator disappears.
+   * Default: 80.
    */
   scrollThreshold?: number;
   /**
-   * Duração da transição de sumiço, em ms. Padrão: 400.
+   * Duration of the fade-out transition, in ms. Default: 400.
    */
   duration?: number;
   /**
-   * Duração de um ciclo da animação de "bounce" da seta, em ms.
-   * Padrão: 1500.
+   * Duration of one cycle of the arrow's "bounce" animation, in ms.
+   * Default: 1500.
    */
   bounceDuration?: number;
   /**
-   * Quando `true`, a seta faz a animação de "bounce" (sobe e desce).
-   * Padrão: `true`.
+   * When `true`, the arrow plays the "bounce" animation (up and down).
+   * Default: `true`.
    */
   bounce?: boolean;
   /**
-   * Elemento que dispara a rolagem. Se informado, o scroll é
-   * medido nesse elemento (ex.: um container com `overflow: auto`).
-   * Se omitido, usa a rolagem da janela (`window`).
+   * Element that emits the scroll. If provided, scrolling is measured
+   * on that element (e.g. a container with `overflow: auto`).
+   * If omitted, window scrolling (`window`) is used.
    */
   scrollRef?: React.RefObject<HTMLElement | null>;
   /**
-   * Quando `true`, o indicador não some ao rolar (fica fixo).
-   * Útil para demonstrações. Padrão: `false`.
+   * When `true`, the indicator does not disappear on scroll (stays fixed).
+   * Useful for demos. Default: `false`.
    */
   persistent?: boolean;
-  /** Classe CSS adicional aplicada ao elemento raiz. */
+  /** Additional CSS class applied to the root element. */
   className?: string;
 }
 
@@ -119,7 +119,7 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
       setHidden(top > scrollThreshold);
     };
 
-    // Estado inicial (ex.: página já aberta rolando).
+    // Initial state (e.g. page already open while scrolled).
     onScroll();
 
     target.addEventListener("scroll", onScroll, { passive: true });
@@ -160,7 +160,7 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
     "--shadow": shadowValue,
     "--scroll-hint-duration": `${duration}ms`,
     "--scroll-hint-bounce-duration": `${bounceDuration}ms`,
-    // Diâmetro do círculo (dimension define o tamanho, em px ou string).
+    // Circle diameter (dimension defines the size, in px or as string).
     ...(dimensionResolved.width != null
       ? { "--scroll-hint-size": dimensionResolved.width }
       : {}),
@@ -171,7 +171,7 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
       ? { fontSize: `${textResolved.size}px` }
       : {}),
     ...(textResolved.weight != null ? { fontWeight: textResolved.weight } : {}),
-    // Herdadas pelo .scroll-hint-circle.
+    // Inherited by .scroll-hint-circle.
     ...(borderResolved.width != null
       ? { "--hint-border-width": `${borderResolved.width}px` }
       : {}),

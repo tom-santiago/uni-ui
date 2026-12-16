@@ -30,8 +30,8 @@ export type ButtonVariantNamesTypes =
   | "outlined"
   | "text";
 
-// Papel tipográfico por escala de padding — mesma regra do `getTypographyClass`
-// do web (`utils/sizeClasses.ts`).
+// Typography role per padding scale — same rule as web's
+// `getTypographyClass` (`utils/sizeClasses.ts`).
 const TYPOGRAPHY_ROLE: Record<PaddingSizeNamesTypes, keyof typeof TYPE_SCALE> = {
   extra_small: "label-small",
   small: "label-small",
@@ -40,7 +40,7 @@ const TYPOGRAPHY_ROLE: Record<PaddingSizeNamesTypes, keyof typeof TYPE_SCALE> = 
   extra_large: "label-large",
 };
 
-/** `DimensionProps` → estilo RN (apenas valores numéricos/px se aplicam). */
+/** `DimensionProps` → RN style (only numeric/px values apply). */
 function resolveDimension(dimension?: DimensionProps): ViewStyle {
   const px = (value: number | string | undefined): number | undefined =>
     typeof value === "number" ? value : undefined;
@@ -65,34 +65,34 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export interface ButtonProps {
-  /** Variante visual M3. Padrão: `"filled"`. */
+  /** M3 visual variant. Default: `"filled"`. */
   variant?: ButtonVariantNamesTypes;
-  /** Token de cor de destaque do tema. Padrão: `"primary"`. */
+  /** Theme accent color token. Default: `"primary"`. */
   color?: ColorNamesTypes;
-  /** Desabilita o botão (opacidade M3 + sem interação). */
+  /** Disables the button (M3 opacity + no interaction). */
   disabled?: boolean;
-  /** Mostra o indicador de carregamento e bloqueia a interação. */
+  /** Shows the loading indicator and blocks interaction. */
   loading?: boolean;
-  /** Conteúdo de texto do botão. */
+  /** Button text content. */
   label: React.ReactNode;
-  /** Escala de respiro/raio/tipografia. Padrão: `"extra_small"`. */
+  /** Padding/radius/typography scale. Default: `"extra_small"`. */
   padding?: PaddingSizeNamesTypes;
-  /** Dimensões do botão (apenas números = px em RN). */
+  /** Button dimensions (numbers = px only in RN). */
   dimension?: DimensionProps;
-  /** Ícone/conteúdo à esquerda do rótulo. */
+  /** Icon/content on the left of the label. */
   leftIcon?: React.ReactNode;
-  /** Ícone/conteúdo à direita do rótulo. */
+  /** Icon/content on the right of the label. */
   rightIcon?: React.ReactNode;
-  /** Chamado ao pressionar (nunca dispara com `disabled`/`loading`). */
+  /** Called on press (never fires with `disabled`/`loading`). */
   onClick?: () => void;
-  /** Estilo adicional do container. */
+  /** Extra container style. */
   style?: StyleProp<ViewStyle>;
-  // Obs.: a prop `type` ("submit"/"reset"/"button") do Button web foi removida —
-  // em RN não existe botão com submit automático. O gating por validade é
-  // feito pelo consumidor com `useFormContext().isValid`.
+  // Note: web Button's `type` prop ("submit"/"reset"/"button") was removed —
+  // RN has no auto-submit button. Validity gating is done by the consumer
+  // with `useFormContext().isValid`.
 }
 
-// Fallbacks M3 (esquema "light") para uso fora de um ThemeProvider.
+// M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
   primary: "#6750a4",
   onPrimary: "#ffffff",
@@ -101,7 +101,7 @@ const FALLBACK = {
   shadow: "#000000",
 };
 
-/** Cor do par de contraste conforme a variante (undefined quando transparente). */
+/** Contrast pair color per variant (undefined when transparent). */
 function buttonPair(
   variant: ButtonVariantNamesTypes,
   color: ColorNamesTypes,
@@ -121,28 +121,28 @@ function buttonPair(
       fg: resolveThemeColor(scheme, color) ?? FALLBACK.primary,
     };
   }
-  // outlined / text: fundo transparente, destaque na cor do token.
+  // outlined / text: transparent background, accent in the token color.
   return {
     transparent: true,
     fg: resolveThemeColor(scheme, color) ?? FALLBACK.primary,
   };
 }
 
-/** Fallback do par quando o tema não resolve o token tonal/base. */
+/** Pair fallback when the theme does not resolve the tonal/base token. */
 function resolveThemeColorFallback(color: ColorNamesTypes, theme: object): string {
   return resolveThemeColor(theme, color) ?? FALLBACK.primary;
 }
 
 /**
- * Button — botão Material 3 para React Native, espelhando o Button web.
+ * Button — Material 3 button for React Native, mirroring web Button.
  *
- * Feedback de pressão por opacidade (o ripple web não existe em RN);
- * `loading` troca o `leftIcon` pelo indicador e bloqueia o toque.
+ * Press feedback via opacity (web's ripple does not exist in RN);
+ * `loading` swaps the `leftIcon` for the indicator and blocks the tap.
  *
  * @example
  * ```tsx
- * <Button label="Salvar" variant="filled" onClick={save} />
- * <Button label="Excluir" variant="text" color="error" disabled />
+ * <Button label="Save" variant="filled" onClick={save} />
+ * <Button label="Delete" variant="text" color="error" disabled />
  * ```
  */
 export const Button = React.memo(function Button({
@@ -162,7 +162,7 @@ export const Button = React.memo(function Button({
   const isBusy = disabled || loading;
   const [pressed, setPressed] = React.useState(false);
 
-  // Feedback de pressão: opacidade 0.7 enquanto pressionado.
+  // Press feedback: opacity 0.7 while pressed.
   const pressValue = React.useRef(new Animated.Value(1)).current;
   React.useEffect(() => {
     Animated.timing(pressValue, {
@@ -210,7 +210,7 @@ export const Button = React.memo(function Button({
       fontSize: type.fontSize,
       lineHeight: type.lineHeight,
       letterSpacing: type.letterSpacing,
-      // `fontWeight` do core é número (formato CSS); RN aceita a mesma família.
+      // Core's `fontWeight` is a number (CSS format); RN accepts the same family.
       fontWeight: type.fontWeight as TextStyle["fontWeight"],
       color: pair.fg,
     };

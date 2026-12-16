@@ -11,13 +11,13 @@ export const handleChangeDate = ({
   setValue,
   format = "DD/MM/YYYY",
 }: ChangeDate): string => {
-  // Remove tudo que não for número
+  // Strips everything that is not a digit
   const numbers = event.target.value.replace(/\D/g, "").slice(0, 8);
 
-  // Identifica o separador do formato
+  // Identifies the format separator
   const separator = format.match(/[^DMY]/)?.[0] ?? "/";
 
-  // Identifica os segmentos do formato
+  // Identifies the format segments
   const segments = format.split(/[^DMY]+/);
 
   let formattedValue = "";
@@ -32,7 +32,7 @@ export const handleChangeDate = ({
     formattedValue += part;
     position += part.length;
 
-    // Adiciona o separador quando houver mais números
+    // Appends the separator when there are more digits
     if (part.length === segmentLength && position < numbers.length) {
       formattedValue += separator;
     }

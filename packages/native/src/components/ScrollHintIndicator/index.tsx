@@ -18,7 +18,7 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import { ArrowDownIcon } from "../../icons";
 
-/** Posições possíveis do indicador na tela (mesmos nomes do web). */
+/** Possible indicator positions on screen (same names as the web). */
 export type ScrollHintPosition =
   | "bottom-center"
   | "bottom-left"
@@ -26,62 +26,62 @@ export type ScrollHintPosition =
   | "center";
 
 export interface ScrollHintAppearance {
-  /** Tamanho nominal do círculo quando `dimension` não é informado. */
+  /** Nominal circle size when `dimension` is not provided. */
   size?: "extra_small" | "small" | "medium" | "large" | "extra_large";
-  /** Token M3 da cor de fundo do círculo (modo tonal). */
+  /** M3 token for the circle background color (tonal mode). */
   background?: string;
 }
 
 export interface ScrollHintProps {
   /**
-   * Ref de um `ScrollView` que dispara a rolagem — mesmo nome da prop do
-   * web (`scrollRef`), porém tipado para RN. O indicador observa o
-   * `contentOffset` dessa view e some após `scrollThreshold` px.
+   * Ref of the `ScrollView` that scrolls — same prop name as the web
+   * (`scrollRef`), typed for RN. The indicator watches that view's
+   * `contentOffset` and disappears after `scrollThreshold` px.
    *
-   * Alternativa: omitir `scrollRef` e passar `children` — o indicador
-   * então renderiza os filhos dentro de um `ScrollView` próprio (a dica
-   * fica sobreposta na posição escolhida).
+   * Alternative: omit `scrollRef` and pass `children` — the indicator
+   * then renders the children inside its own `ScrollView` (the hint
+   * overlays at the chosen position).
    */
   scrollRef?: React.RefObject<ScrollView | null>;
   /**
-   * Conteúdo rolável. Quando informado sem `scrollRef`, é renderizado
-   * dentro de um `ScrollView` interno gerenciado pelo componente.
+   * Scrollable content. When provided without `scrollRef`, it is
+   * rendered inside an internal `ScrollView` managed by the component.
    */
   children?: React.ReactNode;
-  /** Aparência (tamanho nominal e cor de fundo do círculo). */
+  /** Appearance (nominal size and background color of the circle). */
   appearance?: ScrollHintAppearance;
-  /** Aparência do texto/ícone (cor da seta). */
+  /** Text/icon appearance (arrow color). */
   text?: TextAppearanceProps;
-  /** Aparência da borda do círculo (`width` em px; cor via tokens). */
+  /** Circle border appearance (`width` in px; color via tokens). */
   border?: BorderAppearanceProps;
   /**
-   * Posição na tela (relativa ao container). Padrão: "bottom-center".
-   * - "bottom-center": centralizado na parte inferior.
-   * - "bottom-left": canto inferior esquerdo.
-   * - "bottom-right": canto inferior direito.
-   * - "center": centro da tela.
+   * Position on screen (relative to the container). Default: "bottom-center".
+   * - "bottom-center": centered at the bottom.
+   * - "bottom-left": bottom-left corner.
+   * - "bottom-right": bottom-right corner.
+   * - "center": screen center.
    */
   position?: ScrollHintPosition;
-  /** Quantos pixels de rolagem até o indicador sumir. Padrão: 80. */
+  /** How many pixels of scroll until the indicator disappears. Default: 80. */
   scrollThreshold?: number;
-  /** Duração da transição de sumiço, em ms. Padrão: 400. */
+  /** Disappear transition duration, in ms. Default: 400. */
   duration?: number;
-  /** Duração de um ciclo do "bounce" da seta, em ms. Padrão: 1500. */
+  /** Duration of one arrow "bounce" cycle, in ms. Default: 1500. */
   bounceDuration?: number;
-  /** Animação de "bounce" (sobe e desce). Padrão: `true`. */
+  /** "Bounce" animation (up and down). Default: `true`. */
   bounce?: boolean;
-  /** Quando `true`, o indicador não some ao rolar. Padrão: `false`. */
+  /** When `true`, the indicator does not disappear on scroll. Default: `false`. */
   persistent?: boolean;
-  /** Dimensões do círculo (diâmetro). Apenas números = px em RN. */
+  /** Circle dimensions (diameter). Numbers only = px in RN. */
   dimension?: DimensionProps;
-  /** Estilo adicional do elemento raiz (`className` do web não existe em RN). */
+  /** Additional root element style (the web's `className` does not exist in RN). */
   style?: StyleProp<ViewStyle>;
 }
 
-/** Fallback de texto quando o tema não resolve a cor pedida. */
+/** Text fallback when the theme does not resolve the requested color. */
 const ON_SURFACE_FALLBACK = "#1c1b1f";
 
-/** Diâmetros nominais por `size` (mesma escala usada nos demais componentes). */
+/** Nominal diameters per `size` (same scale used by the other components). */
 const SIZE_PX: Record<NonNullable<ScrollHintAppearance["size"]>, number> = {
   extra_small: 24,
   small: 32,
@@ -90,7 +90,7 @@ const SIZE_PX: Record<NonNullable<ScrollHintAppearance["size"]>, number> = {
   extra_large: 56,
 };
 
-/** Posicionamento absoluto conforme a prop `position`. */
+/** Absolute positioning per the `position` prop. */
 function positionStyle(position: ScrollHintPosition): ViewStyle {
   switch (position) {
     case "bottom-left":
@@ -120,32 +120,32 @@ function positionStyle(position: ScrollHintPosition): ViewStyle {
 }
 
 /**
- * ScrollHintIndicator — seta de dica de rolagem para React Native.
+ * ScrollHintIndicator — scroll hint arrow for React Native.
  *
- * Mostra um círculo com seta (animação de "bounce") indicando que há
- * mais conteúdo abaixo; após `scrollThreshold` px de rolagem ele some
- * com transição suave.
+ * Shows a circle with an arrow ("bounce" animation) indicating there is
+ * more content below; after `scrollThreshold` px of scrolling it fades
+ * out with a smooth transition.
  *
- * Diferenças em relação ao web (`packages/react`):
- * - O web escuta o scroll da janela (`window`) por padrão; em RN não há
- *   "janela com scroll" — o indicador observa um `ScrollView` via
- *   `scrollRef` ou, alternativamente, renderiza `children` dentro de um
- *   `ScrollView` interno. Sem fonte de scroll, fica visível (equivalente
- *   a `persistent`).
- * - O posicionamento é absoluto **relativo ao container** (a dica
- *   acompanha o conteúdo rolável quando embutida), não da viewport.
- * - `shadow` foi removido: a sombra nativa (iOS `shadow*` + Android
- *   `elevation`) é aplicada em superfícies dos demais componentes; a
- *   dica é um glifo flutuante e o web a usa de forma decorativa.
+ * Differences from the web (`packages/react`):
+ * - The web listens to window (`window`) scroll by default; RN has no
+ *   "scrollable window" — the indicator watches a `ScrollView` via
+ *   `scrollRef` or, alternatively, renders `children` inside an internal
+ *   `ScrollView`. Without a scroll source, it stays visible (equivalent
+ *   to `persistent`).
+ * - Positioning is absolute **relative to the container** (the hint
+ *   follows the scrollable content when embedded), not the viewport.
+ * - `shadow` was removed: the native shadow (iOS `shadow*` + Android
+ *   `elevation`) is applied to surfaces of the other components; the
+ *   hint is a floating glyph and the web uses it decoratively.
  *
  * @example
  * ```tsx
- * // Com ScrollView próprio do componente:
+ * // With the component's own ScrollView:
  * <ScrollHintIndicator>
- *   <RNView>{/* conteúdo longo *\/}</RNView>
+ *   <RNView>{/* long content *\/}</RNView>
  * </ScrollHintIndicator>
  *
- * // Observando um ScrollView externo:
+ * // Watching an external ScrollView:
  * const ref = useRef<ScrollView>(null);
  * <ScrollView ref={ref}>...</ScrollView>
  * <ScrollHintIndicator scrollRef={ref} />
@@ -170,12 +170,12 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
   const theme = themeCtx?.theme;
   const [hidden, setHidden] = useState(false);
 
-  // Animações: "bounce" contínuo (translateY) e sumiço (opacity).
+  // Animations: continuous "bounce" (translateY) and fade-out (opacity).
   const bounceAnim = useMemo(() => new Animated.Value(0), []);
   const fadeAnim = useMemo(() => new Animated.Value(1), []);
   const hiddenRef = useRef(false);
 
-  // Bounce: loop de subida/descida da seta.
+  // Bounce: arrow up/down loop.
   useEffect(() => {
     if (!bounce || persistent) return;
     const half = bounceDuration / 2;
@@ -197,7 +197,7 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
     return () => loop.stop();
   }, [bounce, persistent, bounceDuration, bounceAnim]);
 
-  // Sumiço/surgimento suave quando `hidden` muda.
+  // Smooth fade-out/in when `hidden` changes.
   useEffect(() => {
     hiddenRef.current = hidden;
     Animated.timing(fadeAnim, {
@@ -207,7 +207,7 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
     }).start();
   }, [hidden, duration, fadeAnim]);
 
-  // Observa o scroll: `scrollRef` (ScrollView externo) ou o interno.
+  // Watches scroll: `scrollRef` (external ScrollView) or the internal one.
   useEffect(() => {
     if (persistent) return;
     const scrollable = scrollRef?.current as
@@ -232,13 +232,13 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
     };
     scrollable.addListener("onScroll", listener);
     return () => scrollable.removeListener("onScroll", listener);
-    // `scrollRef.current` pode estar null na montagem — reage à mudança
-    // via re-mounted do componente pai na prática; o efeito roda de novo
-    // quando o ref é atribuído após o primeiro render.
+    // `scrollRef.current` may be null on mount — in practice it reacts
+    // to changes via the parent component re-mounting; the effect runs
+    // again when the ref is assigned after the first render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persistent, scrollRef, scrollThreshold]);
 
-  // Cores: círculo (fundo tonal do token) e seta (contraste/text.color).
+  // Colors: circle (tonal token background) and arrow (contrast/text.color).
   const circleColors = useMemo(
     () =>
       resolveThemeColorPair(theme ?? {}, appearance?.background ?? "primary-container", true),
@@ -271,7 +271,7 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
     <RNView
       accessible={false}
       accessibilityRole="presentation"
-      pointerEvents="none" // dica puramente visual — mesma intenção do `aria-hidden` do web.
+      pointerEvents="none" // purely visual hint — same intent as the web's `aria-hidden`.
       style={[positionStyle(position), style]}
     >
       <Animated.View
@@ -296,8 +296,8 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
     </RNView>
   );
 
-  // Sem `children`: dica isolada; com `children` (e sem `scrollRef`):
-  // monta o `ScrollView` interno e observa o próprio scroll.
+  // Without `children`: standalone hint; with `children` (and without
+  // `scrollRef`): mounts the internal `ScrollView` and watches its scroll.
   if (children != null && !scrollRef) {
     return (
       <RNView style={styles.fill}>

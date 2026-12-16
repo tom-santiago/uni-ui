@@ -1,73 +1,71 @@
 import type { ComponentType, ReactNode } from "react";
 
 /**
- * Base SVG de todos os ícones — implementação React Native (react-native-svg).
+ * Base SVG shared by all icons — React Native implementation (react-native-svg).
  *
- * ⚠️ A renderização dos ícones exige `react-native-svg` como peer dependency
- * (opcional no package.json). Se o pacote NÃO estiver instalado, esta base
- * lança um erro em tempo de execução com uma mensagem clara — mas apenas
- * quando um ícone tenta renderizar. O simples `import` deste módulo NUNCA
- * lança: o acesso a `react-native-svg` é feito de forma preguiçosa (lazy)
- * via `require` dentro de `getSvgPrimitives`.
+ * ⚠️ Rendering icons requires `react-native-svg` as a peer dependency
+ * (optional in package.json). If the package is NOT installed, this base
+ * throws a runtime error with a clear message — but only when an icon
+ * tries to render. Simply `import`ing this module NEVER throws: access to
+ * `react-native-svg` is lazy via `require` inside `getSvgPrimitives`.
  *
- * Diferenças em relação ao wrapper web:
- * - `className` não tem análogo em React Native e é ignorado;
- * - `title` vira `accessibilityLabel` + `accessibilityRole="image"` (o SVG
- *   nativo não suporta o elemento `<title>`).
+ * Differences vs the web wrapper:
+ * - `className` has no React Native analogue and is ignored;
+ * - `title` becomes `accessibilityLabel` + `accessibilityRole="image"` (the
+ *   native SVG does not support the `<title>` element).
  */
 
 /**
- * Propriedades base compartilhadas por todos os ícones da lib.
+ * Base properties shared by all lib icons.
  *
- * Mesma semântica de valores entre web e React Native (`number` = px),
- * seguindo o padrão de `DimensionProps` do View.
+ * Same value semantics between web and React Native (`number` = px),
+ * following the View's `DimensionProps` pattern.
  */
 export interface IconProps {
-  /** Tamanho do ícone (largura e altura). Número = px ou string CSS. Padrão: 24. */
+  /** Icon size (width and height). Number = px or CSS string. Default: 24. */
   size?: number | string;
-  /** Cor do ícone (traço outline ou preenchimento solid). Padrão: "currentColor". */
+  /** Icon color (outline stroke or solid fill). Default: "currentColor". */
   color?: string;
-  /** Classe CSS adicional (ignorada no React Native — mantida por paridade com a web). */
+  /** Extra CSS class (ignored in React Native — kept for parity with web). */
   className?: string;
   /**
-   * Rótulo acessível: quando informado, o ícone vira informativo
-   * (`accessibilityRole="image"` + `accessibilityLabel`); sem ele é
-   * decorativo (`accessibilityRole="none"`).
+   * Accessible label: when given, the icon becomes informative
+   * (`accessibilityRole="image"` + `accessibilityLabel`); without it it is
+   * decorative (`accessibilityRole="none"`).
    */
   title?: string;
 }
 
-/** Props dos ícones outline (traço/stroke) — a maioria da lib. */
+/** Props of outline (stroke) icons — most of the lib. */
 export interface StrokeIconProps extends IconProps {
-  /** Espessura do traço. Padrão: 2. */
+  /** Stroke width. Default: 2. */
   strokeWidth?: number;
 }
 
-/** Variantes visuais de um ícone que tem par filled/outline no M3. */
+/** Visual variants of an icon that has a filled/outline pair in M3. */
 export type IconVisualVariant = "solid" | "outline";
 
 /**
- * Props dos ícones "bivalentes": aceitam `variant` para escolher entre o
- * glifo preenchido ("solid", padrão M3) e o contorno ("outline").
- * Ex.: `<FavoriteIcon variant="outline" />` substitui o antigo
- * `FavoriteBorderIcon`.
+ * Props of "bivalent" icons: accept `variant` to choose between the
+ * filled glyph ("solid", M3 default) and the outline ("outline").
+ * E.g. `<FavoriteIcon variant="outline" />`.
  */
 export interface VariantIconProps extends IconProps {
-  /** "solid" (preenchido, padrão) ou "outline" (só contorno). */
+  /** "solid" (filled, default) or "outline" (contour only). */
   variant?: IconVisualVariant;
 }
 
 interface BaseSvgProps extends IconProps {
   /**
-   * "outline" = desenho a traço (stroke); "solid" = preenchimento (fill).
-   * Padrão: "outline".
+   * "outline" = stroked drawing; "solid" = filled.
+   * Default: "outline".
    */
   variant?: "outline" | "solid";
   strokeWidth?: number;
   children: ReactNode;
 }
 
-/** Componentes de `react-native-svg` consumidos pela base e pelos ícones. */
+/** `react-native-svg` components consumed by the base and the icons. */
 interface SvgPrimitives {
   Svg: ComponentType<any>;
   Path: ComponentType<any>;
@@ -79,7 +77,7 @@ interface SvgPrimitives {
   G: ComponentType<any>;
 }
 
-// Tipagem dos primitivos a partir do próprio pacote (type-only: some em runtime).
+// Type the primitives from the package itself (type-only: disappears at runtime).
 type RNSvg = typeof import("react-native-svg");
 
 declare const require: ((id: string) => unknown) | undefined;
@@ -87,16 +85,16 @@ declare const require: ((id: string) => unknown) | undefined;
 let primitivesCache: SvgPrimitives | null = null;
 
 /**
- * Carrega `react-native-svg` sob demanda (com cache). Lança erro claro
- * SOMENTE quando um ícone tenta renderizar sem o pacote instalado — nunca
- * em import time.
+ * Loads `react-native-svg` on demand (cached). Throws a clear error ONLY
+ * when an icon tries to render without the package installed — never at
+ * import time.
  */
 export function getSvgPrimitives(): SvgPrimitives {
   if (primitivesCache) return primitivesCache;
   if (typeof require !== "function") {
     throw new Error(
-      "[uni-ui-react-native] Renderizar ícones exige um ambiente com suporte a `require` " +
-        "(ex.: Metro/RN) e `react-native-svg` como peer dependency instalada.",
+      "[uni-ui-react-native] Rendering icons requires an environment with `require` support " +
+        "(e.g. Metro/RN) and `react-native-svg` installed as a peer dependency.",
     );
   }
   let mod: unknown;
@@ -104,16 +102,16 @@ export function getSvgPrimitives(): SvgPrimitives {
     mod = require("react-native-svg");
   } catch {
     throw new Error(
-      "[uni-ui-react-native] Os ícones exigem `react-native-svg` como peer dependency, " +
-        "mas o pacote não foi encontrado. Instale com: npm install react-native-svg " +
-        "(no iOS, rode também `cd ios && pod install`).",
+      "[uni-ui-react-native] Icons require `react-native-svg` as a peer dependency, " +
+        "but the package was not found. Install it with: npm install react-native-svg " +
+        "(on iOS also run `cd ios && pod install`).",
     );
   }
   primitivesCache = mod as unknown as SvgPrimitives;
   return primitivesCache;
 }
 
-/** Cria um componente proxy que resolve o primitivo real só em render time. */
+/** Creates a proxy component that resolves the real primitive only at render time. */
 function lazyPrimitive(name: keyof SvgPrimitives): ComponentType<any> {
   const Lazy = (props: Record<string, unknown>) => {
     const Mod = getSvgPrimitives();
@@ -124,7 +122,7 @@ function lazyPrimitive(name: keyof SvgPrimitives): ComponentType<any> {
   return Lazy as ComponentType<any>;
 }
 
-/** Primitivos `react-native-svg` disponíveis para os ícones. */
+/** `react-native-svg` primitives available to the icons. */
 export const Path = lazyPrimitive("Path") as RNSvg["Path"];
 export const Circle = lazyPrimitive("Circle") as RNSvg["Circle"];
 export const Line = lazyPrimitive("Line") as RNSvg["Line"];
@@ -134,11 +132,11 @@ export const Rect = lazyPrimitive("Rect") as RNSvg["Rect"];
 export const G = lazyPrimitive("G") as RNSvg["G"];
 
 /**
- * Base SVG de todos os ícones — wrapper React Native.
+ * Base SVG shared by all icons — React Native wrapper.
  *
- * Mesmo ponto de troca da versão web: os ícones continuam exatamente
- * iguais, só a base muda (`<svg>` HTML → `<Svg>` do react-native-svg).
- * `viewBox` fixo em "0 0 24 24", padrão 24×24 como na web.
+ * Same swap point as the web version: the icons stay exactly the same,
+ * only the base changes (HTML `<svg>` → react-native-svg `<Svg>`).
+ * Fixed `viewBox` of "0 0 24 24", 24x24 default like on web.
  */
 export function BaseSvg({
   size = 24,

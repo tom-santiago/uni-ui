@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type PlusIconProps = StrokeIconProps;
 
 /**
- * Ícone "PlusIcon" — estilo Material 3.
+ * Icon "PlusIcon" — Material 3 style.
  *
  * @example <PlusIcon />
  */

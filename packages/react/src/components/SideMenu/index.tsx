@@ -12,7 +12,7 @@ import type { DimensionProps } from "uni-ui-core";
 import { resolveDimensionStyle } from "../../utils/dimension";
 import { ChevronRightIcon } from "../icons";
 
-/** Nomes de cor de borda da lib → tokens do tema (--md-sys-color-*). */
+/** Lib border color names -> theme tokens (--md-sys-color-*). */
 const BORDER_COLOR_VARS: Record<BorderColorNamesTypes, string> = {
   primary: "var(--md-sys-color-primary)",
   secondary: "var(--md-sys-color-secondary)",
@@ -21,116 +21,116 @@ const BORDER_COLOR_VARS: Record<BorderColorNamesTypes, string> = {
 };
 
 /**
- * SideMenu — menu lateral (sidebar) do uni-ui-react.
+ * SideMenu - uni-ui-react sidebar navigation menu.
  *
- * Características:
- * - Itens podem ter: apenas ícone, apenas texto, ou ícone + texto.
- * - Colapsável: em modo colapsado mostra apenas os ícones (tooltip via title).
- * - Responsivo: em telas pequenas colapsa automaticamente (quando `responsive`).
- * - Controlável manualmente via prop `collapsed`.
- * - Posição: lado esquerdo (padrão) ou direito.
- * - Submenus: itens com `children` abrem uma lista aninhada.
- *   - `submenuMode="accordion"` (padrão): expande abaixo do item.
- *   - `submenuMode="flyout"`: abre como popover lateral (para a direita
- *     se o menu estiver à esquerda, para a esquerda se estiver à direita).
- *   - Quando o menu está colapsado (manual ou responsivo), o submenu
- *     SEMPRE abre como flyout, independentemente do `submenuMode`.
- * - Badge opcional (contagem) e estado desabilitado.
+ * Features:
+ * - Items can have: icon only, text only, or icon + text.
+ * - Collapsible: in collapsed mode shows only icons (tooltip via title).
+ * - Responsive: collapses automatically on small screens (when `responsive`).
+ * - Manually controllable via the `collapsed` prop.
+ * - Position: left side (default) or right.
+ * - Submenus: items with `children` open a nested list.
+ *   - `submenuMode="accordion"` (default): expands below the item.
+ *   - `submenuMode="flyout"`: opens as a side popover (to the right when
+ *     the menu is on the left, to the left when on the right).
+ *   - When the menu is collapsed (manual or responsive), the submenu
+ *     ALWAYS opens as a flyout, regardless of `submenuMode`.
+ * - Optional badge (count) and disabled state.
  *
- * Estilização (mesma estrutura do Button):
+ * Styling (same structure as Button):
  * - Props: appearance, text, border, shadow, dimension.
- * - Usa tokens diretos do tema (--md-sys-color-*) e classes CSS Modules.
+ * - Uses theme tokens directly (--md-sys-color-*) and CSS Modules classes.
  *
- * Acessibilidade:
- * - <nav> com aria-label
- * - aria-current="true" no item ativo
- * - aria-expanded nos itens com submenu
- * - Navegação por teclado (botões nativos)
+ * Accessibility:
+ * - <nav> with aria-label
+ * - aria-current="true" on the active item
+ * - aria-expanded on items with a submenu
+ * - Keyboard navigation (native buttons)
  */
 
 export interface SideMenuItem {
-  /** Identificador único do item (usado em `value`/`onChange`). */
+  /** Unique item id (used in `value`/`onChange`). */
   id: string;
-  /** Rótulo do item. Opcional — se omitido, o item exibe apenas o ícone. */
+  /** Item label. Optional - when omitted, the item shows only the icon. */
   label?: string;
-  /** Ícone. Opcional — se omitido, o item exibe apenas o texto. */
+  /** Icon. Optional - when omitted, the item shows only the text. */
   icon?: React.ReactNode;
-  /** Badge opcional (ex.: contagem de notificações). */
+  /** Optional badge (e.g. notification count). */
   badge?: string | number;
-  /** Desabilita o item. */
+  /** Disables the item. */
   disabled?: boolean;
   /**
-   * Sub-opções. Se presente, o item vira um "menu expansível" (accordion).
-   * Os filhos são exibidos aninhados quando o item é expandido.
+   * Sub-options. If present, the item becomes an "expandable menu" (accordion).
+   * Children are shown nested when the item is expanded.
    */
   children?: SideMenuItem[];
 }
 
 export interface SideMenuAppearance {
-  /** Cor de destaque do item ativo. Padrão: "primary". */
+  /** Accent color of the active item. Default: "primary". */
   background?: ColorNamesTypes;
-  /** Tamanho do componente. Padrão: "medium". */
+  /** Component size. Default: "medium". */
   size?: SizesNamesTypes;
   /**
-   * Força o estado colapsado (apenas ícones).
-   * - `true`: sempre colapsado.
-   * - `false`: sempre expandido.
-   * - `undefined`: segue o comportamento responsivo (se `responsive`).
+   * Forces the collapsed state (icons only).
+   * - `true`: always collapsed.
+   * - `false`: always expanded.
+   * - `undefined`: follows the responsive behavior (if `responsive`).
    */
   collapsed?: boolean;
 }
 
 /**
- * Como os submenus (itens com `children`) se expandem.
- * - "accordion" (padrão): lista aninhada abaixo do item.
- * - "flyout": popover lateral — abre para a direita se o menu estiver à
- *   esquerda, e para a esquerda se o menu estiver à direita.
+ * How submenus (items with `children`) expand.
+ * - "accordion" (default): nested list below the item.
+ * - "flyout": side popover - opens to the right when the menu is on the
+ *   left, and to the left when the menu is on the right.
  */
 export type SideMenuSubmenuMode = "accordion" | "flyout";
 
 export interface SideMenuProps {
-  /** Lista de itens do menu. */
+  /** List of menu items. */
   items: SideMenuItem[];
-  /** Id do item ativo (controlado). */
+  /** Active item id (controlled). */
   value?: string;
-  /** Chamado com o id do item selecionado. */
+  /** Called with the selected item id. */
   onChange?: (id: string) => void;
-  /** Lado do menu. Padrão: "left". */
+  /** Menu side. Default: "left". */
   side?: "left" | "right";
   /**
-   * Como os submenus se expandem. Padrão: "accordion".
-   * - "accordion": lista aninhada abaixo do item.
-   * - "flyout": popover lateral (direita se `side="left"`, esquerda se `side="right"`).
+   * How submenus expand. Default: "accordion".
+   * - "accordion": nested list below the item.
+   * - "flyout": side popover (right when `side="left"`, left when `side="right"`).
    */
   submenuMode?: SideMenuSubmenuMode;
   /**
-   * Quando `true` (padrão), o menu colapsa automaticamente em telas
-   * pequenas — mobile e tablet na vertical (largura ≤ 1024px) —
-   * exibindo apenas os ícones.
-   * A prop `appearance.collapsed` tem prioridade sobre o modo responsivo.
+   * When `true` (default), the menu collapses automatically on small
+   * screens - mobile and portrait tablet (width <= 1024px) - showing
+   * only the icons.
+   * The `appearance.collapsed` prop takes priority over responsive mode.
    */
   responsive?: boolean;
-  /** Aparência do componente (cor, tamanho e estado colapsado). */
+  /** Appearance of the component (color, size and collapsed state). */
   appearance?: SideMenuAppearance;
-  /** Estilo do texto dos itens. */
+  /** Style of the item text. */
   text?: TextAppearanceProps;
-  /** Estilo da borda do container. */
+  /** Container border style. */
   border?: BorderAppearanceProps;
-  /** Sombra do container. */
+  /** Container shadow. */
   shadow?: ShadowProps | string;
-  /** Dimensões customizadas do container. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Conteúdo extra no topo (ex.: logo, avatar, título). */
+  /** Extra content at the top (e.g. logo, avatar, title). */
   header?: React.ReactNode;
-  /** Conteúdo extra no rodapé (ex.: perfil, logout). */
+  /** Extra content in the footer (e.g. profile, logout). */
   footer?: React.ReactNode;
-  /** Rótulo acessível do menu. Padrão: "Menu lateral". */
+  /** Accessible label for the menu. Default: "Side menu". */
   ariaLabel?: string;
-  /** Classe CSS extra aplicada ao container. */
+  /** Extra CSS class applied to the container. */
   className?: string;
 }
 
-/** Seta (chevron) usada para indicar itens com submenu. */
+/** Chevron used to indicate items with a submenu. */
 const Chevron: React.FC<{ expanded: boolean }> = ({ expanded }) => (
   <ChevronRightIcon
     size={16}
@@ -152,10 +152,10 @@ export const SideMenu: React.FC<SideMenuProps> = ({
   dimension,
   header,
   footer,
-  ariaLabel = "Menu lateral",
+  ariaLabel = "Side menu",
   className,
 }) => {
-  const collapsed = appearance?.collapsed; // undefined = responsivo
+  const collapsed = appearance?.collapsed; // undefined = responsive
 
   const textResolved: TextAppearanceProps = {
     color: text?.color,
@@ -176,22 +176,23 @@ export const SideMenu: React.FC<SideMenuProps> = ({
       ? { fontSize: `${textResolved.size}px` }
       : {}),
     ...(textResolved.weight != null ? { fontWeight: textResolved.weight } : {}),
-    // Borda inline APENAS com a prop `border`: sem ela, o container fica
-    // limpo (no drawer do Header, uma lista flat; em sidebar standalone,
-    // só o divisor direito sutil do CSS). Os defaults anteriores ("solid"/
-    // 1px) criavam borda nos 4 lados, sobrescrevendo o CSS.
+    // Inline border ONLY with the `border` prop: without it, the container
+    // stays clean (in the Header drawer, a flat list; in a standalone
+    // sidebar, just the subtle right divider from the CSS). The previous
+    // defaults ("solid"/1px) created borders on all 4 sides, overriding
+    // the CSS.
     ...(border?.width != null ? { borderWidth: `${border.width}px` } : {}),
     ...(border?.style != null ? { borderStyle: border.style } : {}),
-    // Cor resolvida para o token do tema ("primary"/"secondary"/"error"
-    // são nomes da lib, não valores CSS válidos).
+    // Color resolved to the theme token ("primary"/"secondary"/"error"
+    // are library names, not valid CSS values).
     ...(border?.color != null
       ? { borderColor: BORDER_COLOR_VARS[border.color] }
       : {}),
     ...resolveDimensionStyle(dimensionResolved),
   } as React.CSSProperties;
 
-  // Detecta o estado responsivo (≤1024px) para saber se o menu está
-  // colapsado de fato — assim o submenu pode abrir como flyout.
+  // Detects the responsive state (<=1024px) to know whether the menu is
+  // actually collapsed - so the submenu can open as a flyout.
   const [isNarrow, setIsNarrow] = useState(false);
   useEffect(() => {
     if (!responsive) return;
@@ -202,27 +203,27 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     return () => mq.removeEventListener("change", update);
   }, [responsive]);
 
-  // Estado real de colapso: forçado via prop OU responsivo em telas pequenas.
+  // Actual collapsed state: forced via prop OR responsive on small screens.
   const isCollapsed =
     collapsed === true || (responsive && collapsed === undefined && isNarrow);
 
-  // Quando colapsado, o submenu SEMPRE abre como flyout (popover lateral),
-  // pois o accordion aninhado não tem espaço para ser exibido.
+  // When collapsed, the submenu ALWAYS opens as a flyout (side popover),
+  // since the nested accordion has no space to be displayed.
   const isFlyout = submenuMode === "flyout" || isCollapsed;
 
-  // Estado interno dos submenus abertos (accordion).
+  // Internal state of open submenus (accordion).
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
-  // Referencial do container para detectar cliques fora (fechar flyout).
+  // Container ref to detect outside clicks (closes the flyout).
   const containerRef = useRef<HTMLElement>(null);
 
-  // Ao alternar o estado de colapso, fecha qualquer submenu aberto
-  // (evita um flyout "vazar" como accordion ao expandir o menu).
+  // When toggling the collapsed state, closes any open submenu
+  // (avoids a flyout "leaking" like an accordion when expanding the menu).
   useEffect(() => {
     setExpandedIds(new Set());
   }, [isCollapsed]);
 
-  // Em modo flyout, fecha o submenu ao clicar fora do menu.
+  // In flyout mode, closes the submenu on an outside click.
   useEffect(() => {
     if (!isFlyout) return;
     const handleClickOutside = (e: MouseEvent) => {
@@ -263,20 +264,20 @@ export const SideMenu: React.FC<SideMenuProps> = ({
 
   const renderItem = (item: SideMenuItem, depth: number) => {
     const hasChildren = !!item.children?.length;
-    // Item ativo: id próprio OU (tem children e algum filho é o valor ativo)
+    // Active item: its own id OR (has children and some child is the active value)
     const isActive =
       value === item.id ||
       (hasChildren && item.children!.some((child) => child.id === value));
     const isExpanded = expandedIds.has(item.id);
 
-    // Item com submenu: expandir em vez de selecionar.
+    // Item with submenu: expand instead of selecting.
     const handleClick = () => {
       if (item.disabled) return;
       if (hasChildren) {
         toggleExpanded(item.id);
       } else {
         onChange?.(item.id);
-        // Em modo flyout, fechar o flyout ao selecionar um item
+        // In flyout mode, close the flyout when selecting an item
         if (isFlyout) {
           setExpandedIds(new Set());
         }
@@ -303,10 +304,10 @@ export const SideMenu: React.FC<SideMenuProps> = ({
           aria-label={item.label}
           title={isCollapsed ? item.label : undefined}
         >
-          {/* Ícone */}
+          {/* Icon */}
           {item.icon && <span className={styles.icon}>{item.icon}</span>}
 
-          {/* Rótulo */}
+          {/* Label */}
           {item.label && <span className={styles.label}>{item.label}</span>}
 
           {/* Badge */}
@@ -318,7 +319,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
             </span>
           )}
 
-          {/* Chevron (apenas itens com submenu) */}
+          {/* Chevron (only items with a submenu) */}
           {hasChildren && <Chevron expanded={isExpanded} />}
         </button>
 
@@ -348,15 +349,15 @@ export const SideMenu: React.FC<SideMenuProps> = ({
       style={styleVars}
       aria-label={ariaLabel}
     >
-      {/* Cabeçalho */}
+      {/* Header */}
       {header && <div className={styles.header}>{header}</div>}
 
-      {/* Lista de itens */}
+      {/* Item list */}
       <ul className={styles.list} role="list">
         {items.map((item) => renderItem(item, 0))}
       </ul>
 
-      {/* Rodapé */}
+      {/* Footer */}
       {footer && <div className={styles.footer}>{footer}</div>}
     </nav>
   );

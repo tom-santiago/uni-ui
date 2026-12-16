@@ -16,53 +16,53 @@ import {
 } from "../../theme/themeColors";
 
 /**
- * CheckBox — seguindo o Material 3 (M3) do Google (port do componente web).
+ * CheckBox — following Google's Material 3 (M3) (port of the web component).
  *
- * Geometria espelha o `CheckBox.module.css`: caixa 18x18px com borda de
- * 2px e raio 2px, check (barra em "L" de 10x6px rotacionada de -45°) e
- * traço indeterminado (10x2px). A linha ocupa no mínimo 40px de altura
- * (alvo de toque M3), como no MDK/MDW.
+ * Geometry mirrors `CheckBox.module.css`: 18x18px box with a 2px border
+ * and 2px radius, check (10x6px "L" bar rotated -45deg) and indeterminate
+ * dash (10x2px). The row takes at least 40px of height (M3 touch target),
+ * as in MDK/MDW.
  *
- * Estados visuais:
- * - unchecked: caixa vazia com borda
- * - checked: caixa preenchida com checkmark (par de contraste on-*)
- * - indeterminate: caixa preenchida com traço horizontal
- * - disabled: opacidade reduzida em qualquer estado
+ * Visual states:
+ * - unchecked: empty box with border
+ * - checked: filled box with checkmark (on-* contrast pair)
+ * - indeterminate: filled box with horizontal dash
+ * - disabled: reduced opacity in any state
  *
- * Diferenças em relação ao web:
- * - As props `id` e `className` foram removidas (conceitos de DOM/CSS,
- *   sem equivalente em React Native).
- * - `checked` aceita `undefined`: sem o valor, o componente controla o
- *   estado internamente (não controlado); com o valor, controlado.
- * - O check/traço são desenhados com Views pura (truque de bordas +
- *   rotação), sem SVG. Transições de escala/fade do CSS são omitidas.
+ * Differences vs web:
+ * - The `id` and `className` props were removed (DOM/CSS concepts with
+ *   no React Native equivalent).
+ * - `checked` accepts `undefined`: without a value the component controls
+ *   the state internally (uncontrolled); with a value it is controlled.
+ * - The check/dash are drawn with plain Views (border trick + rotation),
+ *   no SVG. CSS scale/fade transitions are omitted.
  *
- * Acessibilidade:
- * - `Pressable` com `accessibilityRole="checkbox"` e estado
- *   `checked` ("mixed" quando indeterminado) + `disabled`.
+ * Accessibility:
+ * - `Pressable` with `accessibilityRole="checkbox"` and `checked` state
+ *   ("mixed" when indeterminate) + `disabled`.
  */
 export interface CheckBoxProps {
-  /** Dimensões customizadas do contêiner. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Desabilita o CheckBox. */
+  /** Disables the CheckBox. */
   disabled?: boolean;
-  /** Rótulo exibido ao lado da caixa. */
+  /** Label shown next to the box. */
   label?: React.ReactNode;
-  /** Cor de destaque da caixa (padrão `"primary"`). */
+  /** Box accent color (default `"primary"`). */
   color?: ColorNamesTypes;
-  /** Estado indeterminado (traço em vez de check). */
+  /** Indeterminate state (dash instead of check). */
   indeterminate?: boolean;
-  /** Estado marcado. Quando omitido, o estado é controlado internamente. */
+  /** Checked state. When omitted, the state is controlled internally. */
   checked?: boolean;
-  /** Chamado quando o estado muda. */
+  /** Called when the state changes. */
   onChange?: (checked: boolean) => void;
-  /** Espaço entre a caixa e o rótulo (px). Padrão: 12. */
+  /** Space between the box and the label (px). Default: 12. */
   gap?: number;
-  /** Estilo adicional aplicado ao contêiner. */
+  /** Extra style applied to the container. */
   style?: StyleProp<ViewStyle>;
 }
 
-// ── Geometria (CheckBox.module.css) ─────────────────────────
+// ── Geometry (CheckBox.module.css) ─────────────────────────
 const BOX_SIZE = 18;
 const BORDER_WIDTH = 2;
 const BORDER_RADIUS = 2;
@@ -71,7 +71,7 @@ const H_PADDING = 4;
 const MARK_WIDTH = 10;
 const MARK_HEIGHT = 6;
 
-/** Converte dimensões do core para estilos do RN (número = dp; "%" preservado). */
+/** Converts core dimensions to RN styles (number = dp; "%" preserved). */
 function toRNDimension(
   value: number | string | undefined,
 ): number | string | undefined {
@@ -81,14 +81,14 @@ function toRNDimension(
 }
 
 /**
- * CheckBox — caixa de seleção M3 com rótulo, suporte a indeterminado e
- * modo controlado/não controlado.
+ * CheckBox — M3 checkbox with label, indeterminate support and
+ * controlled/uncontrolled modes.
  *
  * @example
  * ```tsx
- * <CheckBox label="Aceito os termos" onChange={(c) => set(c)} />
+ * <CheckBox label="Accept the terms" onChange={(c) => set(c)} />
  * <CheckBox checked={ok} onChange={setOk} color="error" />
- * <CheckBox indeterminate checked label="Seleção parcial" />
+ * <CheckBox indeterminate checked label="Partial selection" />
  * ```
  */
 export const CheckBox = React.memo(function CheckBox({
@@ -107,17 +107,17 @@ export const CheckBox = React.memo(function CheckBox({
     | Record<string, string>
     | undefined;
 
-  // Controle não controlado quando `checked` não é informado.
+  // Uncontrolled mode when `checked` is not provided.
   const [internalChecked, setInternalChecked] = React.useState(false);
   const isControlled = typeof checked === "boolean";
   const isChecked = isControlled ? checked : internalChecked;
 
-  // Accent e par de contraste (accent → on-*), como no web.
+  // Accent and contrast pair (accent → on-*), like on web.
   const accent = theme ? resolveThemeColor(theme, color) : undefined;
   const pair = theme ? resolveThemeColorPair(theme, color) : undefined;
   const accentColor = pair?.bg ?? accent ?? theme?.primary;
   const markColor = pair?.fg ?? theme?.onPrimary;
-  // Unchecked: caixa vazia com borda na cor de destaque (mesma ideia do CSS).
+  // Unchecked: empty box with border in the accent color (same idea as CSS).
   const borderColor = accentColor;
   const labelColor = disabled
     ? (theme?.onSurfaceVariant ?? theme?.onSurface)
@@ -136,7 +136,7 @@ export const CheckBox = React.memo(function CheckBox({
         alignItems: "center",
         minHeight: TOUCH_MIN_HEIGHT,
         paddingHorizontal: H_PADDING,
-        // gap={0} é válido — só ignoramos `undefined`.
+        // gap={0} is valid — we only ignore `undefined`.
         gap,
         opacity: disabled ? 0.6 : 1,
       },
@@ -188,8 +188,8 @@ export const CheckBox = React.memo(function CheckBox({
               borderLeftWidth: BORDER_WIDTH,
               borderBottomWidth: BORDER_WIDTH,
               borderColor: markColor,
-              // Compensa o deslocamento óptico do "L" rotacionado
-              // (mesmo ajuste do CSS do web).
+              // Compensates the optical offset of the rotated "L"
+              // (same tweak as the web CSS).
               transform: [{ translateY: -1.5 }, { rotate: "-45deg" }],
             }}
           />

@@ -35,48 +35,48 @@ export interface TimePickerAppearance {
 }
 
 export interface TimePickerProps {
-  /** Valor atual no formato "HH:MM" (24h). */
+  /** Current value in "HH:MM" (24h) format. */
   value?: string;
-  /** Chamado ao confirmar a seleção. */
+  /** Called when the selection is confirmed. */
   onChange?: (value: string) => void;
-  /** Controla a abertura do modal. */
+  /** Controls the modal's open state. */
   open?: boolean;
-  /** Chamado ao fechar o modal (cancelar, scrim, voltar do Android). */
+  /** Called when the modal closes (cancel, scrim, Android back). */
   onClose?: () => void;
-  /** Rótulo acessível do componente. */
+  /** Accessible label for the component. */
   label?: string;
-  /** Desabilita a interação. */
+  /** Disables interaction. */
   disabled?: boolean;
   /**
-   * Aparência do componente. Em RN `size` e `background` são aceitos para
-   * paridade com o web, mas não têm efeito visual (o painel usa sempre os
-   * tokens M3 do tema, como no CSS web).
+   * Component appearance. In RN `size` and `background` are accepted for
+   * parity with web, but have no visual effect (the panel always uses the
+   * theme's M3 tokens, like the web CSS).
    */
   appearance?: TimePickerAppearance;
   /**
-   * Formato de hora: "24" para relógio 0–23, "12" para relógio 1–12 com AM/PM.
-   * Quando omitido, o usuário escolhe entre 24/12 via botões no modal.
+   * Hour format: "24" for the 0–23 clock, "12" for the 1–12 clock with AM/PM.
+   * When omitted, the user picks between 24/12 via buttons in the modal.
    */
   hourFormat?: "24" | "12";
-  /** Aparência do texto (cor, peso e tamanho). */
+  /** Text appearance (color, weight and size). */
   text?: TextAppearanceProps;
   /**
-   * Sombra do painel. Em RN: `"none"`/`{ theme: "none" }` remove a sombra;
-   * `"sm" | "md" | "lg"` mapeiam para as elevações 1/2/3; campos manuais
-   * (offset/blur/opacity) viram sombras do iOS + elevação no Android.
-   * Strings CSS arbitrárias (ex.: `"var(--shadow-5)"`) são ignoradas;
-   * `inset` não tem equivalente em RN.
+   * Panel shadow. In RN: `"none"`/`{ theme: "none" }` removes the shadow;
+   * `"sm" | "md" | "lg"` map to elevations 1/2/3; manual fields
+   * (offset/blur/opacity) become iOS shadows + elevation on Android.
+   * Arbitrary CSS strings (e.g. `"var(--shadow-5)"`) are ignored;
+   * `inset` has no RN equivalent.
    */
   shadow?: ShadowProps | string;
-  /** Dimensões do painel (apenas números = px em RN). */
+  /** Panel dimensions (numbers only = px in RN). */
   dimension?: DimensionProps;
-  /** Estilo adicional do painel. */
+  /** Additional panel style. */
   style?: StyleProp<ViewStyle>;
-  // Obs.: `className` do web foi removido — em RN não há classes CSS. O
-  // fechamento por Esc/scrim do web vira `onRequestClose` + toque no scrim.
+  // Note: web's `className` was removed — there are no CSS classes in RN. The
+  // web's Esc/scrim closing becomes `onRequestClose` + scrim tap.
 }
 
-// Fallbacks M3 (esquema "light") para uso fora de um ThemeProvider.
+// M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
   primary: "#65558F",
   onPrimary: "#FFFFFF",
@@ -104,7 +104,7 @@ function formatTime(hour: number, minute: number): string {
   return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
-/** Sombra do painel: mapeia a prop `shadow` para ViewStyle nativo. */
+/** Panel shadow: maps the `shadow` prop to a native ViewStyle. */
 function resolvePanelShadow(
   shadow: ShadowProps | string | undefined | null,
   level: ElevationLevel,
@@ -119,7 +119,7 @@ function resolvePanelShadow(
 
   if (named === "none" || themeName === "none") return {};
 
-  // Nomes do web ("sm" | "md" | "lg") → elevações M3 equivalentes.
+  // Web names ("sm" | "md" | "lg") → equivalent M3 elevations.
   const ELEVATION_BY_NAME: Record<string, ElevationLevel> = {
     sm: 1,
     md: 2,
@@ -131,21 +131,21 @@ function resolvePanelShadow(
   if (byName !== undefined) return getNativeShadowStyle(byName, shadowColor);
 
   if (typeof shadow === "string") {
-    // Strings CSS (var(...), números) não se aplicam em RN.
+    // CSS strings (var(...), numbers) do not apply in RN.
     return getNativeShadowStyle(level, shadowColor);
   }
   if (themeName !== undefined) {
     return getNativeShadowStyle(level, shadowColor);
   }
 
-  // Campos manuais: sombras iOS + elevação para o Android.
+  // Manual fields: iOS shadows + elevation for Android.
   const base = getNativeShadowStyle(level, shadowColor);
   return {
     ...base,
     shadowColor,
     shadowOpacity: shadow.opacity ?? 0.16,
     shadowRadius: (shadow.blur ?? 8) / 2,
-    // `inset` não tem equivalente em RN.
+    // `inset` has no RN equivalent.
     shadowOffset: {
       width: shadow.position?.horizontal ?? 0,
       height: shadow.position?.vertical ?? 0,
@@ -158,7 +158,7 @@ export function TimePicker({
   onChange,
   open = false,
   onClose,
-  label = "Selecione um horário",
+  label = "Select a time",
   disabled = false,
   appearance,
   hourFormat,
@@ -170,7 +170,7 @@ export function TimePicker({
   const { variant = "modal" } = appearance ?? {};
   const theme = useThemeOptional() ?? {};
 
-  // `DimensionProps` numérico vira largura/máx. largura do painel.
+  // Numeric `DimensionProps` becomes the panel's width/max width.
   const panelDimension: ViewStyle = (() => {
     const px = (v: number | string | undefined): number | undefined =>
       typeof v === "number" ? v : undefined;
@@ -217,27 +217,27 @@ export function TimePicker({
   const [selectedMinute, setSelectedMinute] = useState(parsed?.minute ?? 0);
   const [isAM, setIsAM] = useState(parsed ? parsed.hour < 12 : true);
   const [dialMode, setDialMode] = useState<"hour" | "minute">("hour");
-  // Quando hourFormat não é fornecido, o usuário escolhe 24h ou 12h via botões.
+  // When hourFormat is not provided, the user picks 24h or 12h via buttons.
   const [is24hState, setIs24hState] = useState(false);
   const is24h = hourFormat !== undefined ? hourFormat === "24" : is24hState;
 
-  // Texto em edição nos campos de digitação (vazio = mostra o valor do estado
-  // como placeholder — aproximação RN do input sobreposto do web).
+  // Text being edited in the type-in fields (empty = shows the state value
+  // as a placeholder — RN approximation of the web's overlaid input).
   const [hourText, setHourText] = useState("");
   const [minuteText, setMinuteText] = useState("");
-  // Campo em digitação: controla a exibição da dica abaixo do seletor de hora.
+  // Field being typed into: controls the hint shown below the hour picker.
   const [typingHint, setTypingHint] = useState<"hour" | "minute" | null>(null);
 
-  // Intervalos válidos de cada campo conforme o formato selecionado.
+  // Valid ranges for each field according to the selected format.
   const hourMax = is24h ? 23 : 12;
   const hourMin = is24h ? 0 : 1;
 
-  // Ao sair de um campo de digitação, valida e normaliza o estado
-  // (ex.: "5" -> "05"). Fora do intervalo, mantém o erro visível e o estado
-  // intacto — o botão OK continua desabilitado até o usuário corrigir.
+  // When leaving a type-in field, validates and normalizes the state
+  // (e.g. "5" -> "05"). Out of range, keeps the error visible and the state
+  // intact — the OK button stays disabled until the user fixes it.
   const normalizeTypedText = (mode: "hour" | "minute") => {
     const currentText = mode === "hour" ? hourText : minuteText;
-    if (!currentText) return; // vazio: mantém o valor de exibição do estado
+    if (!currentText) return; // empty: keep the state's displayed value
 
     const max = mode === "minute" ? 59 : hourMax;
     const min = mode === "hour" ? hourMin : 0;
@@ -254,17 +254,17 @@ export function TimePicker({
     }
   };
 
-  // Erro de digitação: texto completo (2 dígitos) fora do intervalo válido.
-  // Com 1 dígito não há erro: o segundo pode ainda completar um valor válido
-  // (ex.: "0" -> "05").
+  // Typing error: complete text (2 digits) outside the valid range.
+  // With 1 digit there is no error: the second digit can still complete a
+  // valid value (e.g. "0" -> "05").
   const hourOutOfRange =
     hourText.length === 2 &&
     (Number(hourText) < hourMin || Number(hourText) > hourMax);
   const minuteOutOfRange = minuteText.length === 2 && Number(minuteText) > 59;
 
-  // Sincroniza o estado interno quando o valor externo muda. O reset do
-  // dial (dialMode/textos) acontece na abertura: atualizações externas de
-  // `value` não devem trocar o modo de seleção embaixo do usuário.
+  // Syncs internal state when the external value changes. The dial reset
+  // (dialMode/texts) happens on open: external `value` updates must not
+  // change the selection mode out from under the user.
   useEffect(() => {
     const p = parseTime(value);
     if (p) {
@@ -274,7 +274,7 @@ export function TimePicker({
     }
   }, [value]);
 
-  // Na abertura do seletor, reseta o estado da interação.
+  // On picker open, resets the interaction state.
   useEffect(() => {
     if (!open) return;
     setDialMode("hour");
@@ -298,7 +298,7 @@ export function TimePicker({
     onClose?.();
   };
 
-  // ── Estado desabilitado (placeholder) ─────────────────────────
+  // ── Disabled state (placeholder) ─────────────────────────────
   if (disabled) {
     return (
       <View
@@ -310,13 +310,13 @@ export function TimePicker({
           paddingHorizontal: 16,
           paddingVertical: 12,
           borderRadius: 8,
-          backgroundColor: colors.onSurface + "1F", // ~12% de on-surface
+          backgroundColor: colors.onSurface + "1F", // ~12% on-surface
           opacity: 0.38,
         }}
       >
         <ClockIcon size={16} color={colors.onSurfaceVariant} />
         <RNText style={{ fontSize: 15, color: colors.onSurfaceVariant }}>
-          {value ? value : "Selecione um horário"}
+          {value ? value : "Select a time"}
         </RNText>
       </View>
     );
@@ -329,7 +329,7 @@ export function TimePicker({
   const displayMinuteText =
     minuteText !== "" ? minuteText.padStart(2, "0") : String(selectedMinute).padStart(2, "0");
 
-  /** Campo de digitação de hora/minuto (display-small, ativo = primary). */
+  /** Hour/minute type-in field (display-small, active = primary). */
   const renderTimeField = (mode: "hour" | "minute") => {
     const active = dialMode === mode;
     const fieldText = mode === "hour" ? hourText : minuteText;
@@ -344,14 +344,14 @@ export function TimePicker({
         onFocus={() => {
           setDialMode(mode);
           setTypingHint(mode);
-          // Sem texto ainda: espelha o valor exibido para digitação (id. web).
+          // No text yet: mirrors the displayed value for typing (same as web).
           if (!fieldText) {
             if (mode === "hour") setHourText(display);
             else setMinuteText(display);
           }
         }}
         onChangeText={(raw) => {
-          // Sincroniza o valor digitado (Backspace entre outros) com o estado.
+          // Syncs the typed value (Backspace among others) with the state.
           const digits = raw.replace(/\D/g, "").slice(0, 2);
           if (mode === "hour") {
             setHourText(digits);
@@ -370,9 +370,9 @@ export function TimePicker({
         accessibilityLabel={
           mode === "hour"
             ? is24h
-              ? "Digitar hora (0 a 23)"
-              : "Digitar hora (1 a 12)"
-            : "Digitar minuto (0 a 59)"
+              ? "Type hour (0 to 23)"
+              : "Type hour (1 to 12)"
+            : "Type minute (0 to 59)"
         }
         style={{
           minWidth: 72,
@@ -389,7 +389,7 @@ export function TimePicker({
     );
   };
 
-  /** Botão de toggle 12h/24h ou AM/PM (pílula 40px, ativo = secondary-container). */
+  /** 12h/24h or AM/PM toggle button (40px pill, active = secondary-container). */
   const renderToggleButton = (
     key: string,
     active: boolean,
@@ -424,22 +424,22 @@ export function TimePicker({
     </Pressable>
   );
 
-  // Dica de digitação/erro (linha própria com altura mínima reservada).
+  // Typing hint/error (own line with reserved minimum height).
   const hintText = hourOutOfRange
     ? is24h
-      ? "Digite um valor de 0 a 23"
-      : "Digite um valor de 1 a 12"
+      ? "Enter a value from 0 to 23"
+      : "Enter a value from 1 to 12"
     : minuteOutOfRange
-      ? "Digite um valor de 0 a 59"
+      ? "Enter a value from 0 to 59"
       : typingHint === "hour"
         ? is24h
-          ? "Digite a hora desejada (00 a 23)"
-          : "Digite a hora desejada (01 a 12)"
+          ? "Type the desired hour (00 to 23)"
+          : "Type the desired hour (01 to 12)"
         : typingHint === "minute"
-          ? "Digite os minutos desejados (00 a 59)"
+          ? "Type the desired minutes (00 to 59)"
           : "";
 
-  // ── Painel ───────────────────────────────────────────────────
+  // ── Panel ─────────────────────────────────────────────────────
   const panelStyle: ViewStyle = {
     width: "100%",
     maxWidth: 360,
@@ -475,17 +475,17 @@ export function TimePicker({
           gap: 8,
         }}
       >
-        {/* 24/12 toggle: só quando a prop hourFormat não é fornecida */}
+        {/* 24/12 toggle: only when the hourFormat prop is not provided */}
         {hourFormat === undefined && (
           <View style={{ flexDirection: "row", gap: 4 }}>
             {renderToggleButton("12h", !is24h, "12h", () => {
               setIs24hState(false);
               setDialMode("hour");
-            }, "Formato 12 horas")}
+            }, "12-hour format")}
             {renderToggleButton("24h", is24h, "24h", () => {
               setIs24hState(true);
               setDialMode("hour");
-            }, "Formato 24 horas")}
+            }, "24-hour format")}
           </View>
         )}
 
@@ -503,7 +503,7 @@ export function TimePicker({
           {renderTimeField("minute")}
         </View>
 
-        {/* Seletor de período (apenas 12h) */}
+        {/* Period selector (12h only) */}
         {!is24h && (
           <View style={{ flexDirection: "row", gap: 4 }}>
             {renderToggleButton("AM", isAM, "AM", () => setIsAM(true), "AM")}
@@ -511,7 +511,7 @@ export function TimePicker({
           </View>
         )}
 
-        {/* Dica de digitação: altura mínima fixa evita que o painel "pule". */}
+        {/* Typing hint: fixed minimum height keeps the panel from "jumping". */}
         <RNText
           accessibilityLiveRegion="polite"
           style={{
@@ -538,7 +538,7 @@ export function TimePicker({
           paddingBottom: 24,
         }}
       >
-        <Button label="Cancelar" variant="text" onClick={handleCancel} />
+        <Button label="Cancel" variant="text" onClick={handleCancel} />
         <Button
           label="OK"
           variant="filled"
@@ -565,13 +565,13 @@ export function TimePicker({
           alignItems: "center",
           justifyContent: "center",
           padding: 24,
-          backgroundColor: scrim + "52", // 32% de opacidade (id. web)
+          backgroundColor: scrim + "52", // 32% opacity (same as web)
         }}
       >
-        {/* Toque fora do painel fecha (equivalente ao scrim do web). */}
+        {/* Tapping outside the panel closes it (web scrim equivalent). */}
         <Pressable
           onPress={onClose}
-          accessibilityLabel="Fechar seletor de horário"
+          accessibilityLabel="Close time picker"
           style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
         />
         {panel}

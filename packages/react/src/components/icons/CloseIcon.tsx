@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type CloseIconProps = StrokeIconProps;
 
 /**
- * Ícone "CloseIcon" — fechar/limpar — estilo Material 3.
+ * "CloseIcon" — close/clear — Material 3 style.
  *
  * @example <CloseIcon />
  */

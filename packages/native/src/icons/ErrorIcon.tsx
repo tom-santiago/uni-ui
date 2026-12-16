@@ -4,12 +4,12 @@ import type { VariantIconProps } from "./BaseSvg";
 export type ErrorIconProps = VariantIconProps;
 
 /**
- * Ícone "ErrorIcon" — círculo com exclamação.
+ * "ErrorIcon" — circle with exclamation mark.
  *
- * Par filled/outline do M3 em um só componente:
- * `variant="solid"` (padrão) = glifo preenchido; `variant="outline"` =
- * círculo + exclamação a traço (o M3 desenha o outline com shapes próprios,
- * não com stroke do glifo sólido).
+ * The M3 filled/outline pair in a single component:
+ * `variant="solid"` (default) = filled glyph; `variant="outline"` =
+ * stroked circle + exclamation (M3 draws the outline with its own shapes,
+ * not a stroke of the solid glyph).
  *
  * @example <ErrorIcon variant="outline" />
  */

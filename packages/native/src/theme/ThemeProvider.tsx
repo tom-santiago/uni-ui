@@ -15,18 +15,18 @@ import {
 } from "uni-ui-core";
 
 /**
- * Valor aceito por `setTheme`:
- * - um nome de tema embutido (ex: "dark", "light-high-contrast");
- * - um esquema de cores customizado (MaterialColorScheme).
+ * Value accepted by `setTheme`:
+ * - a built-in theme name (e.g. "dark", "light-high-contrast");
+ * - a custom color scheme (MaterialColorScheme).
  */
 export type ThemeValue = ThemeName | MaterialColorScheme;
 
 interface ThemeContextValue {
-  /** Esquema de cores ativo. */
+  /** Active color scheme. */
   theme: MaterialColorScheme;
-  /** Nome do tema ativo ("custom" quando um esquema customizado é usado). */
+  /** Active theme name ("custom" when a custom scheme is used). */
   themeName: string;
-  /** Troca o tema em runtime. */
+  /** Swaps the theme at runtime. */
   setTheme: (value: ThemeValue) => void;
 }
 
@@ -34,8 +34,8 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export interface ThemeProviderProps {
   /**
-   * Tema inicial. Sem valor, segue o esquema do sistema
-   * (light → "light", dark → "dark"), como no web.
+   * Initial theme. Without a value it follows the system scheme
+   * (light → "light", dark → "dark"), like on web.
    */
   theme?: ThemeValue;
   children: ReactNode;
@@ -57,7 +57,7 @@ function systemThemeName(scheme: ColorSchemeName | null): ThemeName {
 
 export function ThemeProvider({ theme, children }: ThemeProviderProps) {
   const systemScheme = useColorScheme();
-  // Tema "seguir sistema" até o app (ou o usuário via setTheme) escolher um.
+  // "Follow system" theme until the app (or the user via setTheme) picks one.
   const [manual, setManual] = useState<ThemeValue | null>(
     theme ?? null,
   );
@@ -92,16 +92,16 @@ export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
 
   if (!context) {
-    throw new Error("useTheme deve ser utilizado dentro de um ThemeProvider.");
+    throw new Error("useTheme must be used within a ThemeProvider.");
   }
 
   return context;
 }
 
 /**
- * Variante tolerante: retorna `null` fora de um ThemeProvider.
- * Usada por componentes neutros (ex.: View sem `color`), que funcionam
- * sem tema e só-leem as cores quando disponíveis.
+ * Tolerant variant: returns `null` outside a ThemeProvider.
+ * Used by theme-neutral components (e.g. View without `color`), which
+ * work without a theme and only read colors when available.
  * @internal
  */
 export function useThemeOptional(): ThemeContextValue | null {

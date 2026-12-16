@@ -37,50 +37,50 @@ export interface DatePickerAppearance {
 export interface DatePickerProps {
   /** Data selecionada (controlada). */
   value?: Date | string;
-  /** Chamado ao confirmar a seleção (botão OK). */
+  /** Called when the selection is confirmed (OK button). */
   onChange?: (date: Date) => void;
-  /** Controla a abertura do seletor. */
+  /** Controls the picker open state. */
   open?: boolean;
-  /** Chamado ao fechar o seletor (sem confirmar). */
+  /** Called when the picker closes (without confirming). */
   onClose?: () => void;
-  /** Rótulo acessível do seletor. */
+  /** Accessible label for the picker. */
   label?: string;
-  /** Desabilita o seletor. */
+  /** Disables the picker. */
   disabled?: boolean;
-  /** Data mínima selecionável. */
+  /** Minimum selectable date. */
   min?: Date | string;
-  /** Data máxima selecionável. */
+  /** Maximum selectable date. */
   max?: Date | string;
-  /** Aparência do componente (tamanho, cor e variante). */
+  /** Appearance of the component (size, color, variant). */
   appearance?: DatePickerAppearance;
-  /** Classes CSS adicionais. */
+  /** Additional CSS classes. */
   className?: string;
-  /** Aparência do texto (cor, peso e tamanho). */
+  /** Text appearance (color, weight and size). */
   text?: TextAppearanceProps;
-  /** Borda personalizada. */
+  /** Custom border. */
   border?: BorderAppearanceProps;
-  /** Sombra do painel. */
+  /** Panel shadow. */
   shadow?: ShadowProps | string;
-  /** Dimensões do painel (altura e largura). */
+  /** Panel dimensions (height and width). */
   dimension?: DimensionProps;
 }
 
 const MONTHS = [
-  "Janeiro",
-  "Fevereiro",
-  "Março",
-  "Abril",
-  "Maio",
-  "Junho",
-  "Julho",
-  "Agosto",
-  "Setembro",
-  "Outubro",
-  "Novembro",
-  "Dezembro",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
-const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function parseDate(value?: Date | string): Date | null {
   if (!value) return null;
@@ -177,7 +177,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const [viewDate, setViewDate] = useState<Date>(() => new Date());
   const [selected, setSelected] = useState<Date | null>(null);
   const [view, setView] = useState<"calendar" | "months" | "years">("calendar");
-  // Offset em páginas de 12 anos a partir da visão de calendário.
+  // Offset in 12-year pages from the calendar view.
   const [yearPageOffset, setYearPageOffset] = useState(0);
 
   const panelRef = useRef<HTMLDivElement>(null);
@@ -186,7 +186,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const minDate = useMemo(() => parseDate(min), [min]);
   const maxDate = useMemo(() => parseDate(max), [max]);
 
-  // Sincroniza estado interno quando o seletor abre
+  // Syncs internal state when the picker opens
   useEffect(() => {
     if (open) {
       const initial = parseDate(value) ?? new Date();
@@ -198,11 +198,11 @@ const DatePicker: React.FC<DatePickerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  // Trava scroll do body quando modal
+  // Locks body scroll when modal
   useEffect(() => {
     if (open && variant === "modal") {
-      // Usa scroll lock com contador de referência para suportar múltiplos
-      // modais simultâneos sem deixar o body travado ao fechar.
+      // Uses ref-counted scroll lock so multiple simultaneous modals
+      // do not leave the body stuck when one closes.
       lockScroll();
       return () => {
         releaseScrollLock();
@@ -211,7 +211,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     return undefined;
   }, [open, variant]);
 
-  // Foco inicial + trap de foco + Esc (modal)
+  // Initial focus + focus trap + Esc (modal)
   useEffect(() => {
     if (!open || variant !== "modal") return;
 
@@ -270,14 +270,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const today = useMemo(() => new Date(), []);
 
   const yearRange = useMemo(() => {
-    // Página centrada no ano da visão de calendário, paginável em blocos de 12.
+    // Page centered on the calendar view year, paginated in blocks of 12.
     const current = viewDate.getFullYear() + yearPageOffset;
     const start = current - (current % 12);
     return {
       start,
       end: start + 11,
       canPrev: start > 0,
-      // Permite navegar até ~90 anos no futuro.
+      // Allows navigating up to ~90 years into the future.
       canNext: start + 12 < today.getFullYear() + 90,
     };
   }, [viewDate, yearPageOffset, today]);
@@ -330,9 +330,9 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
   const selectMonth = useCallback(
     (month: number) => {
-      // Mantém o ano em navegação fixado: o mês escolhido aplica-se ao ano
-      // que o usuário está visitando (viewDate), não ao ano da seleção
-      // anterior (que pode ser de outro ano).
+      // Keeps the navigation year pinned: the chosen month applies to the
+      // year the user is visiting (viewDate), not to the selection year
+      // (which may be from another year).
       setViewDate((prev) => new Date(prev.getFullYear(), month, 1));
       setView("calendar");
     },
@@ -397,7 +397,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 setYearPageOffset(0);
                 setView("years");
               }}
-              aria-label={`Escolher ano, ${viewDate.getFullYear()}`}
+              aria-label={`Choose year, ${viewDate.getFullYear()}`}
             >
               {viewDate.getFullYear()}
               <ArrowDropDownIcon size={18} />
@@ -408,7 +408,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 className={styles["uni-datepicker-nav"]}
                 onClick={goPrevMonth}
                 disabled={isPrevMonthDisabled}
-                aria-label="Mês anterior"
+                aria-label="Previous month"
               >
                 <ChevronLeftIcon size={18} />
               </button>
@@ -416,7 +416,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 type="button"
                 className={styles["uni-datepicker-month"]}
                 onClick={() => setView("months")}
-                aria-label={`Escolher mês, ${MONTHS[viewDate.getMonth()]}`}
+                aria-label={`Choose month, ${MONTHS[viewDate.getMonth()]}`}
               >
                 {MONTHS[viewDate.getMonth()]}
                 <ArrowDropDownIcon size={18} />
@@ -426,7 +426,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 className={styles["uni-datepicker-nav"]}
                 onClick={goNextMonth}
                 disabled={isNextMonthDisabled}
-                aria-label="Próximo mês"
+                aria-label="Next month"
               >
                 <ChevronRightIcon size={18} />
               </button>
@@ -445,7 +445,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
             id={gridId}
             className={styles["uni-datepicker-grid"]}
             role="grid"
-            aria-label={label ?? "Calendário"}
+            aria-label={label ?? "Calendar"}
           >
             {grid.map((cell) => {
               const isSelected =
@@ -453,7 +453,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
               const isToday = isSameDay(cell.date, today);
               const dayDisabled = isDayDisabled(cell.date);
               const weekday = cell.date.getDay();
-              const isWeekend = weekday === 0 || weekday === 6; // domingo ou sábado
+              const isWeekend = weekday === 0 || weekday === 6; // Sunday or Saturday
 
               const dayClasses = [
                 styles["uni-datepicker-day"],
@@ -487,14 +487,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
         <>
           <div className={styles["uni-datepicker-toolbar"]}>
             <div className={styles["uni-datepicker-month-nav"]}>
-              {/* Faixas crescem da esquerda para a direita: chevron_left vai
-                  para a faixa mais antiga. */}
+              {/* Ranges grow left to right: chevron_left goes to the
+                  oldest range. */}
               <button
                 type="button"
                 className={styles["uni-datepicker-nav"]}
                 onClick={goPrevYears}
                 disabled={!yearRange.canPrev}
-                aria-label="Faixa de anos anterior"
+                aria-label="Previous year range"
               >
                 <ChevronLeftIcon size={18} />
               </button>
@@ -508,7 +508,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 className={styles["uni-datepicker-nav"]}
                 onClick={goNextYears}
                 disabled={!yearRange.canNext}
-                aria-label="Próxima faixa de anos"
+                aria-label="Next range of years"
               >
                 <ChevronRightIcon size={18} />
               </button>

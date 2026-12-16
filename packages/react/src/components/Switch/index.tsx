@@ -12,25 +12,26 @@ import type { DimensionProps } from "uni-ui-core";
 import { resolveDimensionStyle } from "../../utils/dimension";
 
 /**
- * Switch — seguindo o Material 3 (M3) do Google.
+ * Switch - following Google's Material 3 (M3).
  *
- * Estados visuais:
- * - off: track com borda, handle pequeno à esquerda
- * - on: track preenchida, handle maior à direita
- * - disabled: opacidade reduzida em qualquer estado
+ * Visual states:
+ * - off: bordered track, small handle on the left
+ * - on: filled track, larger handle on the right
+ * - disabled: reduced opacity in any state
  *
- * Acessibilidade:
- * - Usa <input type="checkbox"> nativo (oculto) para suporte a teclado e leitores de tela.
- * - role="switch" via aria-checked no input.
+ * Accessibility:
+ * - Uses a native <input type="checkbox"> (hidden) for keyboard and
+ *   screen reader support.
+ * - role="switch" via aria-checked on the input.
  *
- * Estilização (mesma estrutura do Button):
+ * Styling (same structure as Button):
  * - Props: appearance, text, border, shadow, dimension.
- * - Usa tokens diretos do tema (--md-sys-color-*) e classes CSS Modules.
+ * - Uses theme tokens directly (--md-sys-color-*) and CSS Modules classes.
  */
 export interface SwitchAppearanceProps {
-  /** Escala do track e do handle. Padrão: "medium". */
+  /** Track and handle scale. Default: "medium". */
   size?: SizesNamesTypes;
-  /** Cor de destaque (padrão: "primary"). */
+  /** Accent color (default: "primary"). */
   background?: AccentColorNamesTypes;
 }
 
@@ -38,25 +39,25 @@ export interface SwitchProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "type" | "size" | "color" | "onChange" | "value"
 > {
-  /** Texto exibido ao lado do switch. */
+  /** Text shown next to the switch. */
   label?: string;
-  /** Estado ligado/desligado. */
+  /** On/off state. */
   checked?: boolean;
-  /** Chamado com o novo valor (boolean) ao alternar. */
+  /** Called with the new value (boolean) when toggled. */
   onChange?: (checked: boolean) => void;
-  /** Classe CSS extra aplicada ao wrapper. */
+  /** Extra CSS class applied to the wrapper. */
   className?: string;
-  /** Aparência do track (tamanho e cor de destaque). */
+  /** Track appearance (size and accent color). */
   appearance?: SwitchAppearanceProps;
-  /** Estilo do texto (label). */
+  /** Text style (label). */
   text?: TextAppearanceProps;
-  /** Estilo da borda do track. */
+  /** Track border style. */
   border?: BorderAppearanceProps;
-  /** Sombra do track. */
+  /** Track shadow. */
   shadow?: ShadowProps | string;
-  /** Dimensões customizadas do track. */
+  /** Custom track dimensions. */
   dimension?: DimensionProps;
-  /** Espaço entre o switch e o label (px). Padrão: 12. */
+  /** Space between the switch and the label (px). Default: 12. */
   gap?: number;
 }
 

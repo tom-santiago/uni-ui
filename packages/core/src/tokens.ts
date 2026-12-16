@@ -1,20 +1,20 @@
 import type { PaddingSizeNamesTypes } from "./types/padding";
 
 /**
- * Tokens de design em TypeScript puro (sem DOM, sem CSS).
+ * Design tokens as plain TypeScript (no DOM, no CSS).
  *
- * Estes valores espelham exatamente o que existe em `src/styles/css/`
- * (padding, elevation, shapeRadius, motion, typography), mas em um formato
- * consumível por QUALQUER plataforma — web, React Native ou Node.
+ * These values mirror exactly what lives in `src/styles/css/`
+ * (padding, elevation, shapeRadius, motion, typography), but in a format
+ * consumable by ANY platform — web, React Native or Node.
  *
- * - Nas cores, quem já cumpre esse papel é `theme.ts` (esquemas hex) —
- *   aqui ficam apenas os tokens NÃO-cor.
- * - O `ThemeProvider` continua sendo web-only (escreve CSS vars no DOM);
- *   em RN, consuma `themes["light"]` / `tokens` diretamente.
+ * - For colors, that role is already covered by `theme.ts` (hex schemes) —
+ *   this file only holds NON-color tokens.
+ * - `ThemeProvider` remains web-only (writes CSS vars to the DOM);
+ *   in RN, consume `themes["light"]` / `tokens` directly.
  */
 
 // ── Padding ────────────────────────────────────────────────────
-// Espelha `css/padding.css` (--<size>-padding-y/x).
+// Mirrors `css/padding.css` (--<size>-padding-y/x).
 
 export interface PaddingToken {
   x: number;
@@ -30,16 +30,16 @@ export const PADDING_TOKENS: Record<PaddingSizeNamesTypes, PaddingToken> = {
 };
 
 /**
- * Retorna o padding como `[y, x]` (ordem de `StyleSheet` do RN /
- * shorthand de padding), pronto para uso direto.
+ * Returns padding as `[y, x]` (RN `StyleSheet` order / padding shorthand),
+ * ready for direct use.
  */
 export function getPadding(size: PaddingSizeNamesTypes): [number, number] {
   const token = PADDING_TOKENS[size];
   return [token.y, token.x];
 }
 
-// ── Shape (raio de borda) ──────────────────────────────────────
-// Espelha `css/shapeRadius.css`.
+// ── Shape (corner radius) ──────────────────────────────────────
+// Mirrors `css/shapeRadius.css`.
 
 export type ShapeNamesTypes =
   | "none"
@@ -58,16 +58,16 @@ export const SHAPE_RADII: Record<ShapeNamesTypes, number> = {
   extra_large: 28,
 };
 
-/** Borda totalmente arredondada (pílula/círculo). */
+/** Fully rounded border (pill/circle). */
 export const SHAPE_FULL_RADIUS = 9999;
 
-// ── Elevação ───────────────────────────────────────────────────
-// Espelha `css/elevation.css` (Material 3 elevation levels 0–5).
+// ── Elevation ──────────────────────────────────────────────────
+// Mirrors `css/elevation.css` (Material 3 elevation levels 0–5).
 //
-// Cada nível tem duas sombras: "key" (opacidade 30%) e "ambient" (15%).
-// - Web: use `getElevationShadow(level)` (mesma string do CSS).
-// - Android: `elevation` nativa.
-// - iOS/RN: uma única sombra por view — use `getNativeShadowStyle(level)`.
+// Each level has two shadows: "key" (30% opacity) and "ambient" (15%).
+// - Web: use `getElevationShadow(level)` (same string as the CSS).
+// - Android: native `elevation`.
+// - iOS/RN: a single shadow per view — use `getNativeShadowStyle(level)`.
 
 export type ElevationLevel = 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -76,7 +76,7 @@ interface M3ElevationShadow {
   y: number;
   blur: number;
   spread: number;
-  opacity: number; // 0.30 (key) ou 0.15 (ambient)
+  opacity: number; // 0.30 (key) or 0.15 (ambient)
 }
 
 interface M3ElevationLevel {
@@ -115,9 +115,9 @@ export const ELEVATION_LEVELS: Record<ElevationLevel, M3ElevationLevel> = {
 };
 
 /**
- * `box-shadow` de cada nível, idêntico ao de `css/elevation.css`
- * (usa `--md-sys-color-shadow` já resolvido pelo tema).
- * `0` retorna `"none"`.
+ * `box-shadow` for each level, identical to `css/elevation.css`
+ * (uses `--md-sys-color-shadow` already resolved by the theme).
+ * `0` returns `"none"`.
  */
 export function getElevationShadow(level: ElevationLevel): string {
   const entry = ELEVATION_LEVELS[level];
@@ -133,18 +133,18 @@ export function getElevationShadow(level: ElevationLevel): string {
 }
 
 /**
- * Estilo de sombra único para plataformas que só suportam UMA sombra
- * (iOS / React Native). Usa a sombra "ambient" como aproximação suave.
+ * Single-shadow style for platforms that only support ONE shadow
+ * (iOS / React Native). Uses the "ambient" shadow as a soft approximation.
  *
- * Obs.: RN não tem `spread`; o `shadowRadius` aqui é uma aproximação
- * `(blur + spread) / 2`, suficiente para o visual M3.
+ * Note: RN has no `spread`; `shadowRadius` here is approximated as
+ * `(blur + spread) / 2`, good enough for the M3 look.
  */
 export interface NativeShadowStyle {
   shadowColor: string;
   shadowOpacity: number;
   shadowOffset: { width: number; height: number };
   shadowRadius: number;
-  elevation: number; // Android
+  elevation: number; // Android only
 }
 
 export function getNativeShadowStyle(
@@ -167,7 +167,7 @@ export function getNativeShadowStyle(
 }
 
 // ── Motion ─────────────────────────────────────────────────────
-// Espelha `css/motion.css`.
+// Mirrors `css/motion.css`.
 
 export const MOTION_DURATIONS = {
   50: 50,
@@ -190,7 +190,7 @@ export const MOTION_DURATIONS = {
 
 export type MotionDurationName = keyof typeof MOTION_DURATIONS;
 
-/** Curve como `[x0, y0, x1, y1]` (formato `Bezier` do Animated do RN). */
+/** Curve as `[x0, y0, x1, y1]` (RN Animated `Bezier` format). */
 export type CubicBezier = [number, number, number, number];
 
 export const MOTION_EASINGS = {
@@ -204,15 +204,15 @@ export const MOTION_EASINGS = {
 
 export type MotionEasingName = keyof typeof MOTION_EASINGS;
 
-/** Converte uma curve para string CSS (`cubic-bezier(...)`). Web only. */
+/** Converts a curve to a CSS string (`cubic-bezier(...)`). Web only. */
 export function cubicBezierCss(easing: CubicBezier): string {
   return `cubic-bezier(${easing.join(", ")})`;
 }
 
-// ── Tipografia ─────────────────────────────────────────────────
-// Espelha `css/typography.css` (roles da escala tipográfica M3).
-// Valores em px; `fontFamily` NÃO é incluído — a lib não empacota fontes,
-// cada app aplica a sua (em RN, via `TextStyle.fontFamily`).
+// ── Typography ─────────────────────────────────────────────────
+// Mirrors `css/typography.css` (roles of the M3 type scale).
+// Values in px; `fontFamily` is NOT included — the library does not bundle
+// fonts; each app applies its own (in RN, via `TextStyle.fontFamily`).
 
 export interface TypeStyle {
   fontSize: number;
@@ -242,9 +242,9 @@ export const TYPE_SCALE = {
 export type TypeRole = keyof typeof TYPE_SCALE;
 
 /**
- * Retorna o role tipográfico como objeto pronto para `TextStyle` do RN
- * (com `fontFamily` opcional do app). Web: os mesmos números alimentam
- * as CSS vars — ver `css/typography.css`.
+ * Returns the type role as an object ready for RN `TextStyle`
+ * (with the app's optional `fontFamily`). Web: the same numbers feed the
+ * CSS vars — see `css/typography.css`.
  */
 export function getTypeStyle(
   role: TypeRole,

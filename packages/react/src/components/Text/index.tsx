@@ -4,13 +4,13 @@ import React from "react";
 import styles from "./Text.module.css";
 
 /**
- * Variantes tipográficas (inspirado no Material UI Typography):
- * - h1–h6        — títulos
- * - subtitle1/2  — subtítulos
- * - body1/2      — texto de corpo
- * - caption      — texto auxiliar pequeno
- * - button       — rótulo de botão
- * - overline     — rótulo em caixa alta
+ * Typography variants (inspired by Material UI Typography):
+ * - h1–h6        — headings
+ * - subtitle1/2  — subtitles
+ * - body1/2      — body text
+ * - caption      — small helper text
+ * - button       — button label
+ * - overline     — uppercase label
  */
 export type TextVariant =
   | "h1"
@@ -28,10 +28,10 @@ export type TextVariant =
   | "overline";
 
 /**
- * Cores de texto — remapeiam a variável de cor do tema.
- * - `default`  — texto principal do tema
- * - `muted`    — texto secundário / atenuado
- * - `inherit`  — herda a cor do elemento pai
+ * Text colors — remap the theme color variable.
+ * - `default`  — theme primary text color
+ * - `muted`    — secondary / subdued text
+ * - `inherit`  — inherits the parent element's color
  */
 export type TextColor =
   | "default"
@@ -46,44 +46,44 @@ export type TextColor =
   | "muted"
   | "inherit";
 
-/** Alinhamento do texto. */
+/** Text alignment. */
 export type TextAlign = "left" | "center" | "right" | "justify";
 
 /**
- * Configuração de aparência agrupada do Text.
+ * Grouped Text appearance configuration.
  */
 export interface TextAppearance {
-  /** Variante tipográfica. Padrão: `"body1"`. */
+  /** Typography variant. Default: `"body1"`. */
   variant?: TextVariant;
-  /** Cor do texto. Padrão: `"default"`. */
+  /** Text color. Default: `"default"`. */
   color?: TextColor;
-  /** Alinhamento. Padrão: `"left"`. */
+  /** Alignment. Default: `"left"`. */
   align?: TextAlign;
 }
 
 export interface TextProps {
-  /** Conteúdo do texto. */
+  /** Text content. */
   children?: React.ReactNode;
   /**
-   * Configuração de aparência agrupada (variant, color, align).
+   * Grouped appearance configuration (variant, color, align).
    */
   appearance?: TextAppearance;
   /**
-   * Elemento HTML a renderizar.
-   * Quando ausente, é derivado da variante (ex.: `h1` → `<h1>`, `body1` → `<p>`).
+   * HTML element to render.
+   * When absent, it is derived from the variant (e.g. `h1` -> `<h1>`, `body1` -> `<p>`).
    */
   component?: React.ElementType;
-  /** Evita que o texto quebre em múltiplas linhas (aplica ellipsis). */
+  /** Prevents the text from wrapping to multiple lines (applies ellipsis). */
   noWrap?: boolean;
-  /** Adiciona margem inferior (gutter). */
+  /** Adds bottom margin (gutter). */
   gutterBottom?: boolean;
-  /** Renderiza como elemento de bloco (`display: block`). */
+  /** Renders as a block element (`display: block`). */
   displayBlock?: boolean;
-  /** Classe CSS adicional. */
+  /** Extra CSS class. */
   className?: string;
 }
 
-/** Elemento HTML padrão para cada variante. */
+/** Default HTML element for each variant. */
 const DEFAULT_ELEMENT: Record<TextVariant, React.ElementType> = {
   h1: "h1",
   h2: "h2",
@@ -101,15 +101,15 @@ const DEFAULT_ELEMENT: Record<TextVariant, React.ElementType> = {
 };
 
 /**
- * Text — componente de texto com variantes tipográficas,
- * cores do tema e alinhamento (inspirado no Material UI Typography).
+ * Text — text component with typography variants,
+ * theme colors and alignment (inspired by Material UI Typography).
  *
  * @example
  * ```tsx
- * <Text appearance={{ variant: "h1" }}>Título</Text>
- * <Text appearance={{ variant: "body2", color: "muted" }}>Texto auxiliar</Text>
- * <Text appearance={{ variant: "overline", color: "primary" }}>RÓTULO</Text>
- * <Text component="span" appearance={{ variant: "button" }}>Rótulo de botão</Text>
+ * <Text appearance={{ variant: "h1" }}>Title</Text>
+ * <Text appearance={{ variant: "body2", color: "muted" }}>Helper text</Text>
+ * <Text appearance={{ variant: "overline", color: "primary" }}>LABEL</Text>
+ * <Text component="span" appearance={{ variant: "button" }}>Button label</Text>
  * ```
  */
 export const Text: React.FC<TextProps> = ({

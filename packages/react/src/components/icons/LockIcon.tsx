@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type LockIconProps = StrokeIconProps;
 
 /**
- * Ícone "LockIcon" — cadeado — estilo Material 3.
+ * "LockIcon" — padlock — Material 3 style.
  *
  * @example <LockIcon />
  */

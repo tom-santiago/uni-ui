@@ -1,36 +1,35 @@
 /**
- * Camadas de empilhamento (z-index) da lib — fonte única de verdade.
+ * Library stacking layers (z-index) — single source of truth.
  *
- * Valores escolhidos para que overlays sempre se resolvam na ordem:
- * drawer do Header < modais (Dialogs/TimePicker/DatePicker) <
- * Loading (feedback global) e o indicador de scroll no topo de tudo.
+ * Values chosen so overlays always resolve in the order:
+ * Header drawer < modals (Dialogs/TimePicker/DatePicker) <
+ * Loading (global feedback), with the scroll hint indicator on top.
  *
- * Obs.: os CSS Modules não conseguem importar estes números em tempo
- * de compilação; os valores ficam replicados nos `.module.css`
- * correspondentes (ver comentários `z-index (tokens)` em cada um).
- * Mudou aqui, mudou lá.
+ * Note: CSS Modules cannot import these numbers at build time; the values
+ * are replicated in the corresponding `.module.css` files
+ * (see the `z-index (tokens)` comments in each one).
+ * Change here, change there.
  */
 
-/** Barra sticky do Header (fica acima do conteúdo da página). */
+/** Header sticky bar (sits above page content). */
 export const Z_HEADER_BAR = 100;
 
-/** Overlay escuro atrás do drawer mobile do Header. */
+/** Dark overlay behind the Header mobile drawer. */
 export const Z_DRAWER_OVERLAY = 200;
 
-/** Drawer mobile do Header (acima do próprio overlay). */
+/** Header mobile drawer (above its own overlay). */
 export const Z_DRAWER = 300;
 
-/** Modais: Dialogs, TimePicker, DatePicker (scrim + caixa). */
+/** Modals: Dialogs, TimePicker, DatePicker (scrim + box). */
 export const Z_MODAL = 1000;
 
 /**
- * Loading em modo overlay: cobre a página inteira, logo acima dos
- * modais (feedback global vence qualquer overlay).
+ * Loading in overlay mode: covers the whole page, just above modals
+ * (global feedback beats any overlay).
  */
 export const Z_LOADING_OVERLAY = 9999;
 
 /**
- * Indicador de hint de scroll: notificação passageira, no topo de
- * todas as camadas.
+ * Scroll hint indicator: transient notification, on top of all layers.
  */
 export const Z_SCROLL_HINT = 9000;

@@ -1,11 +1,11 @@
 /**
- * Validadores de formato puros (port do web
- * `packages/react/src/components/TextField/validate/`) — lógica idêntica,
- * sem dependência de DOM. O validador de data (`isValidDate`) vive em
- * `./date` junto da máscara.
+ * Pure format validators (port of web
+ * `packages/react/src/components/TextField/validate/`) — identical logic,
+ * no DOM dependency. The date validator (`isValidDate`) lives in
+ * `./date` alongside the mask.
  */
 
-/** Valida um e-mail pela regra simples `algo@algo.algo`. */
+/** Validates an email by the simple `something@something.something` rule. */
 export const isValidEmail = (email: string): boolean => {
   const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,14 +13,14 @@ export const isValidEmail = (email: string): boolean => {
 };
 
 /**
- * Valida telefone brasileiro: DDD + 9 dígitos (11 números no total,
- * ignorando máscara).
+ * Validates a Brazilian phone number: area code + 9 digits (11 digits in
+ * total, ignoring the mask).
  */
 export const isValidPhone = (phone: string): boolean => {
-  // Remove tudo que não for número
+  // Strip everything that is not a digit
   const numbers = phone.replace(/\D/g, "");
 
-  // Telefone brasileiro: DDD + 9 dígitos
+  // Brazilian phone: area code + 9 digits
   const regex = /^\d{11}$/;
 
   return regex.test(numbers);

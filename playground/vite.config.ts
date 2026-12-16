@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    // Em dev, consome o código-fonte do core (sem precisar rebuildar o dist).
+// In dev, consume core sources directly (no dist rebuild needed).
     alias: {
       "uni-ui-core": fileURLToPath(
         new URL("../packages/core/src/index.ts", import.meta.url),

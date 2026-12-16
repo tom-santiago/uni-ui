@@ -4,15 +4,15 @@ import React from "react";
 import styles from "./Space.module.css";
 
 /**
- * Valor de espaço aceito pelo componente.
- * - `number`: interpretado como pixels (ex.: `16` → `16px`).
- * - `string`: interpretado como valor flexível (ex.: `"1"`, `"1 1 0"`, `"1fr"`).
+ * Space value accepted by the component.
+ * - `number`: interpreted as pixels (e.g. `16` -> `16px`).
+ * - `string`: interpreted as a flex value (e.g. `"1"`, `"1 1 0"`, `"1fr"`).
  */
 export type SpaceValue = number | string;
 
 /**
- * Cores nomeadas disponíveis para visualizar o espaço ocupado.
- * Também é possível passar qualquer valor CSS de cor (ex.: `"#ff00aa"`).
+ * Named colors available to visualize the occupied space.
+ * Any CSS color value can also be passed (e.g. `"#ff00aa"`).
  */
 export type SpaceColor =
   | "red"
@@ -27,8 +27,8 @@ export type SpaceColor =
   | (string & {});
 
 /**
- * Mapa de cores nomeadas → valor CSS.
- * Usado apenas para visualizar o tamanho do espaçador (background-color).
+ * Named colors -> CSS values.
+ * Used only to visualize the spacer size (background-color).
  */
 const SPACE_COLORS: Record<string, string> = {
   red: "#ef4444",
@@ -43,7 +43,7 @@ const SPACE_COLORS: Record<string, string> = {
 };
 
 /**
- * Dimensões agrupadas do espaçador (altura e largura em pixels).
+ * Grouped spacer dimensions (height and width in pixels).
  */
 export interface SpaceSize {
   height?: number;
@@ -52,19 +52,19 @@ export interface SpaceSize {
 
 export interface SpaceProps {
   /**
-   * Dimensões do espaçador (altura e largura em pixels).
-   * O valor `0` é respeitado (ocupa zero de altura/largura).
+   * Spacer dimensions (height and width in pixels).
+   * The value `0` is respected (occupies zero height/width).
    */
   size?: SpaceSize;
   /**
-   * Cor de fundo para visualizar o tamanho do espaço (opcional).
-   * Aceita cores nomeadas (`"red"`, `"blue"`, `"yellow"`, `"green"`,
-   * `"violet"`, `"orange"`, `"pink"`, `"cyan"`, `"gray"`) ou qualquer
-   * valor CSS de cor (ex.: `"#ff00aa"`). Quando ausente, o espaçador
-   * permanece invisível.
+   * Background color to visualize the space size (optional).
+   * Accepts named colors (`"red"`, `"blue"`, `"yellow"`, `"green"`,
+   * `"violet"`, `"orange"`, `"pink"`, `"cyan"`, `"gray"`) or any
+   * CSS color value (e.g. `"#ff00aa"`). When absent, the spacer stays
+   * invisible.
    */
   color?: SpaceColor;
-  /** Classe CSS adicional aplicada ao espaçador. */
+  /** Additional CSS class applied to the spacer. */
   className?: string;
   flex?: number;
 }
@@ -79,20 +79,20 @@ export const Space: React.FC<SpaceProps> = ({
 
   const style: React.CSSProperties = {};
 
-  // Cor de fundo (opcional): resolve cores nomeadas via mapa,
-  // caso contrário usa o valor CSS informado diretamente.
+  // Background color (optional): named colors resolved via the map,
+  // otherwise the provided CSS value is used directly.
   if (color !== undefined) {
     style.backgroundColor = SPACE_COLORS[color] ?? color;
   }
 
-  // Comparação com `!= null` para que o valor 0 seja respeitado
-  // (ex.: `<Space height={0} />` ocupa zero de altura).
+  // `!= null` comparison so the value 0 is respected
+  // (e.g. `<Space height={0} />` takes zero height).
   if (flex != null) style.flex = flex;
   if (height != null) style.height = `${height}px`;
   if (width != null) style.width = `${width}px`;
 
-  // Com `color` definido, garante visibilidade: cada dimensão não
-  // definida recebe um piso de 4px para o espaçador aparecer.
+  // With `color` defined, guarantees visibility: each undefined dimension
+  // gets a 4px floor so the spacer shows up.
   if (color !== undefined) {
     if (width == null) style.minWidth = "4px";
     if (height == null) style.minHeight = "4px";

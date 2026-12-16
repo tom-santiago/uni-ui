@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type ClockIconProps = StrokeIconProps;
 
 /**
- * Ícone "ClockIcon" — estilo Material 3.
+ * "ClockIcon" — Material 3 style.
  *
  * @example <ClockIcon />
  */

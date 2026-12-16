@@ -1,26 +1,26 @@
 /**
- * Scroll lock com contador de referência.
+ * Scroll lock with a reference counter.
  *
- * O problema que este utilitário resolve: quando dois ou mais modais
- * (ex.: dois `TimePicker` com `variant="modal"`) abrem ao mesmo tempo,
- * cada um salva o valor "original" de `body.style.overflow` e o restaura
- * no cleanup. Como o segundo modal salva o valor já modificado pelo
- * primeiro (`"hidden"`), a ordem de cleanup pode deixar o body com
- * `overflow: hidden` mesmo depois de todos os modais fecharem — o scroll
- * da página para de funcionar até a recarga.
+ * The problem this utility solves: when two or more modals
+ * (e.g. two `TimePicker`s with `variant="modal"`) open at the same time,
+ * each one saves the "original" `body.style.overflow` value and restores it
+ * in the cleanup. Since the second modal saves the value already modified by
+ * the first one (`"hidden"`), the cleanup order can leave the body with
+ * `overflow: hidden` even after all modals close — page scroll stays
+ * broken until reload.
  *
- * A solução é um contador de referência compartilhado: cada modal que
- * abre incrementa o contador e só o primeiro a abrir aplica o lock; cada
- * modal que fecha decrementa e só o último a fechar libera o lock.
- * Assim, qualquer número de modais simultâneos funciona corretamente.
+ * The solution is a shared reference counter: each modal that opens
+ * increments the counter and only the first one applies the lock; each
+ * modal that closes decrements it and only the last one releases the lock.
+ * This way any number of simultaneous modals works correctly.
  */
 
 let lockCount = 0;
 let originalOverflow: string | null = null;
 
 /**
- * Ativa o scroll lock do body. Deve ser chamado em pares com
- * `releaseScrollLock` (ex.: dentro de um `useEffect` e seu cleanup).
+ * Enables the body scroll lock. Must be called in pairs with
+ * `releaseScrollLock` (e.g. inside a `useEffect` and its cleanup).
  */
 export function lockScroll(): void {
   if (lockCount === 0) {
@@ -31,8 +31,8 @@ export function lockScroll(): void {
 }
 
 /**
- * Libera o scroll lock do body. O lock só é removido quando o último
- * modal que o ativou é fechado.
+ * Releases the body scroll lock. The lock is only removed when the last
+ * modal that enabled it closes.
  */
 export function releaseScrollLock(): void {
   if (lockCount === 0) return;

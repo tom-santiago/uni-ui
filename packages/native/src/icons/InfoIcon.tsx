@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type InfoIconProps = StrokeIconProps;
 
 /**
- * Ícone "InfoIcon" — informação — estilo Material 3.
+ * Icon "InfoIcon" — info — Material 3 style.
  *
  * @example <InfoIcon />
  */

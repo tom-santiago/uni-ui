@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type LogoutIconProps = StrokeIconProps;
 
 /**
- * Ícone "LogoutIcon" — sair — estilo Material 3.
+ * Icon "LogoutIcon" — logout — Material 3 style.
  *
  * @example <LogoutIcon />
  */

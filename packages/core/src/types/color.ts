@@ -50,9 +50,9 @@ export type ColorNamesTypes =
   | "surface-container-highest";
 
 /**
- * Subconjunto de cores usado como cor de destaque (accent) por componentes
- * com variantes limitadas (Radio, Switch, Loading). Cada nome aqui tem
- * classe CSS correspondente nos componentes que usam este tipo.
+ * Subset of colors used as accent colors by components with limited
+ * variants (Radio, Switch, Loading). Each name here has a corresponding
+ * CSS class in the components that use this type.
  */
 export type AccentColorNamesTypes =
   | "primary"

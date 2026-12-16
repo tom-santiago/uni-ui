@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type EyeCloseIconProps = StrokeIconProps;
 
 /**
- * Ícone "EyeCloseIcon" — olho fechado/oculto — estilo Material 3.
+ * "EyeCloseIcon" — closed/hidden eye — Material 3 style.
  *
  * @example <EyeCloseIcon />
  */

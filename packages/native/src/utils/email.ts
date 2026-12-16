@@ -1,14 +1,14 @@
 /**
- * Utilidade de e-mail para o TextField (port do web
+ * Email utility for TextField (port of web
  * `packages/react/src/components/TextField/utils/email.ts`).
  *
- * Diferença em relação ao web: recebe `text: string` (o valor cru do
- * input) em vez de `React.ChangeEvent<HTMLInputElement>` — a lógica é a
- * mesma (e-mail não tem máscara: valor direto).
+ * Difference vs web: receives `text: string` (the raw input value) instead
+ * of `React.ChangeEvent<HTMLInputElement>` — the logic is the same (email
+ * has no mask: direct value).
  */
 
 export interface ChangeEmail {
-  /** Texto cru digitado no input. */
+  /** Raw text typed in the input. */
   text: string;
   setValue: (next: string) => void;
 }

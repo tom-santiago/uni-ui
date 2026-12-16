@@ -41,67 +41,67 @@ export interface DatePickerAppearance {
 }
 
 export interface DatePickerProps {
-  /** Data selecionada (controlada). */
+  /** Selected date (controlled). */
   value?: Date | string;
-  /** Chamado ao confirmar a seleção (botão OK). */
+  /** Called when the selection is confirmed (OK button). */
   onChange?: (date: Date) => void;
-  /** Controla a abertura do seletor. */
+  /** Controls the picker's open state. */
   open?: boolean;
-  /** Chamado ao fechar o seletor (sem confirmar). */
+  /** Called when the picker closes (without confirming). */
   onClose?: () => void;
-  /** Rótulo acessível do seletor. */
+  /** Accessible label for the picker. */
   label?: string;
-  /** Desabilita o seletor. */
+  /** Disables the picker. */
   disabled?: boolean;
-  /** Data mínima selecionável. */
+  /** Minimum selectable date. */
   min?: Date | string;
-  /** Data máxima selecionável. */
+  /** Maximum selectable date. */
   max?: Date | string;
   /**
-   * Aparência do componente. Em RN `size` e `background` são aceitos para
-   * paridade com o web, mas não têm efeito visual (o painel usa sempre os
-   * tokens M3 do tema, como no CSS web).
+   * Component appearance. In RN `size` and `background` are accepted for
+   * parity with web, but have no visual effect (the panel always uses the
+   * theme's M3 tokens, like the web CSS).
    */
   appearance?: DatePickerAppearance;
-  /** Aparência do texto (cor, peso e tamanho). */
+  /** Text appearance (color, weight and size). */
   text?: TextAppearanceProps;
-  /** Borda personalizada do painel. */
+  /** Custom panel border. */
   border?: BorderAppearanceProps;
   /**
-   * Sombra do painel. Em RN: `"none"`/`{ theme: "none" }` remove a sombra;
-   * `"sm" | "md" | "lg"` mapeiam para as elevações 1/2/3; campos manuais
-   * (offset/blur/opacity) viram sombras do iOS + elevação no Android.
-   * Strings CSS arbitrárias (ex.: `"var(--shadow-5)"`) são ignoradas;
-   * `inset` não tem equivalente em RN.
+   * Panel shadow. In RN: `"none"`/`{ theme: "none" }` removes the shadow;
+   * `"sm" | "md" | "lg"` map to elevations 1/2/3; manual fields
+   * (offset/blur/opacity) become iOS shadows + elevation on Android.
+   * Arbitrary CSS strings (e.g. `"var(--shadow-5)"`) are ignored;
+   * `inset` has no RN equivalent.
    */
   shadow?: ShadowProps | string;
-  /** Dimensões do painel (apenas números = px em RN). */
+  /** Panel dimensions (numbers only = px in RN). */
   dimension?: DimensionProps;
-  /** Estilo adicional do painel. */
+  /** Additional panel style. */
   style?: StyleProp<ViewStyle>;
-  // Obs.: `className` do web foi removido — em RN não há classes CSS. O
-  // fechamento por Esc/scrim do web vira `onRequestClose` + toque no scrim.
+  // Note: web's `className` was removed — there are no CSS classes in RN. The
+  // web's Esc/scrim closing becomes `onRequestClose` + scrim tap.
 }
 
-// Nomes em PT-BR fixos (o web também os hardcode — não usa Intl).
+// Fixed English names (web hardcodes them too — no Intl dependency).
 const MONTHS = [
-  "Janeiro",
-  "Fevereiro",
-  "Março",
-  "Abril",
-  "Maio",
-  "Junho",
-  "Julho",
-  "Agosto",
-  "Setembro",
-  "Outubro",
-  "Novembro",
-  "Dezembro",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
-const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-// Fallbacks M3 (esquema "light") para uso fora de um ThemeProvider.
+// M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
   primary: "#65558F",
   onPrimary: "#FFFFFF",
@@ -143,10 +143,10 @@ function isAfterDay(a: Date, b: Date): boolean {
 }
 
 /**
- * Formata `DD/MM/YYYY` como o `toLocaleDateString("pt-BR")` do web — o
- * Hermes/RN não garante Intl completo, então o mapeamento é fixo.
+ * Formats as `DD/MM/YYYY` — Hermes/RN does not guarantee full Intl,
+ * so the mapping is fixed.
  */
-function formatDatePtBr(date: Date): string {
+function formatDate(date: Date): string {
   const day = String(date.getDate()).padStart(2, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
   return `${day}/${month}/${date.getFullYear()}`;
@@ -159,7 +159,7 @@ interface DayCell {
 
 function buildMonthGrid(year: number, month: number): DayCell[] {
   const firstOfMonth = new Date(year, month, 1);
-  const startOffset = firstOfMonth.getDay(); // 0 = domingo
+  const startOffset = firstOfMonth.getDay(); // 0 = Sunday
   const cells: DayCell[] = [];
 
   for (let i = 0; i < 42; i++) {
@@ -173,7 +173,7 @@ function buildMonthGrid(year: number, month: number): DayCell[] {
   return cells;
 }
 
-/** Sombra do painel: mapeia a prop `shadow` para ViewStyle nativo. */
+/** Panel shadow: maps the `shadow` prop to a native ViewStyle. */
 function resolvePanelShadow(
   shadow: ShadowProps | string | undefined | null,
   level: ElevationLevel,
@@ -188,7 +188,7 @@ function resolvePanelShadow(
 
   if (named === "none" || themeName === "none") return {};
 
-  // Nomes do web ("sm" | "md" | "lg") → elevações M3 equivalentes.
+  // Web names ("sm" | "md" | "lg") → equivalent M3 elevations.
   const ELEVATION_BY_NAME: Record<string, ElevationLevel> = {
     sm: 1,
     md: 2,
@@ -200,21 +200,21 @@ function resolvePanelShadow(
   if (byName !== undefined) return getNativeShadowStyle(byName, shadowColor);
 
   if (typeof shadow === "string") {
-    // Strings CSS (var(...), números) não se aplicam em RN.
+    // CSS strings (var(...), numbers) do not apply in RN.
     return getNativeShadowStyle(level, shadowColor);
   }
   if (themeName !== undefined) {
     return getNativeShadowStyle(level, shadowColor);
   }
 
-  // Campos manuais: sombras iOS + elevação para o Android.
+  // Manual fields: iOS shadows + elevation for Android.
   const base = getNativeShadowStyle(level, shadowColor);
   return {
     ...base,
     shadowColor,
     shadowOpacity: shadow.opacity ?? 0.16,
     shadowRadius: (shadow.blur ?? 8) / 2,
-    // `inset` não tem equivalente em RN.
+    // `inset` has no RN equivalent.
     shadowOffset: {
       width: shadow.position?.horizontal ?? 0,
       height: shadow.position?.vertical ?? 0,
@@ -222,7 +222,7 @@ function resolvePanelShadow(
   };
 }
 
-/** Cor de texto conforme `TextAppearanceProps.color` (paridade com o web). */
+/** Text color from `TextAppearanceProps.color` (parity with web). */
 function resolveTextColor(
   theme: object,
   color: TextAppearanceProps["color"],
@@ -254,7 +254,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const { variant = "modal" } = appearance ?? {};
   const theme = useThemeOptional() ?? {};
 
-  // `DimensionProps` numérico vira largura/máx. largura do painel.
+  // Numeric `DimensionProps` becomes the panel's width/max width.
   const panelDimension: ViewStyle = useMemo(() => {
     const px = (v: number | string | undefined): number | undefined =>
       typeof v === "number" ? v : undefined;
@@ -300,13 +300,13 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const [viewDate, setViewDate] = useState<Date>(() => new Date());
   const [selected, setSelected] = useState<Date | null>(null);
   const [view, setView] = useState<"calendar" | "months" | "years">("calendar");
-  // Offset em páginas de 12 anos a partir da visão de calendário.
+  // Offset in 12-year pages relative to the calendar view.
   const [yearPageOffset, setYearPageOffset] = useState(0);
 
   const minDate = useMemo(() => parseDate(min), [min]);
   const maxDate = useMemo(() => parseDate(max), [max]);
 
-  // Sincroniza o estado interno quando o seletor abre.
+  // Syncs internal state when the picker opens.
   useEffect(() => {
     if (open) {
       const initial = parseDate(value) ?? new Date();
@@ -326,14 +326,14 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const today = useMemo(() => new Date(), []);
 
   const yearRange = useMemo(() => {
-    // Página centrada no ano da visão de calendário, paginável em blocos de 12.
+    // Page centered on the calendar view's year, paginable in blocks of 12.
     const current = viewDate.getFullYear() + yearPageOffset;
     const start = current - (current % 12);
     return {
       start,
       end: start + 11,
       canPrev: start > 0,
-      // Permite navegar até ~90 anos no futuro.
+      // Allows navigating up to ~90 years into the future.
       canNext: start + 12 < today.getFullYear() + 90,
     };
   }, [viewDate, yearPageOffset, today]);
@@ -385,8 +385,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
   }, []);
 
   const selectMonth = useCallback((month: number) => {
-    // Mantém o ano em navegação fixado: o mês escolhido aplica-se ao ano
-    // que o usuário está visitando (viewDate).
+    // Keeps the navigation year fixed: the chosen month applies to the
+    // year the user is visiting (viewDate).
     setViewDate((prev) => new Date(prev.getFullYear(), month, 1));
     setView("calendar");
   }, []);
@@ -419,13 +419,13 @@ const DatePicker: React.FC<DatePickerProps> = ({
       >
         <CalendarIcon size={16} color={colors.onSurfaceVariant} />
         <RNText style={{ fontSize: 15, color: colors.onSurfaceVariant }}>
-          {parsed ? formatDatePtBr(parsed) : "Selecione uma data"}
+          {parsed ? formatDate(parsed) : "Select a date"}
         </RNText>
       </View>
     );
   }
 
-  // ── Toolbar do calendário (ano + navegação de mês) ────────────
+  // ── Calendar toolbar (year + month navigation) ────────────────
   const calendarToolbar = (
     <View
       style={{
@@ -444,7 +444,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           setView("years");
         }}
         accessibilityRole="button"
-        accessibilityLabel={`Escolher ano, ${viewDate.getFullYear()}`}
+        accessibilityLabel={`Choose year, ${viewDate.getFullYear()}`}
         hitSlop={4}
         style={{
           flexDirection: "row",
@@ -464,7 +464,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           onPress={goPrevMonth}
           disabled={isPrevMonthDisabled}
           accessibilityRole="button"
-          accessibilityLabel="Mês anterior"
+          accessibilityLabel="Previous month"
           accessibilityState={{ disabled: isPrevMonthDisabled }}
           hitSlop={4}
           style={{
@@ -481,7 +481,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
         <Pressable
           onPress={() => setView("months")}
           accessibilityRole="button"
-          accessibilityLabel={`Escolher mês, ${MONTHS[viewDate.getMonth()]}`}
+          accessibilityLabel={`Choose month, ${MONTHS[viewDate.getMonth()]}`}
           hitSlop={4}
           style={{
             flexDirection: "row",
@@ -500,7 +500,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           onPress={goNextMonth}
           disabled={isNextMonthDisabled}
           accessibilityRole="button"
-          accessibilityLabel="Próximo mês"
+          accessibilityLabel="Next month"
           accessibilityState={{ disabled: isNextMonthDisabled }}
           hitSlop={4}
           style={{
@@ -518,7 +518,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     </View>
   );
 
-  // ── Conteúdo conforme a visão atual ───────────────────────────
+  // ── Content per current view ──────────────────────────────────
   let content: React.ReactNode;
   if (view === "calendar") {
     content = (
@@ -545,7 +545,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
         </View>
         <View
           accessibilityRole="grid"
-          accessibilityLabel={label ?? "Calendário"}
+          accessibilityLabel={label ?? "Calendar"}
           style={{ paddingHorizontal: 16, paddingVertical: 8 }}
         >
           {Array.from({ length: 6 }, (_, row) => (
@@ -558,7 +558,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                 const weekday = cell.date.getDay();
                 const isWeekend = weekday === 0 || weekday === 6;
 
-                // Precedência (id. web): selected > today > fim de semana.
+                // Precedence (same as web): selected > today > weekend.
                 let cellBg = "transparent";
                 let cellColor = textColor;
                 let cellWeight: "400" | "500" = "400";
@@ -588,7 +588,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                       selected: isSelected,
                       disabled: dayDisabled,
                     }}
-                    accessibilityLabel={formatDatePtBr(cell.date)}
+                    accessibilityLabel={formatDate(cell.date)}
                     style={{
                       flex: 1,
                       aspectRatio: 1,
@@ -639,13 +639,12 @@ const DatePicker: React.FC<DatePickerProps> = ({
             paddingTop: 20,
           }}
         >
-          {/* Faixas crescem da esquerda para a direita: chevron_left vai
-              para a faixa mais antiga. */}
+          {/* Stripes grow left to right: chevron_left moves to the older stripe. */}
           <Pressable
             onPress={goPrevYears}
             disabled={!yearRange.canPrev}
             accessibilityRole="button"
-            accessibilityLabel="Faixa de anos anterior"
+            accessibilityLabel="Previous year range"
             accessibilityState={{ disabled: !yearRange.canPrev }}
             hitSlop={4}
             style={{
@@ -672,7 +671,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
             onPress={goNextYears}
             disabled={!yearRange.canNext}
             accessibilityRole="button"
-            accessibilityLabel="Próxima faixa de anos"
+            accessibilityLabel="Next year range"
             accessibilityState={{ disabled: !yearRange.canNext }}
             hitSlop={4}
             style={{
@@ -689,7 +688,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
         </View>
         <View
           accessibilityRole="listbox"
-          accessibilityLabel="Anos"
+          accessibilityLabel="Years"
           style={{ paddingHorizontal: 16, paddingVertical: 8 }}
         >
           {Array.from({ length: 4 }, (_, row) => (
@@ -745,7 +744,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     content = (
       <View
         accessibilityRole="listbox"
-        accessibilityLabel="Meses"
+        accessibilityLabel="Months"
         style={{ paddingHorizontal: 16, paddingVertical: 8 }}
       >
         {Array.from({ length: 4 }, (_, row) => (
@@ -805,7 +804,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
     );
   }
 
-  // ── Painel (conteúdo + ações) ────────────────────────────────
+  // ── Panel (content + actions) ─────────────────────────────────
   const panelStyle: ViewStyle = {
     width: "100%",
     maxWidth: 360,
@@ -825,10 +824,10 @@ const DatePicker: React.FC<DatePickerProps> = ({
         borderColor:
           resolveThemeColor(
             theme,
-            // "notFocus" do web ≈ tom neutro; em RN usamos outline.
+            // Web "notFocus" ≈ neutral tone; in RN we use outline.
             border.color === "notFocus" ? "outline" : (border.color ?? "primary"),
           ) ?? colors.primary,
-        // RN só suporta solid/dotted/dashed.
+        // RN only supports solid/dotted/dashed.
         borderStyle:
           border.style === "dotted" || border.style === "dashed"
             ? border.style
@@ -844,7 +843,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
             accessibilityViewIsModal: true,
           }
         : {})}
-      accessibilityLabel={label ?? "Seletor de data"}
+      accessibilityLabel={label ?? "Date picker"}
       style={[panelStyle, style]}
     >
       {content}
@@ -859,7 +858,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           paddingBottom: 24,
         }}
       >
-        <Button label="Cancelar" variant="text" onClick={handleCancel} />
+        <Button label="Cancel" variant="text" onClick={handleCancel} />
         <Button
           label="OK"
           variant="filled"
@@ -886,13 +885,13 @@ const DatePicker: React.FC<DatePickerProps> = ({
           alignItems: "center",
           justifyContent: "center",
           padding: 24,
-          backgroundColor: scrim + "52", // 32% de opacidade (id. web)
+          backgroundColor: scrim + "52", // 32% opacity (same as web)
         }}
       >
-        {/* Toque fora do painel fecha (equivalente ao scrim do web). */}
+        {/* Tapping outside the panel closes it (web scrim equivalent). */}
         <Pressable
           onPress={onClose}
-          accessibilityLabel="Fechar seletor de data"
+          accessibilityLabel="Close date picker"
           style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
         />
         {panel}

@@ -1,8 +1,8 @@
-/* Cores por token do tema (padrao Button): --tf-bg/--tf-fg sao injetadas
-   via inline style pelo componente (utils/color.ts → resolveM3ColorPair),
-   funcionando para qualquer token de ColorNamesTypes; sem a prop `color`,
-   vale o padrao do M3 (surface). O container e o texto do campo consomem
-   essas variaveis. */
+/* Theme token colors (Button convention): --tf-bg/--tf-fg are injected
+   via inline style by the component (utils/color.ts -> resolveM3ColorPair),
+   working for any ColorNamesTypes token; without the `color` prop,
+   the M3 default (surface) applies. The container and field text consume
+   these variables. */
 .container {
     --tf-bg: var(--md-sys-color-surface);
     --tf-fg: var(--md-sys-color-on-surface);
@@ -18,19 +18,19 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    /* fluido: ocupa o espaco disponivel ate 300px, sem estourar telas estreitas */
+    /* fluid: occupies the available space up to 300px without overflowing narrow screens */
     width: 100%;
     max-width: 300px;
     font-weight: 600;
 }
 
-/* Placeholder: base no token oficial do M3 para hints (on-surface-variant),
-   atenuado a 70% para nunca ser confundido com valor digitado — vale em
-   todos os temas, inclusive high-contrast onde o token fica idêntico ao
-   conteúdo. */
+/* Placeholder: based on the official M3 hint token (on-surface-variant),
+   dimmed to 70% so it is never confused with a typed value — applies to
+   all themes, including high-contrast where the token equals the
+   content color. */
 .input_field::placeholder {
     color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 70%, transparent);
-    opacity: 1; /* evita a atenuação dupla do user-agent */
+    opacity: 1; /* avoids double dimming by the user agent */
 }
 
 .input_field {
@@ -56,9 +56,9 @@
     cursor: not-allowed;
 }
 
-/* Slots de ícone (M3): os do lado direito podem ser <button>
-   (olhinho de senha, limpar, caret) — reset para não herdarem o
-   estilo nativo de botão. */
+/* Icon slots (M3): the right-side ones may be <button>
+   (password eye, clear, caret) — reset so they do not inherit the
+   native button style. */
 .icon_left,
 .icon_right {
     display: inline-flex;
@@ -72,9 +72,9 @@
     border-radius: 50%;
 }
 
-/* Slot de erro (M3): ícone de erro à direita, não interativo.
-   Mesma cor da borda e do texto de erro (seletores compostos para
-   vencerem a especificidade das regras de ícone por variante). */
+/* Error slot (M3): error icon on the right, non-interactive.
+   Same color as the error border and text (compound selectors to
+   win specificity over the per-variant icon rules). */
 .variant_filled .icon_right.error_icon,
 .variant_outlined .icon_right.error_icon {
     color: var(--md-sys-color-error);
@@ -101,9 +101,9 @@
 
 /* ─────────────────────────────────────────────
    Variant: Filled (Material 3)
-   Fundo preenchido, cantos superiores arredondados,
-   indicador de foco na borda inferior (1px → 2px),
-   label flutuante e ícones à esquerda/direita.
+   Filled background, rounded top corners,
+   focus indicator on the bottom border (1px -> 2px),
+   floating label and left/right icons.
    ───────────────────────────────────────────── */
 
 /* ---------- Variant: Filled (original) ----------- */
@@ -111,8 +111,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    /* Metricas intrinsecas do M3 text field: 16px de padding horizontal
-     e 56px de altura (--tf-height permite ajuste via prop `dimension`) */
+    /* M3 text field intrinsic metrics: 16px horizontal padding
+     and 56px height (--tf-height allows adjustment via the `dimension` prop) */
     padding: 0 16px;
     min-height: var(--tf-height, 56px);
     /* background handled by variant classes */
@@ -132,12 +132,12 @@
     background: var(--md-sys-color-on-primary);
 }
 
-/* Hover (Material 3): linha inferior em destaque e um pouco mais
-   espessa (2px → 3px). O 3º pixel é feito com box-shadow inset para
-   não causar reflow do layout, como já feito na variante outlined. */
+/* Hover (Material 3): bottom line highlighted and slightly thicker
+   (2px -> 3px). The 3rd pixel is done with inset box-shadow to avoid
+   layout reflow, as already done in the outlined variant. */
 .variant_filled .field:hover {
-    /* state layer M3: 8% da cor de conteudo sobre o fundo do container,
-       funcionando tanto no padrao (surface) quanto nas cores da prop `color` */
+    /* M3 state layer: 8% of the content color over the container background,
+       working for both the default (surface) and the `color` prop colors */
     background: color-mix(in srgb, var(--tf-fg) 8%, transparent);
     border-bottom-style: solid;
     border-bottom-width: 2px;
@@ -153,12 +153,12 @@
 
 .variant_filled .input_field {
     flex: 1;
-    /* sem padding vertical proprio: a altura vem do min-height do campo
-     e do --padding-y da escala, evitando soma dupla */
+    /* no own vertical padding: the height comes from the field min-height
+     and the scale's --padding-y, avoiding double counting */
     padding: 0;
     border: none;
     background: transparent;
-    /* texto legivel sobre o fundo colorido (padrao ou prop `color`) */
+    /* readable text over the colored background (default or `color` prop) */
     color: var(--tf-fg);
 }
 
@@ -181,7 +181,7 @@
 .variant_filled .label_floated {
     top: 10px;
     font-size: 12px;
-    /* atenuado sobre o fundo do container (qualquer cor da prop `color`) */
+    /* dimmed over the container background (any `color` prop color) */
     color: color-mix(in srgb, var(--tf-fg) 70%, transparent);
 }
 
@@ -224,8 +224,8 @@
     text-align: right;
 }
 
-/* Desabilitado (M3): fundo on-surface 12%, conteúdo em 38%,
-   sem state layers nem ícones do slot direito. */
+/* Disabled (M3): on-surface 12% background, content at 38%,
+   no state layers and no right-slot icons. */
 .variant_filled:has(input:disabled) {
     --tf-fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
     background: color-mix(
@@ -253,9 +253,9 @@
 
 /* ─────────────────────────────────────────────
    Variant: Outlined (Material 3)
-   Borda completa (1px) com cantos arredondados,
-   fundo transparente, label flutuante com "recorte"
-   na borda superior e foco que engrossa a borda (1px → 2px).
+   Full border (1px) with rounded corners,
+   transparent background, floating label with a "cutout"
+   on the top border and focus that thickens the border (1px -> 2px).
    ───────────────────────────────────────────── */
 .variant_outlined {
     padding: 0;
@@ -263,14 +263,14 @@
 }
 
 .variant_outlined .field {
-    /* Fill do campo: transparente em repouso, leve no hover/foco.
-     Reutilizado pelo label flutuante para criar o "recorte" na borda. */
+    /* Field fill: transparent at rest, subtle on hover/focus.
+     Reused by the floating label to create the "cutout" in the border. */
     position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
-    /* Metricas intrinsecas do M3 text field: 16px de padding horizontal
-     e 56px de altura (--tf-height permite ajuste via prop `dimension`) */
+    /* M3 text field intrinsic metrics: 16px horizontal padding
+     and 56px height (--tf-height allows adjustment via the `dimension` prop) */
     min-height: var(--tf-height, 56px);
     padding: 0 16px;
     background: transparent;
@@ -289,9 +289,9 @@
         box-shadow 0.2s ease;
 }
 
-/* Hover (Material 3): borda em destaque e um pouco mais espessa
-   (2px → 3px). O 3º pixel usa box-shadow inset para não causar
-   reflow do layout, como já feito no foco. */
+/* Hover (Material 3): border highlighted and slightly thicker
+   (2px -> 3px). The 3rd pixel uses inset box-shadow to avoid
+   layout reflow, as already done on focus. */
 .variant_outlined .field:hover {
     border-color: var(--md-sys-color-outline);
     background: color-mix(
@@ -302,8 +302,8 @@
     box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
 }
 
-/* Foco: borda engrossa de 1px → 2px na cor primária.
-   O 2º px é feito com box-shadow inset para não causar reflow. */
+/* Focus: border thickens from 1px -> 2px in the primary color.
+   The 2nd px is done with inset box-shadow to avoid reflow. */
 .variant_outlined .field:focus-within {
     border-color: var(--md-sys-color-primary);
     box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
@@ -313,8 +313,8 @@
 .variant_outlined .input_field {
     flex: 1;
     min-width: 0;
-    /* sem padding vertical proprio: a altura vem do min-height do campo,
-     evitando soma dupla */
+    /* no own vertical padding: the height comes from the field min-height,
+     avoiding double counting */
     padding: 0;
     border: none;
     border-radius: 0;
@@ -395,8 +395,8 @@
     text-align: right;
 }
 
-/* Desabilitado (M3): borda on-surface 12%, conteúdo em 38%,
-   sem state layers nem ícones do slot direito. */
+/* Disabled (M3): on-surface 12% border, content at 38%,
+   no state layers and no right-slot icons. */
 .variant_outlined:has(input:disabled) {
     --tf-fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
 }
@@ -418,14 +418,14 @@
 }
 
 /* ─────────────────────────────────────────────
-   Estado de erro (validação falhou)
-   Borda vermelha, respeitando o layout de cada variante.
-   Tem especificidade maior que hover/focus para prevalecer.
+   Error state (validation failed)
+   Red border, respecting each variant's layout.
+   Has higher specificity than hover/focus so it prevails.
    ───────────────────────────────────────────── */
 .variant_filled.has_error .field {
     border-bottom-color: var(--md-sys-color-error);
 }
-/* M3: conteúdo digitado e label acompanham a cor de erro. */
+/* M3: typed content and label follow the error color. */
 .variant_filled.has_error .input_field,
 .variant_filled.has_error .label {
     color: var(--md-sys-color-error);
@@ -450,16 +450,14 @@
     border-color: var(--md-sys-color-error);
     box-shadow: inset 0 0 0 1px var(--md-sys-color-error);
 }
-/*vaiante filled_tonal*/
-
 /* ─────────────────────────────────────────────
-   Modo seleção (options)
-   O campo vira um dropdown: input somente leitura com
-   seta (ou botão de limpar) e um menu de opções abaixo.
-   Somente aplicado quando a prop `options` é passada.
+   Selection mode (options)
+   The field becomes a dropdown: readonly input with
+   an arrow (or clear button) and an options menu below.
+   Only applied when the `options` prop is passed.
    ───────────────────────────────────────────── */
 .select_menu {
-    /* Altura de um item do menu (mantida em sincronia com .select_option) */
+    /* Height of a menu item (kept in sync with .select_option) */
     --select-option-h: 36px;
     position: absolute;
     top: calc(100% + 4px);
@@ -471,23 +469,23 @@
     list-style: none;
     background: var(--md-sys-color-surface-container);
     border-radius: 4px;
-    /* Altura máxima mostra 3 itens inteiros + metade do 4º (indicador de
-       rolagem): padding-top 8px + 3.5 itens (126px) = 134px. Com mais de
-       3 itens o menu para de crescer e rola internamente. border-box é
-       obrigatório para o max-height incluir o padding vertical. */
+    /* Max height shows 3 whole items + half of the 4th (scroll
+       indicator): padding-top 8px + 3.5 items (126px) = 134px. With more
+       than 3 items the menu stops growing and scrolls internally. border-box
+       is required for max-height to include the vertical padding. */
     box-sizing: border-box;
     max-height: calc(var(--select-option-h) * 3.5 + 8px);
     overflow-y: auto;
 }
 
-/* menuPosition="top": abre para cima do campo */
+/* menuPosition="top": opens above the field */
 .select_menu_top {
     top: auto;
     bottom: calc(100% + 4px);
 }
 
-/* menuPosition="left" / "right": abre lateralmente; o menu usa a
-   largura intrínseca do conteúdo (não estica junto ao campo). */
+/* menuPosition="left" / "right": opens sideways; the menu uses the
+   intrinsic content width (does not stretch with the field). */
 .select_menu_left,
 .select_menu_right {
     top: 0;
@@ -507,8 +505,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    /* Altura fixa: 20px de padding-y + 16px de line-height = 36px
-       (variável --select-option-h do .select_menu depende desse valor) */
+    /* Fixed height: 20px padding-y + 16px line-height = 36px
+       (the --select-option-h variable in .select_menu depends on this value) */
     padding: 10px 16px;
     line-height: 16px;
     color: var(--md-sys-color-on-surface);

@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type MessagesIconProps = StrokeIconProps;
 
 /**
- * Ícone "MessagesIcon" — mensagens — estilo Material 3.
+ * Icon "MessagesIcon" — messages — Material 3 style.
  *
  * @example <MessagesIcon />
  */

@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type MinusIconProps = StrokeIconProps;
 
 /**
- * Ícone "MinusIcon" — estilo Material 3.
+ * Icon "MinusIcon" — Material 3 style.
  *
  * @example <MinusIcon />
  */

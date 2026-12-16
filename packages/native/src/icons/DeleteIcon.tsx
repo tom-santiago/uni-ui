@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type DeleteIconProps = StrokeIconProps;
 
 /**
- * Ícone "DeleteIcon" — lixeira (excluir) — estilo Material 3.
+ * Icon "DeleteIcon" — trash (delete) — Material 3 style.
  *
  * @example <DeleteIcon />
  */

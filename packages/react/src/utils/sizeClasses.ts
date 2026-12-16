@@ -1,12 +1,12 @@
 import type { SizesNamesTypes } from "uni-ui-core";
 
 /**
- * Resolve o tamanho (`SizesNamesTypes`) na classe tipográfica correspondente
- * definida em `styles/css/typography.css`.
+ * Resolves the size (`SizesNamesTypes`) to the matching typography class
+ * defined in `styles/css/typography.css`.
  *
- * - `extra_small` / `small` → `label-small`
- * - `medium`               → `label-medium`
- * - `large` / `extra_large` → `label-large`
+ * - `extra_small` / `small` -> `label-small`
+ * - `medium`               -> `label-medium`
+ * - `large` / `extra_large` -> `label-large`
  */
 export function getTypographyClass(size: SizesNamesTypes): string {
   if (size === "extra_small" || size === "small") return "label-small";
@@ -15,14 +15,14 @@ export function getTypographyClass(size: SizesNamesTypes): string {
 }
 
 /**
- * Resolve o tamanho (`SizesNamesTypes`) na classe de raio de canto
- * correspondente definida em `styles/css/shapeRadius.css`.
+ * Resolves the size (`SizesNamesTypes`) to the matching corner-radius class
+ * defined in `styles/css/shapeRadius.css`.
  *
- * - `extra_small` → `shape-extra-small`
- * - `small`       → `shape-small`
- * - `medium`      → `shape-medium`
- * - `large`       → `shape-large`
- * - `extra_large` → `shape-extra-large`
+ * - `extra_small` -> `shape-extra-small`
+ * - `small`       -> `shape-small`
+ * - `medium`      -> `shape-medium`
+ * - `large`       -> `shape-large`
+ * - `extra_large` -> `shape-extra-large`
  */
 export function getShapeClass(size: SizesNamesTypes): string {
   switch (size) {

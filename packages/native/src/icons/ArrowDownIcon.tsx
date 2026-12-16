@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type ArrowDownIconProps = StrokeIconProps;
 
 /**
- * Ícone "ArrowDownIcon" — seta para baixo (haste + ponta) — estilo Material 3.
+ * Icon "ArrowDownIcon" — down arrow (shaft + head) — Material 3 style.
  *
  * @example <ArrowDownIcon />
  */

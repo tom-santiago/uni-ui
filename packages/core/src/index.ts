@@ -1,4 +1,4 @@
-// ── Tema Material 3 (esquemas de cores) ─────────────────────
+// ── Material 3 theme (color schemes) ────────
 export { themes, defaultMaterialTheme, schemeToCssVars } from "./theme";
 export type {
   ThemeName,
@@ -6,7 +6,7 @@ export type {
   MaterialThemeJson,
 } from "./theme";
 
-// ── Tokens de design (TS puro, web + RN) ─────────────────────
+// ── Design tokens (pure TS, web + RN) ─────────────────────────
 export {
   PADDING_TOKENS,
   getPadding,
@@ -33,7 +33,7 @@ export type {
   TypeRole,
 } from "./tokens";
 
-// ── Tipos compartilhados ─────────────────────────────────────
+// ── Shared types ─────────────────────────────────────
 export type {
   BorderColorNamesTypes,
   BorderStylesNamesTypes,

@@ -1,13 +1,13 @@
 /**
- * Utilidade numérica para o TextField (port do web
+ * Numeric utility for TextField (port of web
  * `packages/react/src/components/TextField/utils/number.ts`).
  *
- * Diferença em relação ao web: recebe `text: string` em vez de
- * `React.ChangeEvent<HTMLInputElement>` — mantém apenas dígitos.
+ * Difference vs web: receives `text: string` instead of
+ * `React.ChangeEvent<HTMLInputElement>` — keeps digits only.
  */
 
 export interface ChangeNumber {
-  /** Texto cru digitado no input. */
+  /** Raw text typed in the input. */
   text: string;
   setValue: (next: string) => void;
 }

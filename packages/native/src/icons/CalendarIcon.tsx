@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type CalendarIconProps = StrokeIconProps;
 
 /**
- * Ícone "CalendarIcon" — estilo Material 3.
+ * Icon "CalendarIcon" — Material 3 style.
  *
  * @example <CalendarIcon />
  */

@@ -21,66 +21,66 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
- * Aparência agrupada do Switch — mesma API/definição do web
- * (definida no arquivo do componente web).
+ * Grouped Switch appearance — same API/definition as web
+ * (defined in the web component file).
  */
 export interface SwitchAppearanceProps {
-  /** Escala do track e do handle. Padrão: "medium". */
+  /** Track and handle scale. Default: "medium". */
   size?: SizesNamesTypes;
-  /** Cor de destaque (padrão: "primary"). */
+  /** Accent color (default: "primary"). */
   background?: AccentColorNamesTypes;
 }
 
 /**
- * Switch — seguindo o Material 3 (M3) do Google (port do componente web).
+ * Switch — following Google's Material 3 (M3) (port of the web component).
  *
- * Geometria espelha o `Switch.module.css`: track 52x32px no padrão com
- * handle 16px (off) / 24px (on) e deslocamento de 20px; variantes de
- * tamanho remapeiam track/handle/translate por escala (tabela abaixo).
+ * Geometry mirrors `Switch.module.css`: 52x32px track in the standard
+ * size with a 16px (off) / 24px (on) handle and 20px travel; size
+ * variants remap track/handle/translate per scale (table below).
  *
- * Semântica M3 (espelha o CSS web):
- * - off: track com borda `outline` e fundo `surfaceVariant`, handle
- *   pequeno na cor `outline` à esquerda
- * - on: track preenchida com a cor de destaque, handle maior (24px) na
- *   cor `onPrimary` (token fixo do CSS web) à direita
- * - disabled: opacidade reduzida em qualquer estado
+ * M3 semantics (mirrors web CSS):
+ * - off: track with `outline` border and `surfaceVariant` background,
+ *   small handle in `outline` color on the left
+ * - on: track filled with the accent color, larger (24px) handle in
+ *   `onPrimary` (fixed token from web CSS) on the right
+ * - disabled: reduced opacity in any state
  *
- * Diferenças em relação ao web:
- * - As props `shadow` e `className` foram removidas (sombras nativas em
- *   RN vêm do tema/elevation; `className` não tem equivalente).
- * - A animação usa `Animated` com `useNativeDriver` (~180ms) para o
- *   deslocamento do handle; o crescimento simultâneo do handle segue o
- *   estado de origem/destino (sem interpolacção de tamanho).
- * - Modos controlado/não controlado via `checked?: boolean`.
+ * Differences vs web:
+ * - The `shadow` and `className` props were removed (native shadows in
+ *   RN come from theme/elevation; `className` has no equivalent).
+ * - The animation uses `Animated` with `useNativeDriver` (~180ms) for
+ *   the handle travel; the simultaneous handle growth follows the
+ *   origin/target state (no size interpolation).
+ * - Controlled/uncontrolled modes via `checked?: boolean`.
  *
- * Acessibilidade:
- * - `Pressable` com `accessibilityRole="switch"` e estado `checked`
+ * Accessibility:
+ * - `Pressable` with `accessibilityRole="switch"` and `checked` state
  *   + `disabled`.
  */
 export interface SwitchProps {
-  /** Texto exibido ao lado do switch. */
+  /** Text shown next to the switch. */
   label?: React.ReactNode;
-  /** Estado ligado/desligado. Quando omitido, controlado internamente. */
+  /** On/off state. When omitted, controlled internally. */
   checked?: boolean;
-  /** Desabilita o Switch. */
+  /** Disables the Switch. */
   disabled?: boolean;
-  /** Chamado com o novo valor (boolean) ao alternar. */
+  /** Called with the new value (boolean) on toggle. */
   onChange?: (checked: boolean) => void;
-  /** Aparência do track (tamanho e cor de destaque). */
+  /** Track appearance (size and accent color). */
   appearance?: SwitchAppearanceProps;
-  /** Estilo do texto (label). */
+  /** Text (label) style. */
   text?: TextAppearanceProps;
-  /** Estilo da borda do track. */
+  /** Track border style. */
   border?: BorderAppearanceProps;
-  /** Dimensões customizadas do contêiner. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Espaço entre o switch e o rótulo (px). Padrão: 12. */
+  /** Space between the switch and the label (px). Default: 12. */
   gap?: number;
-  /** Estilo adicional aplicado ao contêiner. */
+  /** Extra style applied to the container. */
   style?: StyleProp<ViewStyle>;
 }
 
-// ── Geometria por escala (Switch.module.css) ───────────────
+// ── Geometry per scale (Switch.module.css) ────────────────
 interface SwitchSizeTokens {
   trackWidth: number;
   trackHeight: number;
@@ -127,10 +127,10 @@ const SIZE_TOKENS: Record<SizesNamesTypes, SwitchSizeTokens> = {
   },
 };
 
-/** Duração da transição do handle (~0.2s do CSS web). */
+/** Handle transition duration (~0.2s from web CSS). */
 const ANIMATION_DURATION = 180;
 
-/** Variantes de destaque do CSS → token do tema (warning→error etc). */
+/** CSS accent variants → theme token (warning→error etc). */
 const ACCENT_TOKEN: Record<AccentColorNamesTypes, string> = {
   primary: "primary",
   secondary: "secondary",
@@ -141,7 +141,7 @@ const ACCENT_TOKEN: Record<AccentColorNamesTypes, string> = {
   tertiary: "tertiary",
 };
 
-/** Converte dimensões do core para estilos do RN (número = dp; "%" preservado). */
+/** Converts core dimensions to RN styles (number = dp; "%" preserved). */
 function toRNDimension(
   value: number | string | undefined,
 ): number | string | undefined {
@@ -151,13 +151,13 @@ function toRNDimension(
 }
 
 /**
- * Switch — controle ligado/desligado M3 com rótulo e modos
- * controlado/não controlado.
+ * Switch — M3 on/off control with label and controlled/uncontrolled
+ * modes.
  *
  * @example
  * ```tsx
- * <Switch label="Notificações" checked={on} onChange={setOn} />
- * <Switch appearance={{ size: "large", background: "error" }} label="Modo seguro" />
+ * <Switch label="Notifications" checked={on} onChange={setOn} />
+ * <Switch appearance={{ size: "large", background: "error" }} label="Safe mode" />
  * ```
  */
 export const Switch = React.memo(function Switch({
@@ -175,7 +175,7 @@ export const Switch = React.memo(function Switch({
   const themeContext = useThemeOptional();
   const theme = themeContext?.theme as Record<string, string> | undefined;
 
-  // Controle não controlado quando `checked` não é informado.
+  // Uncontrolled mode when `checked` is not provided.
   const [internalChecked, setInternalChecked] = React.useState(false);
   const isControlled = typeof checked === "boolean";
   const isChecked = isControlled ? checked : internalChecked;
@@ -189,7 +189,7 @@ export const Switch = React.memo(function Switch({
     : undefined;
   const accentColor = accent ?? theme?.primary;
 
-  // Cores do track/handle espelhando o Switch.module.css.
+  // Track/handle colors mirroring Switch.module.css.
   const trackOff = theme?.surfaceVariant ?? "transparent";
   const trackBorderWidth = border?.width ?? 2;
   const trackBorderColor = border?.color
@@ -199,7 +199,7 @@ export const Switch = React.memo(function Switch({
   const handleOnColor = theme?.onPrimary;
   const handleOffColor = theme?.outline;
 
-  // Posição do handle: deslocamento entre off (16px) e on (24px).
+  // Handle position: travel between off (16px) and on (24px).
   const translateAnim = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => {
     Animated.timing(translateAnim, {
@@ -215,7 +215,7 @@ export const Switch = React.memo(function Switch({
   });
 
   const handleSize = isChecked ? tokens.handleOn : tokens.handleOff;
-  // Recuo de 4px do CSS (padding do track entre o handle e a borda).
+  // 4px inset from CSS (track padding between the handle and the border).
   const handleLeft = trackBorderWidth + 4;
   const handleTop = (tokens.trackHeight - handleSize) / 2;
 
@@ -230,9 +230,9 @@ export const Switch = React.memo(function Switch({
       {
         flexDirection: "row",
         alignItems: "center",
-        minHeight: 48, // alvo de toque M3 (Switch.module.css)
+        minHeight: 48, // M3 touch target (Switch.module.css)
         paddingHorizontal: 4,
-        // gap={0} é válido — só ignoramos `undefined`.
+        // gap={0} is valid — we only ignore `undefined`.
         gap,
         opacity: disabled ? 0.6 : 1,
       },
@@ -287,9 +287,9 @@ export const Switch = React.memo(function Switch({
         <RNText
           style={{
             fontSize: text?.size ?? 14,
-            // O core usa números de peso (formato CSS); o cast só alinha os tipos.
+            // Core uses weight numbers (CSS format); the cast only aligns the types.
             fontWeight: text?.weight as TextStyle["fontWeight"],
-            // O CSS do web mantém o rótulo em on-surface.
+            // Web CSS keeps the label in on-surface.
             color: theme?.onSurface,
           }}
         >

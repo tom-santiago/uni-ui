@@ -10,53 +10,51 @@ import { resolveM3ColorPair } from "../../utils/color";
 import type { ColorNamesTypes } from "uni-ui-core";
 import { ChevronDownIcon } from "../icons";
 
-/** Um item do accordion. */
+/** An accordion item. */
 export interface AccordionItem {
-  /** Identificador único do item (usado em `expanded`/`onExpand`). */
+  /** Unique item identifier (used in `expanded`/`onExpand`). */
   id: string;
-  /** Título exibido no cabeçalho do item. */
+  /** Title displayed in the item header. */
   title: React.ReactNode;
-  /** Conteúdo exibido quando o item está expandido. */
+  /** Content displayed when the item is expanded. */
   content: React.ReactNode;
-  /** Ícone opcional exibido à esquerda do título. */
+  /** Optional icon displayed on the left of the title. */
   icon?: React.ReactNode;
-  /** Desabilita o item (não expande). */
+  /** Disables the item (does not expand). */
   disabled?: boolean;
 }
 
-/** Variantes visuais do Accordion. */
+/** Visual variants of the Accordion. */
 export type AccordionVariant = "list" | "card";
 
 export interface AccordionProps {
-  /** Variante visual do accordion. Padrão: `"list"`. */
+  /** Accordion visual variant. Default: `"list"`. */
   variant?: AccordionVariant;
-  /** Dimensões customizadas do container. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Rótulo acessível do grupo. Padrão: "Accordion". */
+  /** Accessible label for the group. Default: "Accordion". */
   label?: string;
-  /** Cor do cabeçalho dos itens (padrão `"primary"`). */
+  /** Item header color (default `"primary"`). */
   color?: ColorNamesTypes;
   padding?: PaddingSizeNamesTypes;
-  /** Lista de itens do accordion. */
+  /** List of accordion items. */
   items: AccordionItem[];
   /**
-   * Ids dos itens expandidos (controlado).
-   * Se omitido, o componente gerencia o próprio estado (não controlado).
+   * Ids of expanded items (controlled).
+   * If omitted, the component manages its own state (uncontrolled).
    */
   expanded?: string[];
-  /** Chamado com a nova lista de ids expandidos. */
+  /** Called with the new list of expanded ids. */
   onExpand?: (ids: string[]) => void;
-  /** Permite manter vários itens abertos (padrão: um de cada vez). */
+  /** Allows keeping several items open (default: one at a time). */
   allowMultiple?: boolean;
-  /** @deprecated Use `allowMultiple`. Mantido por compatibilidade. */
-  multiple?: boolean;
-  /** Exibe divisores entre os itens. Padrão: `true`. */
+  /** Shows dividers between items. Default: `true`. */
   dividers?: boolean;
-  /** Classe CSS adicional. */
+  /** Additional CSS class. */
   className?: string;
 }
 
-/** Ícone +/− do cabeçalho (a barra vertical gira e esmaece quando aberto). */
+/** Header +/- icon (the vertical bar rotates and fades when open). */
 const ToggleIcon: React.FC<{ expanded: boolean }> = ({ expanded }) => (
   <span
     className={`${styles.toggle} ${expanded ? styles.toggleOpen : ""}`}
@@ -67,40 +65,40 @@ const ToggleIcon: React.FC<{ expanded: boolean }> = ({ expanded }) => (
   </span>
 );
 
-/** Duração total da transição de colapso (deve casar com o CSS). */
+/** Total collapse transition duration (must match the CSS). */
 const COLLAPSE_MS = 250;
 
 interface AccordionItemRowProps {
   item: AccordionItem;
   isOpen: boolean;
   variant: AccordionVariant;
-  /** Ids de ARIA (header/panel), já únicos por instância do accordion. */
+  /** ARIA ids (header/panel), already unique per accordion instance. */
   ids: { header: string; panel: string };
-  /** Exibe divisor superior entre itens. */
+  /** Shows a top divider between items. */
   showDivider: boolean;
-  /** Callback estável de toggle (o item cuida da compensação de scroll). */
+  /** Stable toggle callback (the item handles scroll compensation). */
   onToggle: (id: string) => void;
 }
 
 /**
- * Linha do accordion (cabeçalho + painel). Memoizada: só re-renderiza
- * quando as props do item mudam de fato.
+ * Accordion row (header + panel). Memoized: only re-renders when the
+ * item's props actually change.
  */
 const AccordionItemRow: React.FC<AccordionItemRowProps> = React.memo(
   ({ item, isOpen, variant, ids, showDivider, onToggle }) => {
     const panelRef = useRef<HTMLDivElement>(null);
     const scrollTimerRef = useRef<number | undefined>(undefined);
 
-    // Cancela a compensação de scroll pendente ao desmontar
+    // Cancels any pending scroll compensation on unmount
     useEffect(() => () => window.clearTimeout(scrollTimerRef.current), []);
 
     const handleClick = useCallback(
       () => {
-        // Compensação de scroll ao FECHAR: quando parte do conteúdo
-        // colapsado está acima da posição atual do scroll, o navegador
-        // "puxa" a página para cima (o scroll salta). Calculamos essa
-        // parte e desfazemos o deslocamento após a transição de colapso,
-        // mantendo a leitura estável.
+        // Scroll compensation on CLOSE: when part of the collapsing
+        // content is above the current scroll position, the browser
+        // "pulls" the page up (the scroll jumps). We compute that part
+        // and undo the offset after the collapse transition, keeping
+        // the reading position stable.
         if (isOpen && panelRef.current) {
           const rect = panelRef.current.getBoundingClientRect();
           const above = Math.min(rect.height, Math.max(0, -rect.top));
@@ -147,8 +145,8 @@ const AccordionItemRow: React.FC<AccordionItemRowProps> = React.memo(
           id={ids.panel}
           role="region"
           aria-labelledby={ids.header}
-          // `inert` tira o conteúdo colapsado do fluxo de foco/tab e
-          // da árvore de acessibilidade durante o fechamento.
+          // `inert` removes the collapsed content from the focus/tab flow
+          // and the accessibility tree during the closing animation.
           inert={!isOpen}
           className={`${styles.panel} ${isOpen ? styles.panelOpen : ""}`}
         >
@@ -172,29 +170,28 @@ export const Accordion: React.FC<AccordionProps> = React.memo(function Accordion
     color = "primary",
     label = "Accordion",
     allowMultiple,
-    multiple,
     dividers = true,
     className,
     padding = "extra_small",
   },
 ) {
-  // Ids únicos por instância: evita colisão de id de ARIA quando há
-  // vários Accordions na página.
+  // Unique ids per instance: avoids ARIA id collisions when several
+  // Accordions are on the page.
   const uid = useId().replace(/:/g, "");
-  const multipleEnabled = allowMultiple ?? multiple ?? false;
+  const multipleEnabled = allowMultiple ?? false;
 
-  // Aviso de API malformada: accordion controlado sem forma de mudar
-  // o estado trava visualmente.
+  // Malformed API warning: a controlled accordion with no way to change
+  // state visually freezes.
   useEffect(() => {
     if (import.meta.env.DEV && expanded !== undefined && !onExpand) {
       console.warn(
-        "Accordion: `expanded` foi informado sem `onExpand`; o componente está controlado e não mudará de estado.",
+        "Accordion: `expanded` was provided without `onExpand`; the component is controlled and its state will not change.",
       );
     }
   }, [expanded, onExpand]);
 
-  // Cor da variante (padrão Button): qualquer token de ColorNamesTypes vira
-  // variável CSS --acc-bg/--acc-fg, consumida pelos cabeçalhos das variantes.
+  // Variant color (Button default): any ColorNamesTypes token becomes the
+  // --acc-bg/--acc-fg CSS variables, consumed by the variant headers.
   const styleVars = useMemo(
     () =>
       ({
@@ -229,15 +226,15 @@ export const Accordion: React.FC<AccordionProps> = React.memo(function Accordion
     [variant, padding, className],
   );
 
-  // Estado interno (modo não controlado).
+  // Internal state (uncontrolled mode).
   const [internalExpanded, setInternalExpanded] = useState<string[]>([]);
 
   const isControlled = expanded !== undefined;
   const expandedIds = isControlled ? expanded : internalExpanded;
 
-  // Ref espelhando o estado atual para o callback de toggle ser estável
-  // (mesmo padrão do Button com `isBusyRef`): as rows memoizadas só
-  // dependem de `onToggle`.
+  // Ref mirroring current state so the toggle callback stays stable
+  // (same pattern as Button's `isBusyRef`): the memoized rows only
+  // depend on `onToggle`.
   const stateRef = useRef({ expandedIds, isControlled, multipleEnabled, onExpand });
   useEffect(() => {
     stateRef.current = { expandedIds, isControlled, multipleEnabled, onExpand };

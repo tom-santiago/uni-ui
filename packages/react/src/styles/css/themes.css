@@ -1,4 +1,4 @@
-/* Dark é o thema padrao, se quiser mudar trocar o :root de lugar */
+/* Dark is the default theme; move the :root selector to change that */
 
 .dark {
   --md-sys-color-primary: rgb(170 199 255);

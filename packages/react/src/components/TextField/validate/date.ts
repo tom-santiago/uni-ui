@@ -13,19 +13,19 @@ export const isValidDate = ({
   acceptPastDates = true,
   acceptFutureDates = true,
 }: ValidateDate): boolean => {
-  // Identifica o separador
+  // Identifies the separator
   const separator = format.match(/[^DMY]/)?.[0] ?? "/";
 
-  // Divide o formato e a data em segmentos
+  // Splits the format and the date into segments
   const formatParts = format.split(/[^DMY]+/);
   const dateParts = date.split(separator);
 
-  // Verifica a quantidade de segmentos
+  // Checks the number of segments
   if (dateParts.length !== formatParts.length) {
     return false;
   }
 
-  // Verifica se todos os segmentos possuem o tamanho correto
+  // Checks that every segment has the correct length
   for (let i = 0; i < formatParts.length; i++) {
     if (
       dateParts[i].length !== formatParts[i].length ||
@@ -35,7 +35,7 @@ export const isValidDate = ({
     }
   }
 
-  // Organiza os valores conforme o formato
+  // Organizes the values according to the format
   const dateValues: Record<string, number> = {};
 
   formatParts.forEach((part, index) => {
@@ -46,12 +46,12 @@ export const isValidDate = ({
   const month = dateValues["MM"];
   const year = dateValues["YYYY"];
 
-  // Valida os limites básicos
+  // Validates the basic limits
   if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31) {
     return false;
   }
 
-  // Verifica anos bissextos
+  // Checks leap years
   const isLeapYear = year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
 
   const daysInMonth = [
@@ -69,26 +69,26 @@ export const isValidDate = ({
     31,
   ];
 
-  // Verifica se o dia existe no mês
+  // Checks that the day exists in the month
   if (day > daysInMonth[month - 1]) {
     return false;
   }
 
-  // Converte a data informada em um objeto Date
+  // Converts the given date into a Date object
   const inputDate = new Date(year, month - 1, day);
 
-  // Remove a parte de horário para comparar apenas as datas
+  // Strips the time part to compare dates only
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
   inputDate.setHours(0, 0, 0, 0);
 
-  // Verifica se aceita datas passadas
+  // Checks whether past dates are accepted
   if (!acceptPastDates && inputDate < today) {
     return false;
   }
 
-  // Verifica se aceita datas futuras
+  // Checks whether future dates are accepted
   if (!acceptFutureDates && inputDate > today) {
     return false;
   }

@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type MenuIconProps = StrokeIconProps;
 
 /**
- * Ícone "MenuIcon" — hambúrguer (menu) — estilo Material 3.
+ * "MenuIcon" — hamburger (menu) — Material 3 style.
  *
  * @example <MenuIcon />
  */

@@ -6,7 +6,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type CheckIconProps = StrokeIconProps;
 
 /**
- * Ícone "CheckIcon" — checkmark — estilo Material 3.
+ * "CheckIcon" — checkmark — Material 3 style.
  *
  * @example <CheckIcon />
  */

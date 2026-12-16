@@ -1,12 +1,12 @@
-/* SideMenu.module.css — menu lateral (sidebar) do uni-ui-react
+/* SideMenu.module.css — uni-ui-react side menu (sidebar)
  *
- * Mesma técnica do Button/CheckBox: usa tokens diretos do tema
- * (--md-sys-color-*) e classes CSS Modules + color-mix().
+ * Same technique as Button/CheckBox: uses theme tokens directly
+ * (--md-sys-color-*) plus CSS Modules classes + color-mix().
  *
- * Suporta:
- * - Colapsado (apenas ícones) via .collapsed
- * - Responsivo (colapsa em telas ≤ 1024px) via .responsive
- * - Lado direito via .right
+ * Supports:
+ * - Collapsed (icons only) via .collapsed
+ * - Responsive (collapses on screens <= 1024px) via .responsive
+ * - Right side via .right
  * - Submenu accordion via .submenu / .submenuOpen
  * - Submenu flyout via .flyout / .submenuFlyout
  */
@@ -29,7 +29,7 @@
   transition: width 0.25s ease;
 }
 
-/* ── Sized (consome variáveis globais size-*) ───────────── */
+/* ── Sized (consumes global size-* variables) ───────────── */
 .sized {
   font-size: 0.9375rem;
 }
@@ -42,7 +42,7 @@
   border-left-color: var(--md-sys-color-outline-variant);
 }
 
-/* ── Cabeçalho / Rodapé ─────────────────────────────────── */
+/* ── Header / Footer ────────────────────────────────────── */
 .header {
   display: flex;
   align-items: center;
@@ -64,7 +64,7 @@
   border-top-color: var(--md-sys-color-outline-variant);
 }
 
-/* ── Lista de itens ─────────────────────────────────────── */
+/* ── Item list ──────────────────────────────────────────── */
 .list {
   display: flex;
   flex-direction: column;
@@ -119,7 +119,7 @@
   color: var(--md-sys-color-on-surface);
 }
 
-/* Focus visível */
+/* Visible focus */
 .item:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
@@ -134,7 +134,7 @@
   );
 }
 
-/* ── Ícone ──────────────────────────────────────────────── */
+/* ── Icon ───────────────────────────────────────────────── */
 .icon {
   display: flex;
   align-items: center;
@@ -150,7 +150,7 @@
   height: 24px;
 }
 
-/* ── Rótulo ─────────────────────────────────────────────── */
+/* ── Label ──────────────────────────────────────────────── */
 .label {
   flex: 1;
   white-space: nowrap;
@@ -194,7 +194,7 @@
   transform: rotate(90deg);
 }
 
-/* ── Item ativo ─────────────────────────────────────────── */
+/* ── Active item ────────────────────────────────────────── */
 .itemActive {
   color: var(--md-sys-color-on-primary-container);
   font-weight: 600;
@@ -205,7 +205,7 @@
   color: var(--md-sys-color-on-primary-container);
 }
 
-/* ── Desabilitado ───────────────────────────────────────── */
+/* ── Disabled ───────────────────────────────────────────── */
 .itemDisabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -232,7 +232,7 @@
   opacity: 1;
 }
 
-/* Itens aninhados: indentação à esquerda */
+/* Nested items: left indentation */
 .itemChild {
   padding-left: 44px;
   font-size: 0.875rem;
@@ -272,7 +272,7 @@
   transform: translateX(-6px);
 }
 
-/* Menu à direita: flyout abre para a esquerda */
+/* Menu on the right: flyout opens to the left */
 .right .submenuFlyout {
   left: auto;
   right: calc(100% - 4px);
@@ -285,12 +285,12 @@
   transform: translateX(0);
 }
 
-/* Itens do flyout: sem indentação (já estão no popover) */
+/* Flyout items: no indentation (they are already in the popover) */
 .flyout .submenuFlyout .itemChild {
   padding-left: 12px;
 }
 
-/* ── Colapsado (apenas ícones) ──────────────────────────── */
+/* ── Collapsed (icons only) ─────────────────────────────── */
 .collapsed {
   width: 72px;
   transition: width 0.25s ease 0.15s;
@@ -313,7 +313,7 @@
   transition: opacity 0.15s ease;
 }
 
-/* Os rótulos dentro do flyout devem continuar visíveis. */
+/* Labels inside the flyout must stay visible. */
 .collapsed .submenuFlyout .label {
   opacity: 1;
 }
@@ -340,12 +340,12 @@
   padding-left: 8px;
 }
 
-/* Submenu accordion fica oculto quando colapsado. */
+/* Submenu accordion stays hidden when collapsed. */
 .collapsed .submenu:not(.submenuFlyout) {
   display: none;
 }
 
-/* Itens dentro do flyout: alinhados à esquerda. */
+/* Items inside the flyout: left-aligned. */
 .collapsed .submenuFlyout .item {
   justify-content: flex-start;
   padding: 8px 12px;
@@ -356,14 +356,14 @@
   padding-left: 12px;
 }
 
-/* Cabeçalho/rodapé centralizados quando colapsado */
+/* Header/footer centered when collapsed */
 .collapsed .header,
 .collapsed .footer {
   justify-content: center;
   padding: 8px;
 }
 
-/* ── Responsivo: colapsa em telas pequenas ──────────────── */
+/* ── Responsive: collapses on small screens ─────────────── */
 @media (max-width: 1024px) {
   .responsive {
     width: 72px;
@@ -434,9 +434,9 @@
   }
 }
 
-/* ── Responsivo: em telas estreitas o flyout fechado não pode
-   gerar overflow horizontal (elemento absoluto ainda conta para
-   a área rolável). Ele só é renderizado/posicionado quando aberto. ── */
+/* ── Responsive: on narrow screens a closed flyout must not cause
+   horizontal overflow (absolute elements still count toward the
+   scrollable area). It is only rendered/positioned when open. ── */
 @media (max-width: 480px) {
   .flyout .submenuFlyout {
     display: none;
@@ -444,7 +444,7 @@
 
   .flyout .submenuFlyout.submenuOpen {
     display: flex;
-    /* mantém o popover dentro da viewport ao abrir */
+    /* keeps the popover inside the viewport when opening */
     min-width: 0;
     width: max-content;
     max-width: calc(100vw - 88px);

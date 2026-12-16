@@ -1,25 +1,24 @@
 /* ============================================================
    Button — Material 3
-   Cores vêm de tokens diretos do tema (--md-sys-color-*),
-   aplicados pelas classes de variante/cor do módulo.
-   As camadas de estado (hover/focus) misturam a cor de destaque
-   com transparência via color-mix() (tokens oficiais
-   --md-sys-state-*-state-layer-opacity); no :active o tinte sum
-   e o ripple fica como único feedback.
+   Colors come from direct theme tokens (--md-sys-color-*),
+   applied by the module's variant/color classes.
+   State layers (hover/focus) mix the accent color with
+   transparency via color-mix() (official
+   --md-sys-state-*-state-layer-opacity tokens); on :active the tint
+   disappears and the ripple is the only feedback.
    ============================================================ */
 
-/* Cores do par (--btn-bg/--btn-fg) são injetadas via inline style pelo
-   componente (utils/color.ts → resolveM3ColorPair), funcionando para
-   qualquer token de ColorNamesTypes. Fallbacks locais para quando a
-   prop `color` não chega (ex.: SSR/primeiro paint): comportamento do
-   variant "text". */
+/* Pair colors (--btn-bg/--btn-fg) are injected via inline style by the
+   component (utils/color.ts -> resolveM3ColorPair), working for any
+   ColorNamesTypes token. Local fallbacks for when the `color` prop
+   does not arrive (e.g. SSR/first paint): the "text" variant behavior. */
 .container {
   --btn-bg: var(--md-sys-color-primary);
   --btn-fg: var(--md-sys-color-on-primary);
   --btn-hover: var(--md-sys-color-primary);
 }
 
-/* Outlined/text: fundo transparente, texto primary (igual ao M3) */
+/* Outlined/text: transparent background, primary text (same as M3) */
 .container.outlined {
   --btn-bg: transparent;
   --btn-fg: var(--md-sys-color-primary);
@@ -36,7 +35,7 @@
   border: none;
   background-color: var(--btn-bg);
   color: var(--btn-fg, var(--md-sys-color-on-surface));
-  /* limita largura fixa (dimension) ao espaco disponivel, evitando overflow em telas estreitas */
+  /* caps fixed width (dimension) to available space, preventing overflow on narrow screens */
   max-width: 100%;
   box-sizing: border-box;
   padding: var(--padding-y) var(--padding-x);
@@ -47,20 +46,20 @@
   -webkit-user-select: none;
   user-select: none;
   touch-action: manipulation;
-  /* M3: state layer faz fade in/out; elevacao anima em 280ms (standard easing) */
+  /* M3: state layer fades in/out; elevation animates over 280ms (standard easing) */
   transition:
     background-color 200ms cubic-bezier(0.2, 0, 0, 1),
     box-shadow 280ms cubic-bezier(0.2, 0, 0, 1),
     border-color 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* OUTLINED — borda 2px e fundo transparente (cores do tema) */
+/* OUTLINED — 2px border and transparent background (theme colors) */
 .container.outlined {
   border: 2px solid var(--md-sys-color-outline);
   background-color: transparent;
 }
 
-/* ELEVATED — sombra de elevação level1 em repouso */
+/* ELEVATED — level1 elevation shadow at rest */
 .container.elevated {
   --btn-bg: var(--md-sys-color-surface-container-high);
   --btn-fg: var(--md-sys-color-primary);
@@ -68,7 +67,7 @@
   box-shadow: var(--md-sys-elevation-level1);
 }
 
-/* Conteudo acima da onda de ripple */
+/* Content above the ripple */
 .content {
   position: relative;
   z-index: 1;
@@ -90,7 +89,7 @@
   line-height: 1;
 }
 
-/* SPINNER — indicador M3 (arco girando) herdando a cor do botao */
+/* SPINNER — M3 indicator (spinning arc) inheriting the button color */
 .spinner {
   width: 18px;
   height: 18px;
@@ -112,27 +111,29 @@
   }
 }
 
-/* RIPPLE — onda estilo M3 nascendo no ponto do clique. A animação
-   (scale/opacity) é controlada pelo componente via Web Animations API
-   (keyframes `RIPPLE_KEYFRAMES` no TSX), o que permite encolher a onda
-   ao soltar o ponteiro e removê-la no fim. Cor herdada do texto do
-   botão (on-primary / on-surface). Reduzir movimento é tratado no JS
-   (as ondas nem são criadas sob prefers-reduced-motion). */
+/* RIPPLE — M3-style ripple starting at the click point. The animation
+   (scale/opacity) is controlled by the component via Web Animations API
+   (`RIPPLE_KEYFRAMES` keyframes in the TSX), which allows shrinking the
+   ripple on pointer release and removing it when done. Color inherited
+   from the button text (on-primary / on-surface). Reduced motion is
+   handled in JS (ripples are not even created under
+   prefers-reduced-motion). */
 .ripple {
   position: absolute;
   border-radius: 50%;
   background-color: currentColor;
   pointer-events: none;
-  /* Base invisivel: a animacao (WAAPI) assume opacidade/scale do primeiro
-     quadro; evita flash se a animacao ainda nao aplicou ou ja terminou */
+  /* Invisible base: the animation (WAAPI) takes over opacity/scale from the
+     first frame; avoids a flash if the animation has not applied yet or
+     already finished */
   opacity: 0;
 }
 
-/* STATE LAYER — a cor "on" do botão aplicada sobre o container com a
-   opacidade oficial de hover/focus (tokens M3 em states.css).
-   Os tokens são números decimais; color-mix exige porcentagem, daí o
-   calc(* 1%) — sem isso a regra ficava inválida e o hover tornava o
-   fundo transparente (botão "sumindo"). */
+/* STATE LAYER — the button's "on" color applied over the container with
+   the official hover/focus opacity (M3 tokens in states.css).
+   The tokens are decimal numbers; color-mix requires a percentage, hence
+   the calc(* 1%) — without it the rule was invalid and hover made the
+   background transparent (the button "disappearing"). */
 .container:hover {
   background-color: color-mix(
     in srgb,
@@ -149,22 +150,22 @@
   );
 }
 
-/* No clique o tinte do state layer sum, leaving so o ripple como feedback */
+/* On click the state layer tint disappears, leaving only the ripple as feedback */
 .container:active {
   background-color: var(--btn-bg, transparent);
 }
 
-/* ELEVATED — M3: hover/focus sobem para level2 */
+/* ELEVATED — M3: hover/focus rise to level2 */
 .container.elevated:hover,
 .container.elevated:focus-visible {
   box-shadow: var(--md-sys-elevation-level2);
 }
 
 /* DISABLED — M3 spec: container on-surface 12%, label on-surface 38%,
-   sem state layer nem ripple. O componente usa aria-disable (em vez do
-   atributo disabled) para manter o botão focável e anunciável por
-   leitores de tela; o JS bloqueia as interações. As seletores cobrem
-   também o :disabled nativo por compatibilidade. */
+   no state layer or ripple. The component uses aria-disabled (instead of
+   the disabled attribute) to keep the button focusable and announced by
+   screen readers; the JS blocks interactions. The selectors also cover
+   the native :disabled for compatibility. */
 .container[aria-disabled="true"],
 .container:disabled {
   cursor: default;
@@ -177,7 +178,7 @@
   color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
 }
 
-/* Sem feedback de hover/focus/active quando indisponível */
+/* No hover/focus/active feedback when disabled */
 .container[aria-disabled="true"]:hover,
 .container[aria-disabled="true"]:focus-visible,
 .container[aria-disabled="true"]:active,
@@ -192,7 +193,7 @@
   box-shadow: none;
 }
 
-/* OUTLINED — em disabled mantém fundo transparente, só a borda muda de cor */
+/* OUTLINED — when disabled keeps transparent background, only the border changes color */
 .container.outlined[aria-disabled="true"],
 .container.outlined:disabled {
   border-color: color-mix(

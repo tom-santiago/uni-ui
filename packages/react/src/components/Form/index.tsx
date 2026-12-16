@@ -10,7 +10,7 @@ import type {
   FormCrossValidator,
 } from "../../contexts/FormContext";
 
-/** Normaliza `defaultValues` do usuário para o mapa interno de valores. */
+/** Normalizes the user's `defaultValues` into the internal values map. */
 const toFormValues = (defaults?: Partial<Record<string, FormFieldValue>>) =>
   Object.fromEntries(Object.entries(defaults ?? {})) as FormValues;
 
@@ -22,60 +22,60 @@ export interface FormProps<
   > {
   children: React.ReactNode;
   className?: string;
-  /** Espaço (px) entre os filhos (padrão: 16). */
+  /** Space (px) between children (default: 16). */
   gap?: number;
   /**
-   * Disparado no submit **apenas quando o formulário é válido** (todos os
-   * campos `required` preenchidos, sem erro de formato e sem erro do
-   * validador `validate`). Callback inline não causa re-render do Form
-   * (é lido via ref internamente).
+   * Fired on submit **only when the form is valid** (all `required`
+   * fields filled, no format error and no `validate` validator error).
+   * An inline callback does not re-render the Form (it is read via an
+   * internal ref).
    */
   onChange?: (values: Partial<T>) => void;
   /**
-   * Validador **entre campos**: recebe os valores e retorna mensagens de
-   * erro por campo para bloquear o submit (ex.: confirmação de senha).
+   * **Cross-field** validator: receives the values and returns per-field
+   * error messages to block the submit (e.g. password confirmation).
    */
   validate?: FormCrossValidator;
-  /** Valores iniciais dos campos (`reset()` volta para eles). */
+  /** Initial field values (`reset()` returns to them). */
   defaultValues?: Partial<T>;
-  /** Referência imperativa: `reset()` e `submit()`. */
+  /** Imperative ref: `reset()` and `submit()`. */
   ref?: React.Ref<FormRef>;
 }
 
-/** Métodos imperativos expostos pelo `ref` do Form. */
+/** Imperative methods exposed by the Form's `ref`. */
 export interface FormRef {
-  /** Restaura `defaultValues` e limpa erros/tocado (campos reiniciam). */
+  /** Restores `defaultValues` and clears errors/touched (fields reset). */
   reset: () => void;
-  /** Envia o formulário programaticamente (mesmas guardas do submit). */
+  /** Submits the form programmatically (same guards as submit). */
   submit: () => void;
 }
 
 /**
- * Form — contêiner de formulário: agrupamento, validação e submit.
+ * Form - form container: grouping, validation and submit.
  *
- * O conceito é agnóstico de plataforma (port RN = mesmo provider, sem a tag
- * `<form>`): campos registram valor/validade/erro no contexto; o submit só
- * dispara `onChange` com o formulário válido e já revela os erros de todos
- * os campos (`submitAttempted`). Em React Native, replique o corpo
- * (context + estado) e troque o `<form>` por um componente host de submit
- * — o restante permanece idêntico.
+ * The concept is platform-agnostic (RN port = same provider, without the
+ * `<form>` tag): fields register value/validity/error in the context;
+ * submit only fires `onChange` with the valid form and already reveals
+ * the errors of all fields (`submitAttempted`). In React Native, replicate
+ * the body (context + state) and replace `<form>` with a submit host
+ * component - the rest stays identical.
  *
  * @example
  * ```tsx
  * <Form
- *   defaultValues={{ senha: "", confirmacao: "" }}
+ *   defaultValues={{ password: "", confirmPassword: "" }}
  *   validate={(v) =>
- *     v.senha !== v.confirmacao
- *       ? { confirmacao: "As senhas não conferem" }
+ *     v.password !== v.confirmPassword
+ *       ? { confirmPassword: "Passwords do not match" }
  *       : {}
  *   }
  *   onChange={(values) => console.log(values.email)}
  * >
- *   <TextField name="email" label="E-mail" type="email" required />
- *   <TextField name="senha" label="Senha" type="password" required
- *     validate={(v) => (v.length < 6 ? "Mínimo 6 caracteres" : undefined)} />
- *   <TextField name="confirmacao" label="Confirmar senha" type="password" required />
- *   <Button type="submit" label="Entrar" />
+ *   <TextField name="email" label="Email" type="email" required />
+ *   <TextField name="password" label="Password" type="password" required
+ *     validate={(v) => (v.length < 6 ? "Minimum 6 characters" : undefined)} />
+ *   <TextField name="confirmPassword" label="Confirm password" type="password" required />
+ *   <Button type="submit" label="Sign in" />
  * </Form>
  * ```
  */
@@ -91,9 +91,9 @@ function FormInner<T extends FormValues = FormValues>({
 }: FormProps<T>) {
   const initialValues = useMemo(() => toFormValues(defaultValues), [defaultValues]);
   const [values, setValues] = useState<FormValues>(initialValues);
-  // Só campos obrigatórios participam da agregação de `isValid`.
+  // Only required fields participate in the `isValid` aggregation.
   const [fieldsValidity, setFieldsValidity] = useState<Record<string, boolean>>({});
-  // Mensagens de erro registradas pelos campos (formato/validate/required).
+  // Error messages registered by the fields (format/validate/required).
   const [fieldErrors, setFieldErrors] = useState<Record<string, string | undefined>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [resetToken, setResetToken] = useState(0);
@@ -102,8 +102,8 @@ function FormInner<T extends FormValues = FormValues>({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const formElRef = useRef<HTMLFormElement>(null);
 
-  // Refs espelhando callbacks: props inline não alteram a identidade dos
-  // handlers (handlers estáveis no elemento <form>).
+  // Refs mirroring callbacks: inline props do not change handler
+  // identity (stable handlers on the <form> element).
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
   const validateRef = useRef(validate);
@@ -151,8 +151,8 @@ function FormInner<T extends FormValues = FormValues>({
   const hasRequired = Object.keys(fieldsValidity).length > 0;
   const isValid = hasRequired && Object.values(fieldsValidity).every(Boolean);
 
-  // Erros entre campos (validação cruzada): recalculados a cada mudança de
-  // valor — se o usuário corrige, a mensagem some na hora.
+  // Cross-field errors (cross validation): recomputed on every value
+  // change - when the user fixes it, the message disappears immediately.
   const crossErrors = useMemo<Record<string, string | undefined>>(() => {
     const result = validateRef.current?.(values);
     if (!result) return {};
@@ -163,14 +163,14 @@ function FormInner<T extends FormValues = FormValues>({
 
   const errors = useMemo<FormFieldErrors>(() => {
     const merged: FormFieldErrors = { ...fieldErrors };
-    // Erros entre campos têm prioridade sobre os do próprio campo.
+    // Cross-field errors take priority over the field's own errors.
     for (const [name, msg] of Object.entries(crossErrors)) {
       if (msg !== undefined) merged[name] = msg;
     }
     return merged;
   }, [fieldErrors, crossErrors]);
 
-  // Algum valor difere do baseline (defaultValues) → formulário "sujo".
+  // Some value differs from the baseline (defaultValues) -> form is "dirty".
   const isDirty = useMemo(() => {
     const keys = new Set([...Object.keys(values), ...Object.keys(initialValues)]);
     for (const key of keys) {
@@ -179,7 +179,7 @@ function FormInner<T extends FormValues = FormValues>({
     return false;
   }, [values, initialValues]);
 
-  // Ref espelhando os dados do submit para o handler ser estável.
+  // Ref mirroring the submit data so the handler stays stable.
   const submitDataRef = useRef({
     isValid,
     values,
@@ -193,14 +193,14 @@ function FormInner<T extends FormValues = FormValues>({
 
   const handleSubmit = useCallback((e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Validação nativa fica desligada (`noValidate`): a validação é da lib
-    // (TextField reporta erro por tipo em blur + `aria-invalid`) e o
-    // agregado dos campos `required` decide o submit.
+    // Native validation is off (`noValidate`): validation belongs to the
+    // library (TextField reports per-type errors on blur + `aria-invalid`)
+    // and the aggregate of `required` fields decides the submit.
     const data = submitDataRef.current;
     setSubmitCount((c) => c + 1);
     if (!data.isValid || data.hasErrors) {
-      // Tentativa bloqueada: revela os erros de todos os campos (padrão
-      // "validate all on submit" das libs de formulário).
+      // Blocked attempt: reveals the errors of all fields (the "validate
+      // all on submit" pattern used by form libraries).
       setSubmitAttempted(true);
       return;
     }
@@ -258,7 +258,7 @@ function FormInner<T extends FormValues = FormValues>({
         {...rest}
         ref={formElRef}
         onSubmit={handleSubmit}
-        // Validação da lib, não do browser (ver comentário em handleSubmit).
+        // Validation from the library, not the browser (see handleSubmit comment).
         noValidate
         className={`${styles.form} ${className ?? ""}`}
         style={{ "--form-gap": `${gap}px` } as React.CSSProperties}
@@ -269,7 +269,7 @@ function FormInner<T extends FormValues = FormValues>({
   );
 }
 
-// `React.memo` perde a genericidade da função, então a assinatura é
-// reafirmada no cast (o componente continua sendo memoizado).
+// `React.memo` loses the function's generics, so the signature is
+// reasserted via the cast (the component stays memoized).
 export const Form = React.memo(FormInner) as typeof FormInner;
 

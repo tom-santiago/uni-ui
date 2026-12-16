@@ -23,95 +23,95 @@ import { Button, type ButtonProps } from "../Button";
 import { CloseIcon } from "../../icons";
 
 /**
- * Variantes do diálogo, seguindo o Material Design 3:
- * - `basic`: caixa centralizada com raio de 28dp, largura entre 280dp e 560dp.
- * - `fullscreen`: ocupa toda a tela, com cabeçalho e barra de ações fixos.
+ * Dialog variants, following Material Design 3:
+ * - `basic`: centered box with a 28dp radius, width between 280dp and 560dp.
+ * - `fullscreen`: fills the whole screen, with fixed header and actions bar.
  */
 export type DialogsVariant = "basic" | "fullscreen";
 
 /**
- * Tamanhos do diálogo (aplicam-se à largura máxima da variante `basic`):
- * - `small`: largura mínima (280).
- * - `medium`: largura intermediária (400).
- * - `large`: largura máxima (560).
+ * Dialog sizes (apply to the max width of the `basic` variant):
+ * - `small`: minimum width (280).
+ * - `medium`: intermediate width (400).
+ * - `large`: maximum width (560).
  */
 export type DialogsSize = "small" | "medium" | "large";
 
 /**
- * Configuração de cada botão de ação do diálogo.
+ * Configuration for each dialog action button.
  *
- * Estende as props do `Button` nativo (`variant`, `color`, `dimension`,
- * `disabled`, `loading`, `padding` etc.) — os campos web-only do Button
- * (`className`, `type`) não existem em RN. `isShow` controla a
- * visibilidade; `onClick` é chamado e, em seguida, o diálogo é fechado
- * (mesmo comportamento do `onClose`).
+ * Extends the native `Button` props (`variant`, `color`, `dimension`,
+ * `disabled`, `loading`, `padding`, etc.) — the Button's web-only fields
+ * (`className`, `type`) do not exist in RN. `isShow` controls
+ * visibility; `onClick` is called and then the dialog closes
+ * (same behavior as `onClose`).
  */
 export interface DialogsButtonConfig extends ButtonProps {
-  /** Renderiza o botão somente quando `true`. */
+  /** Renders the button only when `true`. */
   isShow?: boolean;
 }
 
-/** Par de botões de ação: `left` e `right` da barra de ações. */
+/** Pair of action buttons: `left` and `right` of the actions bar. */
 export interface DialogsButtons {
   left?: DialogsButtonConfig;
   right?: DialogsButtonConfig;
 }
 
 export interface DialogsProps {
-  /** Conteúdo do corpo do diálogo (texto, listas, formulários etc.). */
+  /** Dialog body content (text, lists, forms, etc.). */
   children?: React.ReactNode;
-  /** Título do diálogo; quando definido, vira `accessibilityRole="header"`. */
+  /** Dialog title; when set, becomes `accessibilityRole="header"`. */
   title?: React.ReactNode;
-  /** Ícone de destaque no cabeçalho. Padrão: ícone de fechar. */
+  /** Highlight icon in the header. Default: close icon. */
   icon?: React.ReactNode;
-  /** Botões de ação (`left` e `right`). Omita para não renderizar a barra. */
+  /** Action buttons (`left` and `right`). Omit to skip rendering the bar. */
   buttons?: DialogsButtons;
   /**
-   * Posição dos botões de ação na variante `basic`:
-   * - `"column"` (padrão): empilhados, um em cima do outro,
-   *   com largura total e raio de pílula (padrão M3).
-   * - `"row"`: lado a lado, alinhados conforme `buttonsActionsPosition`.
-   * Na variante `fullscreen` as ações são sempre em linha.
+   * Action button layout in the `basic` variant:
+   * - `"column"` (default): stacked, one on top of the other,
+   *   full width with pill radius (M3 default).
+   * - `"row"`: side by side, aligned per `buttonsActionsPosition`.
+   * In the `fullscreen` variant actions are always in a row.
    */
   buttonsActionsDirection?: "column" | "row";
   /**
-   * Posição horizontal dos botões de ação quando `buttonsActionsDirection`
-   * é `"row"`:
-   * - `"between"` (padrão): um botão em cada ponta (equivale a
+   * Horizontal position of the action buttons when `buttonsActionsDirection`
+   * is `"row"`:
+   * - `"between"` (default): one button at each end (equivalent to
    *   `space-between`).
-   * - `"end"`: os botões juntos, lado a lado na ponta final
-   *   (equivale a `flex-end`; padrão M3).
+   * - `"end"`: the buttons together, side by side at the end
+   *   (equivalent to `flex-end`; M3 default).
    */
   buttonsActionsPosition?: "between" | "end";
-  /** controla a abertura do diálogo. */
+  /** controls whether the dialog is open. */
   open?: boolean;
-  /** chamado ao fechar (voltar do Android, clique no scrim, botão de fechar ou ações). */
+  /** called on close (Android back, scrim tap, close button, or actions). */
   onClose?: () => void;
-  /** Variante do diálogo. Padrão: `basic`. */
+  /** Dialog variant. Default: `basic`. */
   variant?: DialogsVariant;
-  /** Largura máxima da variante `basic`. Padrão: `medium`. */
+  /** Max width of the `basic` variant. Default: `medium`. */
   size?: DialogsSize;
   /**
-   * Quando `true`, o toque no scrim (área escura ao redor) fecha o
-   * diálogo. Padrão: `true`.
+   * When `true`, tapping the scrim (the dark area around) closes the
+   * dialog. Default: `true`.
    */
   closeOnScrimClick?: boolean;
   /**
-   * Quando `true`, o botão "voltar" do Android fecha o diálogo
-   * (equivalente nativo da tecla `Escape` do web).
-   * Padrão: `true`.
+   * When `true`, the Android "back" button closes the dialog
+   * (native equivalent of the web `Escape` key).
+   * Default: `true`.
    */
   closeOnEscape?: boolean;
 }
 
-/** Largura máxima da caixa por tamanho (px) — mesma escala do CSS web. */
+/** Max box width per size (px) — same scale as the web CSS. */
 const SIZE_MAX_WIDTH: Record<DialogsSize, number> = {
   small: 280,
   medium: 400,
   large: 560,
 };
 
-// Fallbacks M3 (esquema "light") para uso fora de um ThemeProvider.
+// M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
   primary: "#6750a4",
   onSurface: "#1d1b20",
@@ -123,25 +123,25 @@ const FALLBACK = {
 const TITLE_TYPE = TYPE_SCALE["title-large"];
 
 /**
- * Dialogs — diálogo modal seguindo o Material Design 3, espelhando o
- * componente web (`packages/react/src/components/Dialogs`).
+ * Dialogs — modal dialog following Material Design 3, mirroring the web
+ * component (`packages/react/src/components/Dialogs`).
  *
- * Renderizado com o `Modal` do React Native (scrim + fade); o botão
- * "voltar" do Android fecha o diálogo quando `closeOnEscape`.
+ * Rendered with React Native's `Modal` (scrim + fade); the Android
+ * "back" button closes the dialog when `closeOnEscape`.
  *
- * Variantes:
- * - `basic`: caixa centralizada (raio 28, largura máxima 280–560);
- * - `fullscreen`: tela cheia com cabeçalho e barra de ações fixos.
+ * Variants:
+ * - `basic`: centered box (radius 28, max width 280–560);
+ * - `fullscreen`: full screen with fixed header and actions bar.
  *
  * @example
  * ```tsx
  * <Dialogs
  *   open={open}
  *   onClose={() => setOpen(false)}
- *   title="Descartar alterações?"
+ *   title="Discard changes?"
  *   buttons={{
- *     left: { isShow: true, label: "Cancelar", variant: "text" },
- *     right: { isShow: true, label: "Descartar", variant: "filled" },
+ *     left: { isShow: true, label: "Cancel", variant: "text" },
+ *     right: { isShow: true, label: "Discard", variant: "filled" },
  *   }}
  * />
  * ```
@@ -182,7 +182,7 @@ export const Dialogs = React.memo(function Dialogs({
   const rightButton = buttons?.right;
   const hasActions = Boolean(leftButton?.isShow || rightButton?.isShow);
 
-  // Ações em linha apenas quando pedido (basic); fullscreen é sempre linha.
+  // Row action layout only when requested (basic); fullscreen is always a row.
   const actionsDirection = isFullscreen ? "row" : buttonsActionsDirection;
   const stacked = actionsDirection === "column";
 
@@ -195,7 +195,7 @@ export const Dialogs = React.memo(function Dialogs({
     [theme],
   );
 
-  // Clique nos botões de ação: executa o callback do Button e fecha o diálogo
+  // Action button click: runs the Button callback and closes the dialog
   const handleActionClick = React.useCallback(
     (onClick?: ButtonProps["onClick"]) => () => {
       onClick?.();
@@ -233,9 +233,9 @@ export const Dialogs = React.memo(function Dialogs({
         leftIcon={btn.leftIcon}
         rightIcon={btn.rightIcon}
         onClick={handleActionClick(btn.onClick)}
-        // Empilhado (padrão M3 no basic): raio de pílula — `style` é
-        // aplicado depois do estilo base do Button, sobrescrevendo o raio
-        // de `padding` (mesma cascata do CSS `.actionsStacked .actionButton`).
+        // Stacked (M3 default in basic): pill radius — `style` is applied
+        // after the Button's base style, overriding the `padding` radius
+        // (same cascade as the CSS `.actionsStacked .actionButton`).
         style={stacked ? { borderRadius: SHAPE_FULL_RADIUS } : btn.style}
       />
     );
@@ -250,15 +250,15 @@ export const Dialogs = React.memo(function Dialogs({
       statusBarTranslucent={isFullscreen}
       accessibilityViewIsModal
     >
-      {/* Scrim: toque na área escura fecha quando `closeOnScrimClick`; a
-          caixa do diálogo é envolvida por um toque sem efeito, absorvendo
-          os toques no conteúdo (tocar no corpo não fecha o diálogo). */}
+      {/* Scrim: tapping the dark area closes when `closeOnScrimClick`; the
+          dialog box is wrapped in a no-op touch handler that absorbs taps
+          on the content (tapping the body does not close the dialog). */}
       <Pressable
         style={[styles.scrim, !isFullscreen && { padding: 24 }]}
         onPress={closeOnScrimClick ? handleRequestClose : undefined}
       >
         <TouchableWithoutFeedback
-          // No-op que garante absorção mesmo sem `closeOnScrimClick`.
+          // No-op that guarantees absorption even without `closeOnScrimClick`.
           onPress={() => {}}
         >
           <RNView
@@ -267,7 +267,7 @@ export const Dialogs = React.memo(function Dialogs({
               isFullscreen
                 ? [
                     styles.dialogFullscreen,
-                    // Respiro para o notch/status bar (sem SafeArea external).
+                    // Breathing room for the notch/status bar (no external SafeArea).
                     { paddingTop: StatusBar.currentHeight ?? 48 },
                   ]
                 : [styles.dialogBasic, elevation],
@@ -275,8 +275,8 @@ export const Dialogs = React.memo(function Dialogs({
               { backgroundColor: surface },
             ]}
           >
-            {/* Ordem do DOM: título primeiro (leitura/ordem de tabulação),
-                botão de fechar por último, à direita (padrão M3). */}
+            {/* DOM order: title first (reading/tab order), close button
+                last, on the right (M3 pattern). */}
             <RNView
               style={[styles.header, isFullscreen && styles.headerFullscreen]}
             >
@@ -289,7 +289,7 @@ export const Dialogs = React.memo(function Dialogs({
                 onPress={handleRequestClose}
                 style={[styles.iconButton, { borderColor: primary }]}
                 accessibilityRole="button"
-                accessibilityLabel="Fechar diálogo"
+                accessibilityLabel="Close dialog"
                 hitSlop={6}
               >
                 {icon ?? <CloseIcon size={18} color={onSurfaceVariant} />}

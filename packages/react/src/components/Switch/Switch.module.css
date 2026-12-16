@@ -1,13 +1,13 @@
 /* ============================================================
    Switch — Material 3 (M3)
    Track 52x32px, handle 16px (off) / 24px (on) / 28px (pressed).
-   Estados: off, on, hovered, focused, pressed, disabled.
-   Mesma técnica do Button/CheckBox: usa tokens diretos do tema
-   (--md-sys-color-*) e classes CSS Modules + color-mix().
+   States: off, on, hovered, focused, pressed, disabled.
+   Same technique as Button/CheckBox: uses theme tokens directly
+   (--md-sys-color-*) and CSS Modules classes + color-mix().
 
-   Custom props (remapeadas pelas classes de variante):
-   - --switch-accent: cor de destaque (appearance.background)
-   - dimensões de track/handle (appearance.size)
+   Custom props (remapped by the variant classes):
+   - --switch-accent: accent color (appearance.background)
+   - track/handle dimensions (appearance.size)
    ============================================================ */
 
 .uni-switch {
@@ -37,7 +37,7 @@
   transition: color 0.2s ease;
 }
 
-/* ── Variantes de tamanho (remapeiam as dimensões) ──────── */
+/* ── Size variants (remap the dimensions) ───────────────── */
 .uni-switch-size-extra_small {
   --switch-track-width: 40px;
   --switch-track-height: 26px;
@@ -82,7 +82,7 @@
   --switch-translate-pressed: 22px;
 }
 
-/* ── Variantes de cor (remapeiam a cor de destaque) ─────── */
+/* ── Color variants (remap the accent color) ───────────── */
 .uni-switch-secondary {
   --switch-accent: var(--md-sys-color-secondary);
 }
@@ -102,7 +102,7 @@
   --switch-accent: var(--md-sys-color-tertiary);
 }
 
-/* ── Track (52x32 no padrão) ────────────────────────────── */
+/* ── Track (52x32 standard) ─────────────────────────────── */
 .uni-switch-track {
   position: relative;
   flex: 0 0 auto;
@@ -136,7 +136,7 @@
     background-color 0.2s ease;
 }
 
-/* ── Input nativo (oculto, acessível) ───────────────────── */
+/* ── Native input (hidden, accessible) ──────────────────── */
 .uni-switch-native {
   position: absolute;
   inset: 0;
@@ -150,16 +150,16 @@
   z-index: 1;
 }
 
-/* ── Rótulo ─────────────────────────────────────────────── */
+/* ── Label ──────────────────────────────────────────────── */
 .uni-switch-label {
   line-height: 1.4;
 }
 
 /* ============================================================
-   Estados
+   States
    ============================================================ */
 
-/* On — track preenchida com o accent, handle maior à direita */
+/* On - track filled with the accent, larger handle on the right */
 .uni-switch-checked .uni-switch-track {
   background: var(--switch-accent);
   border-color: var(--switch-accent);
@@ -196,7 +196,7 @@
   transform: translateX(var(--switch-translate-pressed));
 }
 
-/* ── Focus visible (anel de foco) ───────────────────────── */
+/* ── Focus visible (focus ring) ────────────────────────── */
 .uni-switch-native:focus-visible ~ .uni-switch-track,
 .uni-switch:has(.uni-switch-native:focus-visible) .uni-switch-track {
   outline: 2px solid var(--switch-accent);

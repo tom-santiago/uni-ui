@@ -20,45 +20,45 @@ import { useThemeOptional } from "../../theme/ThemeProvider";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import { CheckIcon } from "../../icons";
 
-/** Variantes visuais do ButtonGroup (Material 3 Segmented Buttons). */
+/** ButtonGroup visual variants (Material 3 Segmented Buttons). */
 export type ButtonGroupVariantNamesTypes = "segmented" | "outlined";
 
 export interface ButtonGroupOption {
-  /** Identificador único da opção. */
+  /** Unique option identifier. */
   value: string;
-  /** Rótulo exibido no segmento. */
+  /** Label shown in the segment. */
   label: React.ReactNode;
-  /** Desabilita apenas esta opção. */
+  /** Disables only this option. */
   disabled?: boolean;
 }
 
 export interface ButtonGroupProps {
-  /** Variante visual. Padrão: `"segmented"`. */
+  /** Visual variant. Default: `"segmented"`. */
   variant?: ButtonGroupVariantNamesTypes;
-  /** Dimensões customizadas do container (apenas números = px em RN). */
+  /** Custom container dimensions (numbers = px only in RN). */
   dimension?: DimensionProps;
-  /** Desabilita o grupo inteiro. */
+  /** Disables the whole group. */
   disabled?: boolean;
-  /** Cor de destaque do segmento selecionado (padrão `"primary"`). */
+  /** Accent color of the selected segment (default `"primary"`). */
   color?: ColorNamesTypes;
   padding?: PaddingSizeNamesTypes;
-  /** Opção selecionada (controlado). */
+  /** Selected option (controlled). */
   value?: string;
-  /** Lista de opções (mínimo 2). */
+  /** Options list (minimum 2). */
   options: ButtonGroupOption[];
-  /** Chamado quando a seleção muda. */
+  /** Called when the selection changes. */
   onChange?: (value: string) => void;
-  /** Quantidade de segmentos exibidos (padrão: todos). */
+  /** Number of segments shown (default: all). */
   visibleCount?: number;
-  /** Exibe o checkmark no segmento selecionado (padrão `false`). */
+  /** Shows the checkmark on the selected segment (default `false`). */
   showIcon?: boolean;
-  /** Rótulo acessível do grupo. */
+  /** Accessible group label. */
   label?: string;
-  /** Estilo adicional do container. */
+  /** Extra container style. */
   style?: StyleProp<ViewStyle>;
 }
 
-/** `DimensionProps` → estilo RN (apenas valores numéricos/px se aplicam). */
+/** `DimensionProps` → RN style (only numeric/px values apply). */
 function resolveDimension(dimension?: DimensionProps): ViewStyle {
   const px = (value: number | string | undefined): number | undefined =>
     typeof value === "number" ? value : undefined;
@@ -80,7 +80,7 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
   };
 }
 
-/** Fallbacks M3 (esquema "light") para uso fora de um ThemeProvider. */
+/** M3 fallbacks ("light" scheme) for use outside a ThemeProvider. */
 const FALLBACK = {
   primary: "#65558F",
   onSurface: "#1D1B20",
@@ -90,30 +90,30 @@ const FALLBACK = {
   onPrimaryContainer: "#4D3D75",
 };
 
-/** Espessura da moldura dos segmentos (mesma do TextField outlined, 2dp). */
+/** Segment frame thickness (same as outlined TextField, 2dp). */
 const BORDER_WIDTH = 2;
 
-/** Cores temáticas resolvidas para o grupo. */
+/** Resolved theme colors for the group. */
 interface GroupColors {
-  /** Cor base de destaque (token `color` direto). */
+  /** Base accent color (direct `color` token). */
   accent: string;
-  /** Cor de fundo do segmento selecionado (segmented: par tonal). */
+  /** Selected segment background color (segmented: tonal pair). */
   selectedBg: string;
-  /** Cor do texto do segmento selecionado (segmented: par tonal). */
+  /** Selected segment text color (segmented: tonal pair). */
   selectedFg: string;
-  /** Cor do contorno dos segmentos (segmented). */
+  /** Segment outline color (segmented). */
   outlineVariant: string;
-  /** Trilho inferior esmaecido (outlined): outline a 60%. */
+  /** Faded bottom rail (outlined): outline at 60%. */
   railColor: string;
-  /** Fundo comum dos segmentos (outlined: surfaceContainer). */
+  /** Shared segment background (outlined: surfaceContainer). */
   outlinedBg: string;
-  /** Cor do texto não selecionado (onSurface). */
+  /** Unselected text color (onSurface). */
   onSurface: string;
 }
 
 interface ButtonGroupItemProps {
   option: ButtonGroupOption;
-  /** Posição no grupo (usada para cantos externos e sobreposição). */
+  /** Position in the group (used for outer corners and overlap). */
   index: number;
   total: number;
   selected: boolean;
@@ -121,17 +121,17 @@ interface ButtonGroupItemProps {
   showCheck: boolean;
   variant: ButtonGroupVariantNamesTypes;
   colors: GroupColors;
-  /** Raio do container (cantos da primeira/última opção acompanham). */
+  /** Container radius (first/last option corners follow it). */
   radius: number;
-  /** O item anterior está selecionado (divisor esquerdo vira destaque). */
+  /** The previous item is selected (left divider becomes accent). */
   prevSelected: boolean;
   onSelect: (value: string) => void;
 }
 
 /**
- * Segmento individual. Memoizado: só re-renderiza se o próprio estado
- * mudar. O web desenha seu próprio `<button>` — aqui é replicado com
- * `Pressable` + tokens do tema (o Button da lib não traz divisores/cantos).
+ * Individual segment. Memoized: only re-renders if its own state
+ * changes. Web draws its own `<button>` — here it is replicated with
+ * `Pressable` + theme tokens (the lib's Button has no divisors/corners).
  */
 const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
   ({
@@ -161,9 +161,9 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
             : prevSelected
               ? colors.accent
               : colors.outlineVariant,
-          // Vizinhos se sobrepõem para os divisores não duplicarem espessura.
+          // Neighbors overlap so divisors do not double the thickness.
           ...(index > 0 && { marginStart: -BORDER_WIDTH }),
-          // Cantos externos acompanham o raio do container.
+          // Outer corners follow the container radius.
           borderTopLeftRadius: first ? radius : 0,
           borderBottomLeftRadius: first ? radius : 0,
           borderTopRightRadius: last ? radius : 0,
@@ -171,7 +171,7 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
           backgroundColor: selected ? colors.selectedBg : "transparent",
         };
       }
-      // outlined: trilho inferior compartilhado; seleção engrossa/destaca.
+      // outlined: shared bottom rail; selection thickens/highlights it.
       return {
         flex: 1,
         borderBottomWidth: selected ? 4 : BORDER_WIDTH,
@@ -222,16 +222,16 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
 ButtonGroupItem.displayName = "ButtonGroupItem";
 
 /**
- * ButtonGroup — botões segmentados (Material 3), espelhando o ButtonGroup
- * web: variantes `"segmented"` (moldura por segmento + destaque tonal) e
- * `"outlined"` (trilho inferior com underline na seleção), suporte a
- * `visibleCount`, `showIcon` e controle por `value`/`onChange`.
+ * ButtonGroup — segmented buttons (Material 3), mirroring web
+ * ButtonGroup: `"segmented"` (per-segment frame + tonal highlight) and
+ * `"outlined"` (bottom rail with underline on selection) variants,
+ * `visibleCount`, `showIcon` support and `value`/`onChange` control.
  *
- * Diferenças em relação ao web em RN:
- * - o web só é controlado (`value` + `onChange`, sem estado interno) —
- *   mantido idêntico;
- * - navegação por teclado (roving tabindex) não existe em toque;
- * - a prop `className` não tem análogo direto.
+ * Differences vs web in RN:
+ * - web is controlled only (`value` + `onChange`, no internal state) —
+ *   kept identical;
+ * - keyboard navigation (roving tabindex) does not exist on touch;
+ * - the `className` prop has no direct analogue.
  *
  * @example
  * ```tsx
@@ -259,7 +259,7 @@ export const ButtonGroup = React.memo(function ButtonGroup({
   const theme = useThemeOptional()?.theme as object | undefined;
   const segmented = variant === "segmented";
 
-  // A quantidade exibida é declarada pelo usuário (`visibleCount`).
+  // The visible count is declared by the user (`visibleCount`).
   const visibleOptions = React.useMemo(() => {
     if (typeof visibleCount === "number" && visibleCount > 0) {
       return options.slice(0, visibleCount);
@@ -270,7 +270,7 @@ export const ButtonGroup = React.memo(function ButtonGroup({
   const colors = React.useMemo<GroupColors>(() => {
     const get = (token: string): string | undefined =>
       theme ? resolveThemeColor(theme, token) : undefined;
-    // segmented → par tonal (ex.: primary-container), idêntico ao web.
+    // segmented → tonal pair (e.g. primary-container), identical to web.
     const pair = theme ? resolveThemeColorPair(theme, color, segmented) : null;
     const accent = get(color) ?? FALLBACK.primary;
     const outline = get("outline") ?? FALLBACK.primary;
@@ -279,7 +279,7 @@ export const ButtonGroup = React.memo(function ButtonGroup({
       selectedBg: pair?.bg ?? (segmented ? FALLBACK.primaryContainer : accent),
       selectedFg: pair?.fg ?? (segmented ? FALLBACK.onPrimaryContainer : FALLBACK.onSurface),
       outlineVariant: get("outline-variant") ?? FALLBACK.outlineVariant,
-      // Trilho esmaecido (60%) — alpha hex "99" ≈ 60%.
+      // Faded rail (60%) — hex alpha "99" ≈ 60%.
       railColor: `${outline}99`,
       outlinedBg: get("surface-container") ?? FALLBACK.surfaceContainer,
       onSurface: get("on-surface") ?? FALLBACK.onSurface,
@@ -298,10 +298,10 @@ export const ButtonGroup = React.memo(function ButtonGroup({
   const containerStyle = React.useMemo<StyleProp<ViewStyle>>(() => {
     const radius = SHAPE_RADII[padding];
     if (segmented) {
-      // Cada segmento desenha a própria moldura; o container só recorta.
+      // Each segment draws its own frame; the container only clips.
       return { overflow: "hidden", borderRadius: radius };
     }
-    // Outlined: fundo comum, cantos inferiores zerados (o trilho é reto).
+    // Outlined: shared background, bottom corners zeroed (the rail is straight).
     return {
       overflow: "hidden",
       borderRadius: radius,
@@ -311,7 +311,7 @@ export const ButtonGroup = React.memo(function ButtonGroup({
     };
   }, [segmented, padding, colors.outlinedBg]);
 
-  // Checkmark: nunca na variante outlined (o web esconde via CSS).
+  // Checkmark: never in the outlined variant (web hides it via CSS).
   const showCheck = showIcon && segmented;
 
   return (

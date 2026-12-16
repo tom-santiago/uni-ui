@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type SearchIconProps = StrokeIconProps;
 
 /**
- * Ícone "SearchIcon" — busca — estilo Material 3.
+ * Icon "SearchIcon" — search — Material 3 style.
  *
  * @example <SearchIcon />
  */

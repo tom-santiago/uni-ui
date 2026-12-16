@@ -11,15 +11,15 @@ import { getTypeStyle, type TypeRole } from "uni-ui-core";
 import { useThemeOptional } from "../../theme/ThemeProvider";
 
 /**
- * Variantes tipográficas — mesma API do Text web, mapeada para a escala
- * tipográfica M3 (`TYPE_SCALE` do core).
+ * Type variants — same API as web Text, mapped to the M3 type scale
+ * (core's `TYPE_SCALE`).
  */
 export type TextVariant = TypeRole;
 
 /**
- * Cores de texto — nomes amigáveis resolvidos via `useTheme()`.
- * - `default` — cor principal do texto (`onSurface`/`onBackground`)
- * - `muted`   — texto atenuado (`onSurfaceVariant`)
+ * Text colors — friendly names resolved via `useTheme()`.
+ * - `default` — main text color (`onSurface`/`onBackground`)
+ * - `muted`   — dimmed text (`onSurfaceVariant`)
  */
 export type TextColor =
   | "default"
@@ -30,22 +30,22 @@ export type TextColor =
   | "muted"
   | "inherit";
 
-/** Alinhamento do texto. */
+/** Text alignment. */
 export type TextAlign = "left" | "center" | "right" | "justify";
 export type NativeTextAlign = "auto" | "left" | "center" | "right" | "justify";
 
-/** Configuração de aparência agrupada do Text (mesma API do web). */
+/** Grouped Text appearance config (same API as web). */
 export interface TextAppearance {
-  /** Variante tipográfica. Padrão: `"body-medium"`. */
+  /** Type variant. Default: `"body-medium"`. */
   variant?: TextVariant;
-  /** Cor do texto. Padrão: `"default"`. */
+  /** Text color. Default: `"default"`. */
   color?: TextColor;
-  /** Alinhamento. */
+  /** Alignment. */
   align?: TextAlign;
 }
 
 export interface TextProps extends RNTextProps {
-  /** Configuração de aparência agrupada (variant, color, align). */
+  /** Grouped appearance config (variant, color, align). */
   appearance?: TextAppearance;
 }
 
@@ -56,7 +56,7 @@ const ALIGN_MAP: Record<TextAlign, NativeTextAlign> = {
   justify: "justify",
 };
 
-/** Nome amigável → chave do esquema de cores do tema. */
+/** Friendly name → theme color scheme key. */
 const COLOR_KEYS: Partial<Record<TextColor, string>> = {
   default: "onSurface",
   primary: "primary",
@@ -67,13 +67,13 @@ const COLOR_KEYS: Partial<Record<TextColor, string>> = {
 };
 
 /**
- * Text — texto com variantes tipográficas M3, cores do tema e alinhamento.
- * API idêntica ao Text web (variantes M3 na forma `body-medium` etc.).
+ * Text — text with M3 type variants, theme colors and alignment.
+ * API identical to web Text (M3 variants like `body-medium` etc.).
  *
  * @example
  * ```tsx
- * <Text appearance={{ variant: "headline-small" }}>Título</Text>
- * <Text appearance={{ variant: "body-small", color: "muted" }}>auxiliar</Text>
+ * <Text appearance={{ variant: "headline-small" }}>Title</Text>
+ * <Text appearance={{ variant: "body-small", color: "muted" }}>helper</Text>
  * ```
  */
 export const Text = React.memo(function Text({
@@ -94,8 +94,8 @@ export const Text = React.memo(function Text({
         : (themeContext.theme as unknown as Record<string, string>)[colorKey];
 
     return {
-      // O core usa `fontWeight: number` (formato CSS); o RN aceita a mesma
-      // família de valores — o cast só alinha os tipos declarados.
+      // Core uses `fontWeight: number` (CSS format); RN accepts the same
+      // value family — the cast only aligns the declared types.
       ...typeStyle,
       fontWeight: typeStyle.fontWeight as TextStyle["fontWeight"],
       ...(resolvedColor ? { color: resolvedColor } : {}),

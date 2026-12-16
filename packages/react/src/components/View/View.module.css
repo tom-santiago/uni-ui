@@ -1,33 +1,33 @@
-/* View — componente unificado (equivalente ao <View> do React Native).
-   Posicionamento/respiro via variáveis CSS locais setadas inline pelo
-   componente (--view-justify/--view-align/--view-py/--view-px/--view-bg),
-   sem depender de classes globais de padding. */
+/* View — unified component (equivalent to React Native's <View>).
+   Positioning/padding via local CSS variables set inline by the
+   component (--view-justify/--view-align/--view-py/--view-px/--view-bg),
+   without relying on global padding classes. */
 
 .container {
-    /* Transparente por padrão; a prop `color` preenche --view-bg
-     (utilitário de desenvolvimento para visualizar limites do container). */
+    /* Transparent by default; the `color` prop fills --view-bg
+     (development utility to visualize container bounds). */
     background-color: var(--view-bg, transparent);
 
     display: flex;
 
-    /* Eixo principal do pai → justify-content; transversal → align-items. */
+    /* Parent main axis -> justify-content; cross axis -> align-items. */
     justify-content: var(--view-justify, flex-start);
     align-items: var(--view-align, stretch);
 
-    /* Respiro em cada eixo de forma independente (não colide entre si). */
+    /* Padding on each axis independently (they do not collide). */
     padding-block: var(--view-py, 0);
     padding-inline: var(--view-px, 0);
 
-    /* Permite encolher abaixo do tamanho do conteúdo, respeitando o limite
-    do `flex` (o padrão do CSS é min-width/min-height: auto, que impede). */
+    /* Allows shrinking below the content size, respecting the `flex`
+    limit (the CSS default is min-width/min-height: auto, which prevents it). */
     min-width: 0;
     min-height: 0;
-    /* Nota: `overflow-wrap` é herdado — defina uma vez no root da aplicação
-    (overflow-wrap: break-word) e ele cobre todos os descendentes, evitando
-    recalcular estilo em cada View (componente mais quente da lib). */
+    /* Note: `overflow-wrap` is inherited — set it once at the app root
+    (overflow-wrap: break-word) and it covers all descendants, avoiding
+    re-computing style on every View (hottest component in the library). */
 }
 
-/* flex-direction é estático por direção — classe vale mais que estilo inline. */
+/* flex-direction is static per direction — a class beats an inline style. */
 .column {
     flex-direction: column;
 }

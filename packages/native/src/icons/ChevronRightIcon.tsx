@@ -4,7 +4,7 @@ import type { StrokeIconProps } from "./BaseSvg";
 export type ChevronRightIconProps = StrokeIconProps;
 
 /**
- * Ícone "ChevronRightIcon" — estilo Material 3.
+ * Icon "ChevronRightIcon" — Material 3 style.
  *
  * @example <ChevronRightIcon />
  */

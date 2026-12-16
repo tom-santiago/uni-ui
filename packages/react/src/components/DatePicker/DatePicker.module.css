@@ -1,12 +1,12 @@
 /* ============================================================
    DatePicker — spec Material 3 (date picker picker):
-   - Contêiner: surface-container-high, elevation 2, radius 28dp
-   - Título: label-large/medium na cor primary
-   - Dia selecionado: círculo primary 40dp, texto on-primary
-   - Hoje: outline primary
-   - Desabilitado: on-surface 38%
+   - Container: surface-container-high, elevation 2, radius 28dp
+   - Title: label-large/medium in primary color
+   - Selected day: 40dp primary circle, on-primary text
+   - Today: outline primary
+   - Disabled: on-surface 38%
    - Scrim: token --md-sys-color-scrim @ 32%
-   Tokens diretos do tema — trocar de tema muda as cores.
+   Uses theme tokens directly — switching the theme changes the colors.
    ============================================================ */
 
 .uni-datepicker {
@@ -36,9 +36,8 @@
   display: inline-block;
 }
 
-/* ---------- Painel ----------
-   Consome:
-   --shadow → sombra via prop shadow (inline)
+/* ---------- Panel ----------
+   --shadow comes from the shadow prop (inline)
    ------------------------------------------------------------ */
 .uni-datepicker-panel {
   display: flex;
@@ -69,7 +68,7 @@
   padding: 20px 16px 0 28px;
 }
 
-/* Botão do ano (abre a lista de anos) */
+/* Year button (opens the years list) */
 .uni-datepicker-year-title {
   display: inline-flex;
   align-items: center;
@@ -113,7 +112,7 @@
   gap: 4px;
 }
 
-/* Botão-ícone 40x40 com state layer (padrão M3) */
+/* 40x40 icon button with state layer (M3 standard) */
 .uni-datepicker-nav {
   position: relative;
   display: inline-flex;
@@ -152,7 +151,7 @@
   cursor: not-allowed;
 }
 
-/* Botão "mês + dropdown" */
+/* "Month + dropdown" button */
 .uni-datepicker-month {
   display: inline-flex;
   align-items: center;
@@ -183,7 +182,7 @@
   outline-offset: 2px;
 }
 
-/* ---------- Dias da semana ---------- */
+/* ---------- Weekdays ---------- */
 .uni-datepicker-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -198,7 +197,7 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
-/* ---------- Grade de dias ---------- */
+/* ---------- Day grid ---------- */
 .uni-datepicker-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -239,7 +238,7 @@
   outline-offset: 2px;
 }
 
-/* Dia de mês vizinho */
+/* Day from an adjacent month */
 .uni-datepicker-day-outside {
   color: color-mix(
     in srgb,
@@ -248,7 +247,7 @@
   );
 }
 
-/* Hoje (outline primary, sem preenchimento) */
+/* Today (outline primary, no fill) */
 .uni-datepicker-day-today {
   box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
   color: var(--md-sys-color-primary);
@@ -264,8 +263,8 @@
   );
 }
 
-/* Fim de semana (sábado e domingo) — destaque suave com primary-container.
-   Declarado antes de selected/today para que eles continuem vencendo. */
+/* Weekend (Saturday and Sunday) - subtle highlight with primary-container.
+   Declared before selected/today so they keep winning. */
 .uni-datepicker-day-weekend {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
@@ -294,7 +293,7 @@
   );
 }
 
-/* Dia selecionado (círculo primary) */
+/* Selected day (primary circle) */
 .uni-datepicker-day-selected {
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
@@ -310,7 +309,7 @@
   );
 }
 
-/* Dia desabilitado — on-surface 38% */
+/* Disabled day — on-surface 38% */
 .uni-datepicker-day:disabled {
   color: color-mix(
     in srgb,
@@ -320,7 +319,7 @@
   cursor: not-allowed;
 }
 
-/* ---------- Visão de meses ---------- */
+/* ---------- Months view ---------- */
 .uni-datepicker-months {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -357,7 +356,7 @@
   outline-offset: 2px;
 }
 
-/* Ponto indicando o mês atual */
+/* Dot indicating the current month */
 .uni-datepicker-month-current-dot {
   position: absolute;
   bottom: 8px;
@@ -367,7 +366,7 @@
   background: var(--md-sys-color-primary);
 }
 
-/* ---------- Visão de anos ---------- */
+/* ---------- Years view ---------- */
 .uni-datepicker-years {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -403,21 +402,21 @@
   outline-offset: 2px;
 }
 
-/* Ano atual (outline primary) */
+/* Current year (outline primary) */
 .uni-datepicker-year-current {
   box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
   color: var(--md-sys-color-primary);
   font-weight: 500;
 }
 
-/* Ano selecionado (círculo primary) */
+/* Selected year (primary circle) */
 .uni-datepicker-year-selected {
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
   font-weight: 500;
 }
 
-/* ---------- Barra de ações ---------- */
+/* ---------- Actions bar ---------- */
 .uni-datepicker-actions {
   display: flex;
   align-items: center;
@@ -426,7 +425,7 @@
   padding: 8px 24px 24px;
 }
 
-/* ---------- Estado desabilitado ---------- */
+/* ---------- Disabled state ---------- */
 .uni-datepicker-disabled {
   opacity: 0.38;
   pointer-events: none;
@@ -451,7 +450,7 @@
   font-size: 0.9375rem;
 }
 
-/* ---------- Animações ---------- */
+/* ---------- Animations ---------- */
 @keyframes uni-datepicker-scrim-in {
   from {
     opacity: 0;
@@ -471,7 +470,7 @@
     transform: scale(1);
   }
 }
-/* ===== Responsividade (padrão M3: telas compactas) ===== */
+/* ===== Responsiveness (M3 standard: compact screens) ===== */
 
 @media (min-width: 480px) {
   .uni-datepicker-modal {

@@ -6,7 +6,7 @@ import type { IconProps } from "./BaseSvg";
 export type MoreVertIconProps = IconProps;
 
 /**
- * Ícone "MoreVertIcon" — menu de opções vertical (⋮) — estilo Material 3.
+ * "MoreVertIcon" — vertical overflow menu — Material 3 style.
  *
  * @example <MoreVertIcon />
  */

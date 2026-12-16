@@ -1,14 +1,14 @@
 /**
- * Utilidade de telefone para o TextField (port do web
+ * Phone utility for TextField (port of web
  * `packages/react/src/components/TextField/utils/phone.ts`).
  *
- * Diferença em relação ao web: recebe `text: string` em vez de
- * `React.ChangeEvent<HTMLInputElement>` — a máscara é a mesma
- * (portada sem alteração).
+ * Difference vs web: receives `text: string` instead of
+ * `React.ChangeEvent<HTMLInputElement>` — the mask is the same
+ * (ported unchanged).
  */
 
 export interface ChangePhone {
-  /** Texto cru digitado no input. */
+  /** Raw text typed in the input. */
   text: string;
   setValue: (next: string) => void;
   isCodeCountry?: boolean;
@@ -24,15 +24,15 @@ export const handleChangePhone = ({
   let countryCode = "";
 
   if (isCodeCountry) {
-    // Considera os dois primeiros dígitos como código do país (55)
+    // Treat the first two digits as the country code (55)
     countryCode = numbers.slice(0, 2);
     numbers = numbers.slice(2);
   }
 
-  // Limita o telefone nacional a 11 dígitos
+  // Limit the national phone number to 11 digits
   let phone = numbers.slice(0, 11);
 
-  // Aplica a máscara do telefone
+  // Apply the phone mask
   if (phone.length > 10) {
     phone = phone.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
   } else if (phone.length > 6) {

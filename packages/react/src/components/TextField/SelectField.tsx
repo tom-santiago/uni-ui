@@ -20,39 +20,39 @@ export interface SelectFieldProps {
   size?: TextFieldSize;
   disabled?: boolean;
   label?: string;
-  /** Chave do campo dentro do `Form` (padrão: `label`). Preferir `name`. */
+  /** Field key inside the `Form` (default: `label`). Prefer `name`. */
   name?: string;
-  /** Campo obrigatório: participa da agregação de validade do `Form`. */
+  /** Required field: participates in the `Form` validity aggregation. */
   required?: boolean;
   /**
-   * Validador customizado: recebe o valor selecionado e retorna mensagem
-   * de erro (`string`) ou `undefined` (válido). Participa dos erros do
-   * `Form` (mesmo protocolo do InputField).
+   * Custom validator: receives the selected value and returns an error
+   * message (`string`) or `undefined` (valid). Participates in the
+   * `Form` errors (same protocol as InputField).
    */
   validate?: (value: string) => string | undefined;
   color?: ColorNamesTypes;
   className?: string;
   feedback?: TextFieldFeedback;
   options: TextFieldOption[];
-  /** Valor selecionado (modo controlado). */
+  /** Selected value (controlled mode). */
   value?: string;
   onChange?: (value: string) => void;
   clearable?: boolean;
   shadow?: ShadowProps | string;
   /**
-   * Posição do menu de opções em relação ao campo:
-   * - `"bottom"` (padrão): abre para baixo.
-   * - `"top"`: abre para cima.
-   * - `"left"`: abre para a esquerda.
-   * - `"right"`: abre para a direita.
+   * Position of the options menu relative to the field:
+   * - `"bottom"` (default): opens downward.
+   * - `"top"`: opens upward.
+   * - `"left"`: opens to the left.
+   * - `"right"`: opens to the right.
    */
   menuPosition?: SelectFieldMenuPosition;
 }
 
 /**
- * SelectField — combobox/dropdown Material 3 extraído do TextField.
- * Exibe um input readonly com label flutuante, caret de dropdown (ou
- * botão de limpar) e um menu de opções acessível por teclado (setas,
+ * SelectField — Material 3 combobox/dropdown extracted from TextField.
+ * Shows a readonly input with a floating label, a dropdown caret (or
+ * clear button) and an options menu accessible by keyboard (arrows,
  * Home/End, Enter, Escape).
  */
 export const SelectField: React.FC<SelectFieldProps> = ({
@@ -79,7 +79,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Chave estável do campo no Form (mesmo protocolo do InputField).
+  // Stable field key in the Form (same protocol as InputField).
   const fieldKey = name ?? label ?? id;
   const {
     setFieldValue,
@@ -94,7 +94,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
-  // Valor inicial (quando não controlado) vem de `defaultValues` do Form.
+  // Initial value (when uncontrolled) comes from the Form's `defaultValues`.
   const [internalValue, setInternalValue] = useState(() => {
     const initial = defaultValues?.[fieldKey];
     return initial != null ? String(initial) : "";
@@ -107,16 +107,16 @@ export const SelectField: React.FC<SelectFieldProps> = ({
   const selectDisplayLabel = selectedOption?.label ?? selectValue;
   const hasSelection = selectValue.length > 0;
 
-  // ── Validação (validador do campo > obrigatório vazio > entre campos) ──
+  // ── Validation (field validator > empty required > cross-field) ────────
   const validateMessage = validate?.(selectValue);
   const requiredMessage =
     required && !hasSelection && submitAttempted
-      ? "Campo obrigatório"
+      ? "Required field"
       : undefined;
   const crossMessage = submitAttempted ? crossErrors?.[fieldKey] : undefined;
   const displayMessage = crossMessage ?? (validateMessage ?? requiredMessage);
 
-  // ── Fechar menu por clique fora ou Escape ──────────────────────────────
+  // ── Close menu on outside click or Escape ──────────────────────────────
   useEffect(() => {
     if (!menuOpen) return;
     const handlePointerDown = (e: MouseEvent | TouchEvent) => {
@@ -132,7 +132,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
     };
   }, [menuOpen]);
 
-  // ── Altura M3 (mesma lógica do InputField) ─────────────────────────────
+  // ── M3 height (same logic as InputField) ───────────────────────────────
   const isDense = size === "dense";
   const defaultHeight =
     variant === "outlined" ? (isDense ? 48 : 56) : isDense ? 40 : 56;
@@ -155,7 +155,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
 
   const labelFloated = hasSelection;
 
-  // ── Seleção ────────────────────────────────────────────────────────────
+  // ── Selection ──────────────────────────────────────────────────────────
   const handleSelect = (opt: TextFieldOption) => {
     if (!isControlled) setInternalValue(opt.value);
     onChange?.(opt.value);
@@ -211,19 +211,19 @@ export const SelectField: React.FC<SelectFieldProps> = ({
     }
   };
 
-  // ── Integridade no formulário (mesmo protocolo do InputField) ─────────
-  // Valor vivo registrado no Form a cada seleção/limpeza.
+  // ── Form integrity (same protocol as InputField) ───────────────────────
+  // Live value registered in the Form on every selection/clear.
   useEffect(() => {
     setFieldValue?.(fieldKey, selectValue);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, selectValue]);
-  // `required`: seleção obrigatória (nenhuma seleção = inválido).
+  // `required`: mandatory selection (no selection = invalid).
   useEffect(() => {
     if (!required) return;
     setFieldValidity?.(fieldKey, selectValue.length > 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, required, selectValue]);
-  // Mensagem de erro registrada no Form (validador do campo).
+  // Error message registered in the Form (field validator).
   useEffect(() => {
     setError?.(fieldKey, validateMessage);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -236,7 +236,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
     },
     [],
   );
-  // `reset()` do Form: a seleção interna volta ao valor de `defaultValues`.
+  // The Form's `reset()`: the internal selection returns to the `defaultValues` value.
   const firstResetRun = useRef(true);
   useEffect(() => {
     if (firstResetRun.current) {
@@ -265,7 +265,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
     [className, variant, displayMessage],
   );
 
-  // ── Feedback de apoio: erro > helper (mesma prioridade do InputField) ──
+  // ── Support feedback: error > helper (same priority as InputField) ────
   const supportElement =
     displayMessage !== undefined ? (
       <span
@@ -317,14 +317,14 @@ export const SelectField: React.FC<SelectFieldProps> = ({
           </label>
         )}
 
-        {/* Botão de limpar ou caret de dropdown */}
+        {/* Clear button or dropdown caret */}
         {clearable && hasSelection && !disabled ? (
           <button
             type="button"
             className={styles.icon_right}
-            aria-label="Limpar seleção"
-            // Não rouba o foco ao clicar (mesmo comportamento do limpar
-            // do InputField).
+            aria-label="Clear selection"
+            // Does not steal focus on click (same behavior as the
+            // InputField clear button).
             onMouseDown={(e) => e.preventDefault()}
             onClick={handleClear}
           >
@@ -334,7 +334,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
           <button
             type="button"
             className={`${styles.icon_right} ${menuOpen ? styles.select_caret_open : ""}`}
-            aria-label={menuOpen ? "Fechar opções" : "Abrir opções"}
+            aria-label={menuOpen ? "Close options" : "Open options"}
             aria-expanded={menuOpen}
             onClick={() => {
               setMenuOpen((v) => !v);

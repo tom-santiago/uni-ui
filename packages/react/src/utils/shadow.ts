@@ -1,18 +1,18 @@
 import type { ShadowProps } from "uni-ui-core";
 
 /**
- * Resolve a prop `shadow` (ShadowProps | string) em um valor de `box-shadow`
- * pronto para ser aplicado via CSS custom property.
+ * Resolves the `shadow` prop (ShadowProps | string) into a `box-shadow`
+ * value ready to be applied via CSS custom property.
  *
- * Regras:
- * - `ShadowProps.theme === "none"` → `"none"` (remove a sombra).
- * - `ShadowProps.theme` presente → `var(--shadow-{theme})` (ignora os demais campos).
- * - `ShadowProps` sem `theme` → monta `box-shadow` a partir de position/blur/opacity/spread/inset.
- * - String `"none"` (case-insensitive) → `"none"` (remove a sombra).
- * - String nomeada ("sm" | "md" | "lg", case-insensitive) → `var(--shadow-{key})`.
- * - String numérica ("99") → `var(--shadow-99)`.
- * - String CSS → valor direto.
- * - `undefined`/`null` → `undefined` (o CSS usa o fallback).
+ * Rules:
+ * - `ShadowProps.theme === "none"` -> `"none"` (removes the shadow).
+ * - `ShadowProps.theme` present -> `var(--shadow-{theme})` (other fields ignored).
+ * - `ShadowProps` without `theme` -> builds `box-shadow` from position/blur/opacity/spread/inset.
+ * - String `"none"` (case-insensitive) -> `"none"` (removes the shadow).
+ * - Named string ("sm" | "md" | "lg", case-insensitive) -> `var(--shadow-{key})`.
+ * - Numeric string ("99") -> `var(--shadow-99)`.
+ * - CSS string -> passed through as-is.
+ * - `undefined`/`null` -> `undefined` (CSS uses the fallback).
  */
 export function resolveShadow(
   shadow: ShadowProps | string | undefined | null,

@@ -13,12 +13,12 @@ import type { ColorNamesTypes } from "uni-ui-core";
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 /**
- * Variantes de card. O M3 define apenas Elevated, Filled, Tonal e
- * Outlined — a variante "text" não existe na especificação.
+ * Card variants. M3 defines only Elevated, Filled, Tonal and
+ * Outlined — the "text" variant does not exist in the specification.
  */
 export type CardVariantNamesTypes = "elevated" | "filled" | "tonal" | "outlined";
 
-/** Par de variáveis CSS do par de cor, ou objeto vazio se não aplicável. */
+/** CSS variable pair for the color pair, or an empty object if not applicable. */
 function resolveCardColorVars(
   variant: CardVariantNamesTypes,
   color?: ColorNamesTypes,
@@ -35,27 +35,27 @@ function resolveCardColorVars(
 }
 
 export interface CardProps {
-  /** Variante visual. Padrão: `"filled"`. */
+  /** Visual variant. Default: `"filled"`. */
   variant?: CardVariantNamesTypes;
-  /** Dimensões customizadas do container. */
+  /** Custom container dimensions. */
   dimension?: DimensionProps;
-  /** Desabilita o card (remove a interação, mantém estado anunciado). */
+  /** Disables the card (removes interaction, keeps announced state). */
   disabled?: boolean;
-  /** Título exibido no topo do card como heading. */
+  /** Title displayed at the top of the card as a heading. */
   title?: React.ReactNode;
-  /** Nível do heading do título. Padrão: `"h3"`. */
+  /** Heading level of the title. Default: `"h3"`. */
   titleAs?: HeadingTag;
-  /** Cor do card nas variantes `filled`/`tonal` (padrão `"primary"`). */
+  /** Card color in the `filled`/`tonal` variants (default `"primary"`). */
   color?: ColorNamesTypes;
-  /** Escala de espaçamento/raio/tipografia. Padrão: `"extra_small"`. */
+  /** Spacing/radius/typography scale. Default: `"extra_small"`. */
   padding?: PaddingSizeNamesTypes;
-  /** Ícone exibido à esquerda do conteúdo (decorativo: `aria-hidden`). */
+  /** Icon displayed on the left of the content (decorative: `aria-hidden`). */
   leftIcon?: React.ReactNode;
-  /** Ícone exibido à direita do conteúdo (decorativo: `aria-hidden`). */
+  /** Icon displayed on the right of the content (decorative: `aria-hidden`). */
   rightIcon?: React.ReactNode;
-  /** Conteúdo do card. */
+  /** Card content. */
   children?: React.ReactNode;
-  /** Chamado ao clicar no card (só com card interativo e não desabilitado). */
+  /** Called when the card is clicked (only for interactive, non-disabled cards). */
   onClick?: (event?: React.MouseEvent<HTMLDivElement>) => void;
   className?: string;
 }
@@ -88,9 +88,9 @@ export const Card: React.FC<CardProps> = React.memo(function Card({
     [color, variant, dimension?.height, dimension?.width],
   );
 
-  // Nota de memo: como `children` é um elemento JSX novo a cada render do
-  // pai, o bail-out do memo só ocorre quando o próprio pai memoiza o children
-  // ou re-renderiza com props primitivas idênticas.
+  // Memo note: since `children` is a new JSX element on every parent
+  // render, the memo bail-out only happens when the parent itself memoizes
+  // children or re-renders with identical primitive props.
   const hasClick = Boolean(onClick);
   const interactive = hasClick && !disabled;
 
@@ -103,8 +103,8 @@ export const Card: React.FC<CardProps> = React.memo(function Card({
         variant === "tonal" && styles.tonal,
         variant === "elevated" && styles.elevated,
         disabled && styles.disabled,
-        // Classe global do padding.css — define --padding-y/--padding-x
-        // consumidos pelo container (mesmo padrão do Button).
+        // Global class from padding.css — defines --padding-y/--padding-x
+        // consumed by the container (same pattern as Button).
         `padding-${padding}`,
         typographyClass,
         shapeClass,
@@ -125,9 +125,9 @@ export const Card: React.FC<CardProps> = React.memo(function Card({
     [onClick],
   );
 
-  // O wrapper flex só existe quando há ícones: cards sem ícone entregam o
-  // children direto ao container, preservando fluxos de bloco (parágrafos,
-  // listas) sem forçar linha única.
+  // The flex wrapper only exists when there are icons: cards without icons
+  // pass children straight to the container, preserving block flows
+  // (paragraphs, lists) without forcing a single line.
   const body =
     leftIcon || rightIcon ? (
       <div className={styles.content}>
@@ -149,10 +149,10 @@ export const Card: React.FC<CardProps> = React.memo(function Card({
 
   const TitleTag: React.ElementType = titleAs;
 
-  // Semântica do card com click: role="button" torna o conteúdo interno
-  // presentacional (o heading some da árvore de acessibilidade) — o tradeoff
-  // é coberto pelo aria-labelledby apontando para o título, que garante o
-  // nome acessível do botão.
+  // Semantics of a clickable card: role="button" makes the inner content
+  // presentational (the heading disappears from the accessibility tree) —
+  // the tradeoff is covered by aria-labelledby pointing at the title,
+  // which guarantees the button's accessible name.
   return (
     <div
       className={classes}

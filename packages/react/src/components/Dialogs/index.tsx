@@ -12,107 +12,107 @@ import type { ButtonProps } from "../Button";
 import { CloseIcon } from "../icons";
 
 /**
- * Variantes do diálogo, seguindo o Material Design 3:
- * - `basic`: caixa centralizada com raio de 28dp, largura entre 280dp e 560dp.
- * - `fullscreen`: ocupa toda a tela, com cabeçalho e barra de ações fixos.
+ * Dialog variants, following Material Design 3:
+ * - `basic`: centered box with 28dp radius, width between 280dp and 560dp.
+ * - `fullscreen`: fills the whole screen, with fixed header and actions bar.
  */
 export type DialogsVariant = "basic" | "fullscreen";
 
 /**
- * Tamanhos do diálogo (aplicam-se à largura da variante `basic`):
- * - `small`: largura mínima (280px).
- * - `medium`: largura intermediária (400px).
- * - `large`: largura máxima (560px).
+ * Dialog sizes (apply to the width of the `basic` variant):
+ * - `small`: minimum width (280px).
+ * - `medium`: middle width (400px).
+ * - `large`: maximum width (560px).
  */
 export type DialogsSize = "small" | "medium" | "large";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 /**
- * Configuração de cada botão de ação do diálogo.
- * Extende `ButtonProps` — todas as props do Button são repassadas ao
- * botão (`variant`, `color`, `dimension`, `disabled`, `type` etc.).
- * `isShow` controla a visibilidade; `onClick` recebe o evento e,
- * em seguida, o diálogo é fechado (mesmo comportamento do `onClose`).
+ * Configuration for each dialog action button.
+ * Extends `ButtonProps` - all Button props are passed through to the
+ * button (`variant`, `color`, `dimension`, `disabled`, `type`, etc.).
+ * `isShow` controls visibility; `onClick` receives the event and then
+ * the dialog is closed (same behavior as `onClose`).
  */
 export interface DialogsButtonConfig extends ButtonProps {
   isShow?: boolean;
 }
 
-/** Par de botões de ação: `left` e `right` da barra de ações. */
+/** Pair of action buttons: `left` and `right` of the actions bar. */
 export interface DialogsButtons {
   left?: DialogsButtonConfig;
   right?: DialogsButtonConfig;
 }
 
 export interface DialogsProps {
-  /** Conteúdo do corpo do diálogo (texto, listas, formulários etc.). */
+  /** Dialog body content (text, lists, forms, etc.). */
   children?: React.ReactNode;
-  /** Título do diálogo; quando definido, vira `aria-labelledby` do dialog. */
+  /** Dialog title; when set, it becomes the dialog's `aria-labelledby`. */
   title?: React.ReactNode;
-  /** Tag do título semântico. Padrão: `h2`. */
+  /** Semantic heading tag. Default: `h2`. */
   titleAs?: HeadingTag;
-  /** Ícone de destaque no cabeçalho. Padrão: ícone de fechar. */
+  /** Highlight icon in the header. Default: close icon. */
   icon?: React.ReactNode;
-  /** Botões de ação (`left` e `right`). Omita para não renderizar a barra. */
+  /** Action buttons (`left` and `right`). Omit to skip rendering the bar. */
   buttons?: DialogsButtons;
   /**
-   * Posição dos botões de ação na variante `basic`:
-   * - `"column"` (padrão): empilhados, um em cima do outro,
-   *   com largura total (padrão M3).
-   * - `"row"`: lado a lado, alinhados à direita.
-   * Na variante `fullscreen` as ações são sempre em linha.
+   * Position of the action buttons in the `basic` variant:
+   * - `"column"` (default): stacked, one above the other,
+   *   full width (M3 default).
+   * - `"row"`: side by side, right-aligned.
+   * In the `fullscreen` variant actions are always in a row.
    */
   buttonsActionsDirection?: "column" | "row";
   /**
-   * Posição horizontal dos botões de ação quando `buttonsActionsDirection`
-   * é `"row"` (mesma semântica do `justify-content` do CSS):
-   * - `"between"` (padrão): um botão em cada ponta (equivale a
+   * Horizontal position of the action buttons when `buttonsActionsDirection`
+   * is `"row"` (same semantics as CSS `justify-content`):
+   * - `"between"` (default): one button at each end (equivalent to
    *   `space-between`).
-   * - `"end"`: os botões juntos, lado a lado na ponta final
-   *   (equivale a `flex-end`; padrão M3).
+   * - `"end"`: buttons together, side by side at the end edge
+   *   (equivalent to `flex-end`; M3 default).
    */
   buttonsActionsPosition?: "between" | "end";
-  /** controla a abertura do diálogo. */
+  /** controls the dialog open state. */
   open?: boolean;
-  /** chamado ao fechar (Esc, clique no scrim, botão de fechar ou ações). */
+  /** called on close (Esc, scrim click, close button or actions). */
   onClose?: () => void;
-  /** Variante do diálogo. Padrão: `basic`. */
+  /** Dialog variant. Default: `basic`. */
   variant?: DialogsVariant;
-  /** Largura da variante `basic`. Padrão: `medium`. */
+  /** Width of the `basic` variant. Default: `medium`. */
   size?: DialogsSize;
-  /** sombra do diálogo (elevation M3). */
+  /** dialog shadow (M3 elevation). */
   shadow?: ShadowProps | string;
   /**
-   * Quando `true`, o clique no scrim (área escura ao redor)
-   * fecha o diálogo. Padrão: `true`.
+   * When `true`, clicking the scrim (dark area around) closes the
+   * dialog. Default: `true`.
    */
   closeOnScrimClick?: boolean;
   /**
-   * Quando `true`, a tecla `Escape` fecha o diálogo.
-   * Padrão: `true`.
+   * When `true`, the `Escape` key closes the dialog.
+   * Default: `true`.
    */
   closeOnEscape?: boolean;
   /**
-   * Quando `true`, o foco fica preso dentro do diálogo enquanto aberto
-   * (focus trap) e é restaurado ao elemento anterior ao fechar.
-   * Padrão: `true`.
+   * When `true`, focus is trapped inside the dialog while open
+   * (focus trap) and is restored to the previous element on close.
+   * Default: `true`.
    */
   trapFocus?: boolean;
-  /** classe extra no root (scrim). */
+  /** Extra class on the root (scrim). */
   className?: string;
 }
 
 /**
- * Dialogs — diálogo modal seguindo o Material Design 3.
+ * Dialogs - modal dialog following Material Design 3.
  *
- * Renderizado via portal em `document.body`, com scrim, focus trap,
- * fechamento por Esc/clique no scrim e atributos de acessibilidade
+ * Rendered via portal into `document.body`, with scrim, focus trap,
+ * closing via Esc/scrim click and accessibility attributes
  * (`role="dialog"`, `aria-modal`, `aria-labelledby`).
  *
- * Variantes:
- * - `basic`: caixa centralizada (raio 28dp, 280–560px de largura).
- * - `fullscreen`: tela cheia com cabeçalho e barra de ações fixos.
+ * Variants:
+ * - `basic`: centered box (28dp radius, 280-560px wide).
+ * - `fullscreen`: full screen with fixed header and actions bar.
  */
 export const Dialogs = React.memo(function Dialogs({
   children,
@@ -132,18 +132,18 @@ export const Dialogs = React.memo(function Dialogs({
   trapFocus = true,
   className = "",
 }: DialogsProps) {
-  // Id sanitizado (o React emite ":" no useId, inválido em alguns contextos)
+  // Sanitized id (React emits ":" in useId, invalid in some contexts)
   const titleId = useId().replace(/:/g, "");
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
 
-  // SSR guard: `createPortal(..., document.body)` só roda no cliente.
-  // Sem isso, render server-side com `open` inicial `true` quebra.
+  // SSR guard: `createPortal(..., document.body)` only runs on the client.
+  // Without it, server-side rendering with initial `open` true breaks.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // Elevation da sombra como variável namespaced (--dlg-elevation)
+  // Shadow elevation as a namespaced variable (--dlg-elevation)
   const styleVars = useMemo<React.CSSProperties>(
     () => ({ "--dlg-elevation": resolveShadow(shadow) } as React.CSSProperties),
     [shadow],
@@ -162,8 +162,8 @@ export const Dialogs = React.memo(function Dialogs({
     [variant, size, className],
   );
 
-  // Classes dos botões de ação: tipografia de label padrão + borda outline
-  // (2px) quando a variante é `text` (padrão do layout empilhado do basic).
+  // Action button classes: standard label typography + outline border
+  // (2px) when the variant is `text` (standard for the basic stacked layout).
   const getActionClasses = useCallback(
     (btn?: DialogsButtonConfig) =>
       [
@@ -179,7 +179,7 @@ export const Dialogs = React.memo(function Dialogs({
     onClose?.();
   }, [onClose]);
 
-  // Clique no scrim fecha apenas quando o alvo é o próprio scrim
+  // Scrim click closes only when the target is the scrim itself
   const handleScrimMouseDown = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
       if (closeOnScrimClick && event.target === event.currentTarget) {
@@ -189,7 +189,7 @@ export const Dialogs = React.memo(function Dialogs({
     [closeOnScrimClick, handleRequestClose],
   );
 
-  // Clique nos botões de ação: executa o callback do Button e fecha o diálogo
+  // Action button click: runs the Button callback and closes the dialog
   const handleActionClick = useCallback(
     (onClick?: ButtonProps["onClick"]) =>
       (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -199,7 +199,7 @@ export const Dialogs = React.memo(function Dialogs({
     [handleRequestClose],
   );
 
-  // Fecha com a tecla Escape.
+  // Closes with the Escape key.
   useEffect(() => {
     if (!open || !closeOnEscape) return;
 
@@ -214,7 +214,7 @@ export const Dialogs = React.memo(function Dialogs({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, closeOnEscape, handleRequestClose]);
 
-  // Focus trap + restauração de foco + trava o scroll do fundo.
+  // Focus trap + focus restoration + locks background scroll.
   useEffect(() => {
     if (!open) return;
 
@@ -222,25 +222,26 @@ export const Dialogs = React.memo(function Dialogs({
 
     const dialog = dialogRef.current;
 
-    // Foca o próprio diálogo (não o primeiro botão): assim o X não recebe
-    // anel de foco visível ao abrir, e o Tab avança naturalmente pelo conteúdo.
+    // Focuses the dialog itself (not the first button): this way the X does
+    // not receive a visible focus ring on open, and Tab moves naturally
+    // through the content.
     const focusTimer = window.setTimeout(() => {
       dialog?.focus();
     }, 0);
 
-    // Trap via utilitário compartilhado (mesmo comportamento do drawer do Header).
+    // Trap via shared utility (same behavior as the Header drawer).
     const releaseTrap = trapFocus ? trapTabInside(dialogRef) : () => {};
 
-    // Lock por contador de referência: suporta múltiplos modais simultâneos.
+    // Ref-counted lock: supports multiple simultaneous modals.
     lockScroll();
 
     return () => {
       window.clearTimeout(focusTimer);
       releaseTrap();
       releaseScrollLock();
-      // Devolve o foco ao elemento de origem (manter a acessibilidade) sem
-      // exibir anel de foco visível — `focusVisible: false` evita que o
-      // botão de abrir fique "selecionado" após fechar com Esc.
+      // Returns focus to the source element (keep accessibility) without
+      // showing a focus ring - `focusVisible: false` prevents the open
+      // button from staying "selected" after closing with Esc.
       previouslyFocused.current?.focus?.({
         preventScroll: true,
         focusVisible: false,
@@ -248,7 +249,7 @@ export const Dialogs = React.memo(function Dialogs({
     };
   }, [open, trapFocus]);
 
-  // SSR (Next.js): sem `document`, não há para onde portar o portal.
+  // SSR (Next.js): without `document`, there is nowhere to portal to.
   if (!open || !mounted) return null;
 
   const leftButton = buttons?.left;
@@ -267,8 +268,8 @@ export const Dialogs = React.memo(function Dialogs({
         tabIndex={-1}
       >
         <div className={styles.header}>
-          {/* Ordem do DOM: título primeiro (leitura/ordem de tabulação),
-              botão de fechar por último, à direita (padrão M3). */}
+          {/* DOM order: title first (reading/tab order), close button
+              last, on the right (M3 standard). */}
           {title && (
             <Title id={titleId} className={styles.title}>
               {title}
@@ -277,7 +278,7 @@ export const Dialogs = React.memo(function Dialogs({
           <button
             type="button"
             className={styles.iconButton}
-            aria-label="Fechar diálogo"
+            aria-label="Close dialog"
             onClick={handleRequestClose}
           >
             {icon ?? <CloseIcon />}

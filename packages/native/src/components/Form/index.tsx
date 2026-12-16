@@ -16,7 +16,7 @@ import type {
   FormCrossValidator,
 } from "../../contexts/FormContext";
 
-/** Normaliza `defaultValues` do usuário para o mapa interno de valores. */
+/** Normalizes the user's `defaultValues` into the internal values map. */
 const toFormValues = (defaults?: Partial<Record<string, FormFieldValue>>) =>
   Object.fromEntries(Object.entries(defaults ?? {})) as FormValues;
 
@@ -24,51 +24,50 @@ export interface FormProps<
   T extends FormValues = FormValues,
 > {
   children: React.ReactNode;
-  /** Espaço (px) entre os filhos (padrão: 16). */
+  /** Space (px) between children (default: 16). */
   gap?: number;
   /**
-   * Disparado no submit **apenas quando o formulário é válido** (todos os
-   * campos `required` preenchidos, sem erro de formato e sem erro do
-   * validador `validate`). Callback inline não causa re-render do Form
-   * (é lido via ref internamente).
+   * Fired on submit **only when the form is valid** (all `required`
+   * fields filled, no format error, and no `validate` error). An inline
+   * callback does not re-render the Form (read via ref internally).
    */
   onChange?: (values: Partial<T>) => void;
   /**
-   * Validador **entre campos**: recebe os valores e retorna mensagens de
-   * erro por campo para bloquear o submit (ex.: confirmação de senha).
+   * **Cross-field** validator: receives the values and returns per-field
+   * error messages to block submit (e.g. password confirmation).
    */
   validate?: FormCrossValidator;
-  /** Valores iniciais dos campos (`reset()` volta para eles). */
+  /** Initial field values (`reset()` returns to them). */
   defaultValues?: Partial<T>;
-  /** Referência imperativa: `reset()` e `submit()` (padrão React 19). */
+  /** Imperative handle: `reset()` and `submit()` (React 19 pattern). */
   ref?: React.Ref<FormRef>;
 }
 
-/** Métodos imperativos expostos pelo `ref` do Form. */
+/** Imperative methods exposed by the Form's `ref`. */
 export interface FormRef {
-  /** Restaura `defaultValues` e limpa erros/tocado (campos reiniciam). */
+  /** Restores `defaultValues` and clears errors/touched (fields restart). */
   reset: () => void;
-  /** Envia o formulário programaticamente (mesmas guardas do submit). */
+  /** Submits the form programmatically (same guards as submit). */
   submit: () => void;
 }
 
 /**
- * Form — contêiner de formulário: agrupamento, validação e submit.
+ * Form — form container: grouping, validation, and submit.
  *
- * Port RN fiel da máquina de estados do web
- * (`packages/react/src/components/Form`): mesmos estados (`values`,
+ * Faithful RN port of the web state machine
+ * (`packages/react/src/components/Form`): same state (`values`,
  * `fieldsValidity`, `fieldErrors`, `touched`, `resetToken`,
- * `submitCount`, `submitAttempted`, `isSubmitted`, `isDirty`), mesmas
- * derivações (`isValid`, `crossErrors`, `errors`, `isDirty`) e a mesma
- * gating de submit ("validate all on submit": tentativa bloqueada revela os
- * erros de todos os campos; submit válido dispara `onChange` e limpa o
- * marcador de tentativa).
+ * `submitCount`, `submitAttempted`, `isSubmitted`, `isDirty`), same
+ * derivations (`isValid`, `crossErrors`, `errors`, `isDirty`) and the
+ * same submit gating ("validate all on submit": a blocked attempt reveals
+ * the errors of all fields; a valid submit fires `onChange` and clears
+ * the attempt flag).
  *
- * Diferença estrutural: sem tag `<form>`, o submit vira imperativo —
- * exponha `{ reset, submit }` via `ref` e chame `submit()` no `onPress` do
- * botão de envio (campo obrigatório inválido já derruba `isValid` no
- * contexto, permitindo consumir `isValid` via `useFormContext` para
- * desabilitar o botão).
+ * Structural difference: without a `<form>` tag, submit is imperative —
+ * expose `{ reset, submit }` via `ref` and call `submit()` on the submit
+ * button's `onPress` (an invalid required field already drops `isValid`
+ * in the context, so consumers can read `isValid` via `useFormContext`
+ * to disable the button).
  *
  * @example
  * ```tsx
@@ -76,16 +75,16 @@ export interface FormRef {
  *
  * <Form
  *   ref={formRef}
- *   defaultValues={{ senha: "", confirmacao: "" }}
+ *   defaultValues={{ password: "", confirmation: "" }}
  *   validate={(v) =>
- *     v.senha !== v.confirmacao
- *       ? { confirmacao: "As senhas não conferem" }
+ *     v.password !== v.confirmation
+ *       ? { confirmation: "Passwords do not match" }
  *       : {}
  *   }
  *   onChange={(values) => console.log(values.email)}
  * >
- *   <TextField name="email" label="E-mail" type="email" required />
- *   <Button label="Entrar" onPress={() => formRef.current?.submit()} />
+ *   <TextField name="email" label="Email" type="email" required />
+ *   <Button label="Sign in" onPress={() => formRef.current?.submit()} />
  * </Form>
  * ```
  */
@@ -98,9 +97,9 @@ function FormInner<T extends FormValues = FormValues>(
     [defaultValues],
   );
   const [values, setValues] = useState<FormValues>(initialValues);
-  // Só campos obrigatórios participam da agregação de `isValid`.
+  // Only required fields participate in the `isValid` aggregation.
   const [fieldsValidity, setFieldsValidity] = useState<Record<string, boolean>>({});
-  // Mensagens de erro registradas pelos campos (formato/validate/required).
+  // Error messages registered by fields (format/validate/required).
   const [fieldErrors, setFieldErrors] = useState<FormFieldErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [resetToken, setResetToken] = useState(0);
@@ -108,8 +107,8 @@ function FormInner<T extends FormValues = FormValues>(
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Refs espelhando callbacks: props inline não alteram a identidade dos
-  // handlers estáveis.
+  // Refs mirroring callbacks: inline props do not change the identity
+  // of the stable handlers.
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
   const validateRef = useRef(validate);
@@ -157,8 +156,8 @@ function FormInner<T extends FormValues = FormValues>(
   const hasRequired = Object.keys(fieldsValidity).length > 0;
   const isValid = hasRequired && Object.values(fieldsValidity).every(Boolean);
 
-  // Erros entre campos (validação cruzada): recalculados a cada mudança de
-  // valor — se o usuário corrige, a mensagem some na hora.
+  // Cross-field errors (cross validation): recomputed on every value
+  // change — once the user fixes it, the message disappears right away.
   const crossErrors = useMemo<FormFieldErrors>(() => {
     const result = validateRef.current?.(values);
     if (!result) return {};
@@ -169,14 +168,14 @@ function FormInner<T extends FormValues = FormValues>(
 
   const errors = useMemo<FormFieldErrors>(() => {
     const merged: FormFieldErrors = { ...fieldErrors };
-    // Erros entre campos têm prioridade sobre os do próprio campo.
+    // Cross-field errors take priority over the field's own errors.
     for (const [name, msg] of Object.entries(crossErrors)) {
       if (msg !== undefined) merged[name] = msg;
     }
     return merged;
   }, [fieldErrors, crossErrors]);
 
-  // Algum valor difere do baseline (defaultValues) → formulário "sujo".
+  // Any value differs from the baseline (defaultValues) → form is "dirty".
   const isDirty = useMemo(() => {
     const keys = new Set([
       ...Object.keys(values),
@@ -188,7 +187,7 @@ function FormInner<T extends FormValues = FormValues>(
     return false;
   }, [values, initialValues]);
 
-  // Ref espelhando os dados do submit para o handler ser estável.
+  // Ref mirroring submit data so the handler stays stable.
   const submitDataRef = useRef({
     isValid,
     values,
@@ -200,14 +199,14 @@ function FormInner<T extends FormValues = FormValues>(
     hasErrors: Object.keys(errors).length > 0,
   };
 
-  // Gating único do submit — compartilhado entre o `ref.submit()` e
-  // qualquer gatilho futuro (o web recebe via `onSubmit` do `<form>`).
+  // Single submit gate — shared between `ref.submit()` and any future
+  // trigger (the web one arrives via the `<form>` `onSubmit`).
   const runSubmit = useCallback(() => {
     const data = submitDataRef.current;
     setSubmitCount((c) => c + 1);
     if (!data.isValid || data.hasErrors) {
-      // Tentativa bloqueada: revela os erros de todos os campos (padrão
-      // "validate all on submit" das libs de formulário).
+      // Blocked attempt: reveals the errors of all fields (the
+      // "validate all on submit" pattern from form libraries).
       setSubmitAttempted(true);
       return;
     }
@@ -265,11 +264,11 @@ function FormInner<T extends FormValues = FormValues>(
   );
 }
 
-// `forwardRef` perde a genericidade da função, então a assinatura é
-// reafirmada no cast (o componente continua sendo genérico). O segundo
-// parâmetro é opcional no tipo público: em React 19 `ref` chega via props
-// (FormProps.ref), e uma assinatura exigindo dois argumentos quebra o
-// uso como JSX genérico (TS2786).
+// `forwardRef` loses the function's generics, so the signature is
+// reasserted in the cast (the component remains generic). The second
+// parameter is optional in the public type: in React 19 `ref` arrives
+// via props (FormProps.ref), and a signature requiring two arguments
+// breaks generic JSX usage (TS2786).
 export const Form = forwardRef(FormInner) as (<T extends FormValues = FormValues>(
   props: FormProps<T>,
   ref?: React.Ref<FormRef>,

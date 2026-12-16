@@ -1,8 +1,6 @@
 export { BaseSvg, getSvgPrimitives, Path, Circle, Line, Polyline, Polygon, Rect, G } from "./BaseSvg";
 export type { IconProps, StrokeIconProps, VariantIconProps, IconVisualVariant } from "./BaseSvg";
 
-export { AlertIcon } from "./AlertIcon";
-export type { AlertIconProps } from "./AlertIcon";
 export { ArrowBackIcon } from "./ArrowBackIcon";
 export type { ArrowBackIconProps } from "./ArrowBackIcon";
 export { ArrowDownIcon } from "./ArrowDownIcon";
@@ -41,14 +39,10 @@ export { EditIcon } from "./EditIcon";
 export type { EditIconProps } from "./EditIcon";
 export { ErrorIcon } from "./ErrorIcon";
 export type { ErrorIconProps } from "./ErrorIcon";
-export { ErrorOutlineIcon } from "./ErrorOutlineIcon";
-export type { ErrorOutlineIconProps } from "./ErrorOutlineIcon";
 export { EyeCloseIcon } from "./EyeCloseIcon";
 export type { EyeCloseIconProps } from "./EyeCloseIcon";
 export { EyeOpenIcon } from "./EyeOpenIcon";
 export type { EyeOpenIconProps } from "./EyeOpenIcon";
-export { FavoriteBorderIcon } from "./FavoriteBorderIcon";
-export type { FavoriteBorderIconProps } from "./FavoriteBorderIcon";
 export { FavoriteIcon } from "./FavoriteIcon";
 export type { FavoriteIconProps } from "./FavoriteIcon";
 export { HomeIcon } from "./HomeIcon";

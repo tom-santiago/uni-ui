@@ -28,8 +28,8 @@ import { SelectField } from "./SelectField";
 export type TextFieldVariant = "filled" | "outlined";
 
 /**
- * Altura do campo (M3): padrão 56px; `dense` usa 40px (filled) e
- * 48px (outlined). `dimension.height` tem prioridade sobre o padrão.
+ * Field height (M3): 56px default; `dense` uses 40px (filled) and
+ * 48px (outlined). `dimension.height` takes precedence over the default.
  */
 export type TextFieldSize = "default" | "dense";
 
@@ -62,28 +62,28 @@ export interface TextFieldFeedback {
 }
 
 /**
- * Mensagens de erro padrão por tipo (UX: o usuário sabe o que corrigir).
- * Exibidas no blur — Material Design recomenda validar após a interação,
- * não durante a digitação. Sem mensagem aqui, vale DEFAULT_ERROR_TEXT.
+ * Default error messages per type (UX: the user knows what to fix).
+ * Shown on blur — Material Design recommends validating after the
+ * interaction, not while typing. Without a message here, DEFAULT_ERROR_TEXT applies.
  */
 const TYPE_ERROR_MESSAGES: Partial<Record<TextFieldType, string>> = {
-  email: "E-mail inválido",
-  phone: "Telefone inválido: use DDD + 9 dígitos",
-  date: "Data inválida para o formato selecionado",
+  email: "Invalid email",
+  phone: "Invalid phone: use area code + 9 digits",
+  date: "Invalid date for the selected format",
 };
 
 /**
- * Dicas de formato por tipo (UX: guiar antes do erro). Usadas como
- * placeholder quando o usuário não fornece um — visíveis apenas com o
- * campo em foco e vazio, nunca competindo com o label.
+ * Format hints per type (UX: guide before erroring). Used as the
+ * placeholder when the user does not provide one — visible only while the
+ * field is focused and empty, never competing with the label.
  */
 const TYPE_PLACEHOLDER_HINTS: Partial<Record<TextFieldType, string>> = {
-  email: "nome@exemplo.com",
+  email: "name@example.com",
   phone: "(12) 3456-7890",
-  url: "https://exemplo.com",
+  url: "https://example.com",
 };
 
-/** inputMode por tipo (teclado correto no mobile — M3 recommends constraints). */
+/** inputMode per type (correct keyboard on mobile — M3 recommends constraints). */
 const TYPE_INPUT_MODES: Partial<
   Record<
     TextFieldType,
@@ -98,44 +98,44 @@ const TYPE_INPUT_MODES: Partial<
   search: "search",
 };
 
-/** Opção exibida no menu de seleção (modo `options`). */
+/** Option shown in the selection menu (`options` mode). */
 export interface TextFieldOption {
-  /** Valor retornado em `onChange`. */
+  /** Value returned in `onChange`. */
   value: string;
-  /** Texto exibido no menu. */
+  /** Text displayed in the menu. */
   label: string;
 }
 
 export interface TextFieldProps {
   variant?: TextFieldVariant;
   dimension?: DimensionProps;
-  /** Altura M3 do campo: `dense` reduz para 40/48px. */
+  /** M3 field height: `dense` reduces to 40/48px. */
   size?: TextFieldSize;
   disabled?: boolean;
   label?: string;
   /**
-   * Chave do campo dentro do `Form` (`values`/`FormData`). Omitida, cai no
-   * `label`. Prefira `name`: labels são texto livre e podem colidir entre
-   * seções diferentes do formulário.
+   * Field key inside the `Form` (`values`/`FormData`). Falls back to the
+   * `label` when omitted. Prefer `name`: labels are free text and can
+   * collide across different sections of the form.
    */
   name?: string;
   /**
-   * Campo obrigatório: passa a participar da agregação do `Form` — vazio,
-   * bloqueia o submit (botão `type="submit"` dentro do Form fica
-   * automaticamente desabilitado) e não entra em `values` como válido.
+   * Required field: participates in the `Form` aggregation — empty,
+   * it blocks submit (a `type="submit"` button inside the Form becomes
+   * automatically disabled) and is not counted as valid in `values`.
    */
   required?: boolean;
   /**
-   * Validador customizado do campo: recebe o valor atual e retorna uma
-   * mensagem de erro (`string`) ou `undefined` (válido). Exibida no blur
-   * ou na tentativa de submit; participa da agregação de erros do Form.
-   * Complementa a validação de `required`/tipo.
+   * Custom field validator: receives the current value and returns an
+   * error message (`string`) or `undefined` (valid). Shown on blur or on
+   * a submit attempt; participates in the Form error aggregation.
+   * Complements `required`/type validation.
    */
   validate?: (value: string) => string | undefined;
   color?: ColorNamesTypes;
   /**
-   * Ícone exibido à esquerda: visível enquanto o campo está em foco ou
-   * possui valor digitado; some quando vazio e sem foco.
+   * Icon shown on the left: visible while the field is focused or has a
+   * typed value; disappears when empty and unfocused.
    */
   leftIcon?: React.ReactNode;
   placeholder?: string;
@@ -144,37 +144,37 @@ export interface TextFieldProps {
   feedback?: TextFieldFeedback;
   dateFormat?: DateFormat;
   /**
-   * Contador de caracteres (suporte M3), exibido no slot de texto de
-   * apoio. Com `maxLength`, mostra `atual/máximo`.
+   * Character counter (M3 support), shown in the support text slot.
+   * With `maxLength`, shows `current/max`.
    */
   characterCount?: boolean;
-  /** Limita a digitação do campo. */
+  /** Limits the field input. */
   maxLength?: number;
   /**
-   * Modo seleção: quando informado, o campo vira um dropdown e o clique
-   * abre um menu com as opções para selecionar.
+   * Selection mode: when provided, the field becomes a dropdown and
+   * clicking opens a menu with options to select.
    */
   options?: TextFieldOption[];
   /**
-   * Valor do campo. Informado, o campo vira controlado nos dois modos
-   * (texto e seleção); omitido, o controle é interno.
+   * Field value. When provided, the field becomes controlled in both
+   * modes (text and selection); when omitted, control is internal.
    */
   value?: string;
-  /** Chamado a cada mudança de valor (texto) ou ao escolher/limpar (seleção). */
+  /** Called on every value change (text) or on choose/clear (selection). */
   onChange?: (value: string) => void;
   /**
-   * Modo seleção: exibe um botão de limpar (X) quando há seleção.
-   * Padrão: true.
+   * Selection mode: shows a clear (X) button when there is a selection.
+   * Default: true.
    */
   clearable?: boolean;
   /**
-   * Sombra do menu de opções (modo seleção).
-   * Segue a mesma Convenção dos demais componentes (`ShadowProps | string`).
+   * Shadow of the options menu (selection mode).
+   * Follows the same convention as the other components (`ShadowProps | string`).
    */
   shadow?: ShadowProps | string;
   /**
-   * Posição do menu de opções em relação ao campo (modo seleção):
-   * `"bottom"` (padrão), `"top"`, `"left"` ou `"right"`.
+   * Position of the options menu relative to the field (selection mode):
+   * `"bottom"` (default), `"top"`, `"left"` or `"right"`.
    */
   menuPosition?: import("./SelectField").SelectFieldMenuPosition;
 }
@@ -182,10 +182,10 @@ export interface TextFieldProps {
 const DEFAULT_ERROR_TEXT = "Error";
 
 /**
- * TextField — text field Material 3.
- * - Sem `options`: input de texto (máscaras, validação, senha, etc.).
- * - Com `options`: dropdown/combobox (modo seleção), extraído para
- *   `SelectField` para manter o componente principal enxuto.
+ * TextField — Material 3 text field.
+ * - Without `options`: text input (masks, validation, password, etc.).
+ * - With `options`: dropdown/combobox (selection mode), extracted to
+ *   `SelectField` to keep the main component lean.
  */
 export const TextField: React.FC<TextFieldProps> = (props) =>
   props.options !== undefined ? (
@@ -218,7 +218,7 @@ const InputField: React.FC<TextFieldProps> = ({
   const id = useId();
   const formContext = useFormContext();
 
-  // Chave estável do campo no Form: `name` explícito > label > id gerado.
+  // Stable field key in the Form: explicit `name` > label > generated id.
   const fieldKey = name ?? label ?? id;
   const {
     setFieldValue,
@@ -231,8 +231,8 @@ const InputField: React.FC<TextFieldProps> = ({
     defaultValues,
   } = formContext ?? {};
 
-  // Controlled/uncontrolled: sem `value`, o estado é interno (padrão React).
-  // O valor inicial (quando não controlado) vem de `defaultValues` do Form.
+  // Controlled/uncontrolled: without `value`, state is internal (React default).
+  // The initial value (when uncontrolled) comes from the Form's `defaultValues`.
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState(() => {
     const initial = defaultValues?.[fieldKey];
@@ -242,16 +242,16 @@ const InputField: React.FC<TextFieldProps> = ({
   const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // M3 text field: métricas intrínsecas (56px padrão; 40/48px em `dense`),
-  // sem escala de spacing externa.
+  // M3 text field: intrinsic metrics (56px default; 40/48px in `dense`),
+  // no external spacing scale.
   const isDense = size === "dense";
   const defaultHeight =
     variant === "outlined" ? (isDense ? 48 : 56) : isDense ? 40 : 56;
 
-  // ── Validação ──────────────────────────────────────────────────────────
-  // Invalidade de formato é crua (independe de foco): o registro no Form e
-  // a exibição seguem regras separadas. Padrão Material: prevenir (máscaras)
-  // > reportar (erro no blur), nunca durante a digitação.
+  // ── Validation ─────────────────────────────────────────────────────────
+  // Format invalidity is raw (independent of focus): registration in the
+  // Form and display follow separate rules. Material pattern: prevent
+  // (masks) > report (error on blur), never while typing.
   const isPhoneInvalid =
     type === "phone" && value.length > 0 && !isValidPhone(value);
   const isEmailInvalid =
@@ -261,30 +261,30 @@ const InputField: React.FC<TextFieldProps> = ({
     value.length > 0 &&
     !isValidDate({ date: value, format: dateFormat });
 
-  // Validador customizado do campo: mensagem = inválido, `undefined` = ok.
+  // Custom field validator: message = invalid, `undefined` = ok.
   const validateMessage = validate?.(value);
   const formatMessage =
     isPhoneInvalid || isEmailInvalid || isDateInvalid
       ? (feedback?.error ?? TYPE_ERROR_MESSAGES[type] ?? DEFAULT_ERROR_TEXT)
       : undefined;
-  // Obrigatório vazio: a mensagem só aparece na tentativa de submit (M3:
-  // nunca "brigar" antes da interação), independente de foco.
+  // Empty required field: the message only appears on a submit attempt
+  // (M3: never "fight" before interaction), regardless of focus.
   const requiredMessage =
     required && value.length === 0 && submitAttempted
-      ? (feedback?.error ?? "Campo obrigatório")
+      ? (feedback?.error ?? "Required field")
       : undefined;
-  // Validação entre campos (prop `validate` do Form): exibida após submit
-  // bloqueado — o erro indica OUTRO campo, então não some com o foco aqui.
+  // Cross-field validation (Form's `validate` prop): shown after a blocked
+  // submit — the error points to ANOTHER field, so it does not disappear on focus here.
   const crossMessage = submitAttempted ? crossErrors?.[fieldKey] : undefined;
-  // A mensagem própria do campo cede espaço enquanto em foco (o usuário
-  // está corrigindo); obrigatório/cruzada persistem — explicam o bloqueio.
+  // The field's own message yields space while focused (the user is
+  // fixing it); required/cross-field messages persist — they explain the block.
   const ownMessage = validateMessage ?? formatMessage;
   const displayMessage =
     crossMessage ??
     (!isFocused ? (ownMessage ?? requiredMessage) : requiredMessage);
   const hasError = displayMessage !== undefined;
 
-  // Padrão do projeto (Button): dimension e cor resolvidos em estilo inline.
+  // Project convention (Button): dimension and color resolved in inline style.
   const { height: dimensionHeight, width: dimensionWidth } = dimension ?? {};
   const styleVars = useMemo<React.CSSProperties>(() => {
     const pair = variant === "filled" ? resolveM3ColorPair(color) : null;
@@ -301,9 +301,9 @@ const InputField: React.FC<TextFieldProps> = ({
     };
   }, [color, variant, dimensionHeight, dimensionWidth, defaultHeight]);
 
-  // M3: label flutua ao focar/preencher; placeholder só aparece com o
-  // label flutuado e campo vazio (label e placeholder nunca simultâneos).
-  // UX: sem placeholder do usuário, usa a dica de formato do tipo.
+  // M3: label floats on focus/fill; placeholder appears only when the
+  // label is floated and the field is empty (label and placeholder never together).
+  // UX: without a user placeholder, uses the type's format hint.
   const labelFloated = isFocused || value.length > 0;
   const effectivePlaceholder = placeholder ?? TYPE_PLACEHOLDER_HINTS[type];
   const resolvedPlaceholder = label
@@ -312,7 +312,7 @@ const InputField: React.FC<TextFieldProps> = ({
       : " "
     : effectivePlaceholder;
 
-  // ── Valor/máscaras (controlled ou interno + onChange sempre notificado) ─
+  // ── Value/masks (controlled or internal + onChange always notified) ─
   const setValue = (next: string) => {
     if (!isControlled) setInternalValue(next);
     onChange?.(next);
@@ -341,7 +341,7 @@ const InputField: React.FC<TextFieldProps> = ({
       case "password":
         handleChangePassword({ event, setValue });
         break;
-      // time, url, search e texto simples: valor direto.
+      // time, url, search and plain text: direct value.
       default:
         setValue(event.target.value);
     }
@@ -361,8 +361,8 @@ const InputField: React.FC<TextFieldProps> = ({
     [className, variant, hasError],
   );
 
-  // ── Slot de apoio (M3): erro > contador de caracteres > helper ─────────
-  // UX: mensagem específica por tipo (o que o usuário deve corrigir).
+  // ── Support slot (M3): error > character counter > helper ──────────────
+  // UX: type-specific message (what the user should fix).
   const feedbackId = `${id}-feedback`;
   const supportElement = hasError ? (
     <span
@@ -389,15 +389,15 @@ const InputField: React.FC<TextFieldProps> = ({
     </span>
   ) : null;
 
-  // ── Integridade no formulário: valor, validade, erro e reset ───────────
-  // Valor vivo no Form: notificado a cada mudança do input (o contexto
-  // lê via snapshot atualizado aqui; callbacks do contexto são estáveis).
+  // ── Form integrity: value, validity, error and reset ───────────────────
+  // Live value in the Form: notified on every input change (the context
+  // reads via a snapshot updated here; context callbacks are stable).
   useEffect(() => {
     setFieldValue?.(fieldKey, value);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, value]);
-  // Validade (crua, sem gate de foco): só campos `required` participam da
-  // agregação do Form; os demais nunca bloqueiam o submit.
+  // Validity (raw, no focus gate): only `required` fields participate in
+  // the Form aggregation; the rest never block submit.
   const isFieldValid =
     value.length > 0 &&
     !validateMessage &&
@@ -409,13 +409,13 @@ const InputField: React.FC<TextFieldProps> = ({
     setFieldValidity?.(fieldKey, isFieldValid);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, required, isFieldValid]);
-  // Mensagem de erro do próprio campo (validador/tipo): alimenta o
-  // "validar tudo" na tentativa de submit e o `errors` do contexto.
+  // The field's own error message (validator/type): feeds the
+  // "validate everything" on submit attempt and the context's `errors`.
   useEffect(() => {
     setError?.(fieldKey, validateMessage ?? formatMessage);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldKey, validateMessage, formatMessage]);
-  // Cleanup ao desmontar: o campo sai da agregação e do registro de erros.
+  // Cleanup on unmount: the field leaves the aggregation and the error registry.
   useEffect(
     () => () => {
       if (required) setFieldValidity?.(fieldKey, true);
@@ -424,8 +424,8 @@ const InputField: React.FC<TextFieldProps> = ({
     },
     [],
   );
-  // `reset()` do Form: campos com estado interno voltam ao valor inicial
-  // de `defaultValues` quando o token muda (o caller limpa os controlados).
+  // The Form's `reset()`: fields with internal state return to their
+  // initial `defaultValues` value when the token changes (the caller clears controlled ones).
   const firstResetRun = useRef(true);
   useEffect(() => {
     if (firstResetRun.current) {
@@ -455,9 +455,9 @@ const InputField: React.FC<TextFieldProps> = ({
   return (
     <div className={classes} style={styleVars}>
       <div className={styles.field}>
-        {/* O ícone esquerdo fica visível em foco OU com valor digitado;
-            some apenas quando o campo está vazio e sem foco. Com valor,
-            o label já está flutuado (sem sobreposição com o ícone). */}
+        {/* The left icon stays visible on focus OR with a typed value;
+            it disappears only when the field is empty and unfocused. With a value,
+            the label is already floated (no overlap with the icon). */}
         {labelFloated && leftIcon && (
           <span className={styles.icon_left}>{leftIcon}</span>
         )}
@@ -491,7 +491,7 @@ const InputField: React.FC<TextFieldProps> = ({
           </label>
         )}
 
-        {/* Slot direito (M3): erro > alternância de senha > limpar. */}
+        {/* Right slot (M3): error > password toggle > clear. */}
         {hasError ? (
           <span className={`${styles.icon_right} ${styles.error_icon}`}>
             <ErrorIcon size={20} />
@@ -500,7 +500,7 @@ const InputField: React.FC<TextFieldProps> = ({
           <button
             type="button"
             className={styles.icon_right}
-            aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             onClick={() => setShowPassword((v) => !v)}
           >
             {showPassword ? (
@@ -514,10 +514,10 @@ const InputField: React.FC<TextFieldProps> = ({
             <button
               type="button"
               className={styles.icon_right}
-              aria-label="Limpar campo"
-              // Impede que o botão roube o foco ao clicar: o input perde
-              // o foco (label volta, erro pode aparecer) e nada fica
-              // selecionado após limpar.
+              aria-label="Clear field"
+              // Prevents the button from stealing focus on click: the input
+              // would lose focus (label returns, error may appear) and nothing
+              // would stay selected after clearing.
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => setValue("")}
             >

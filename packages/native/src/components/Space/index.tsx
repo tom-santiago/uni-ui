@@ -7,14 +7,14 @@ import {
 } from "react-native";
 
 /**
- * Valor de espaço aceito pelo componente.
- * - `number`: interpretado como pixels (ex.: `16` → 16).
+ * Spacer value accepted by the component.
+ * - `number`: interpreted as pixels (e.g. `16` → 16).
  */
 export type SpaceValue = number;
 
 /**
- * Cores nomeadas disponíveis para visualizar o espaço ocupado (mesmas
- * cores do Space web — apenas debug, fora de `color` o espaço é invisível).
+ * Named colors available to visualize the occupied space (same colors as
+ * web Space — debug only; without `color` the spacer is invisible).
  */
 export type SpaceColor =
   | "red"
@@ -40,7 +40,7 @@ const SPACE_COLORS: Record<string, string> = {
   gray: "#9ca3af",
 };
 
-/** Dimensões agrupadas do espaçador (mesma API do Space web). */
+/** Grouped spacer dimensions (same API as web Space). */
 export interface SpaceSize {
   height?: number;
   width?: number;
@@ -48,16 +48,16 @@ export interface SpaceSize {
 
 export interface SpaceProps extends RNViewProps {
   /**
-   * Dimensões do espaçador (altura e largura). O valor `0` é respeitado.
+   * Spacer dimensions (height and width). The value `0` is respected.
    */
   size?: SpaceSize;
-  /** Cor de fundo para visualizar o tamanho do espaço (opcional). */
+  /** Background color to visualize the spacer size (optional). */
   color?: SpaceColor;
   flex?: number;
 }
 
 /**
- * Space — espaçador fixo entre elementos, mesma API do Space web.
+ * Space — fixed spacer between elements, same API as web Space.
  *
  * @example
  * ```tsx
@@ -76,7 +76,7 @@ export const Space = React.memo(function Space({
   const width = size?.width;
 
   const inlineStyle = React.useMemo<StyleProp<ViewStyle>>(() => {
-    // `!= null` para que o valor 0 seja respeitado.
+    // `!= null` so the value 0 is respected.
     return {
       ...(flex != null ? { flex } : {}),
       ...(height != null ? { height } : {}),

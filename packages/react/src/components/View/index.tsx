@@ -13,70 +13,72 @@ export type ViewDirection = "row" | "column";
 export interface ViewProps {
   children: React.ReactNode;
   /**
-   * Direção do eixo principal (padrão: `column`, igual ao React Native).
-   * - `column`: filhos empilham de cima para baixo; `flex` divide a ALTURA.
-   * - `row`: filhos ficam um do lado do outro; `flex` divide a LARGURA.
+   * Main axis direction (default: `column`, same as React Native).
+   * - `column`: children stack top to bottom; `flex` divides HEIGHT.
+   * - `row`: children sit side by side; `flex` divides WIDTH.
    */
   direction?: ViewDirection;
   /**
-   * Proporção de espaço que este View ocupa no eixo principal do PAI
-   * (modelo React Native: `flex: N` = `flex-grow: N; flex-shrink: 1; flex-basis: 0%`).
-   * Ex.: `flex={1}` preenche o espaço disponível; `flex={0.2}` ocupa 0,2 partes;
-   * `flex={0}` só encolhe (nunca cresce).
-   * O pai precisa ter um tamanho definido (ex.: `flex={1}` ou
-   * `dimension={{ height }}`) para o espaço existir — como no React Native.
+   * Proportion of space this View takes on the PARENT's main axis
+   * (React Native model: `flex: N` = `flex-grow: N; flex-shrink: 1; flex-basis: 0%`).
+   * E.g.: `flex={1}` fills the available space; `flex={0.2}` takes 0.2 parts;
+   * `flex={0}` only shrinks (never grows).
+   * The parent must have a defined size (e.g. `flex={1}` or
+   * `dimension={{ height }}`) for the space to exist — as in React Native.
    */
   flex?: number;
   /**
-   * Capacidade de encolher quando falta espaço (padrão web: 1; no RN o
-   * padrão também é 1 via `flex`). Use `flexShrink={0}` para nunca encolher.
-   * Só tem efeito quando `flex` está definido.
+   * Ability to shrink when space is tight (web default: 1; in RN the
+   * default is also 1 via `flex`). Use `flexShrink={0}` to never shrink.
+   * Only takes effect when `flex` is defined.
    */
   flexShrink?: number;
   /**
-   * Tamanho base no eixo principal antes de crescer/encolher (número = px).
-   * Só tem efeito quando `flex` está definido. No port RN, ignore esta prop
-   * (o RN define o basis internamente via `flex`).
+   * Base size on the main axis before growing/shrinking (number = px).
+   * Only takes effect when `flex` is defined. In the RN port, ignore this
+   * prop (RN defines the basis internally via `flex`).
    */
   flexBasis?: number;
-  /** Espaço (px) entre os filhos. */
+  /** Space (px) between children. */
   gap?: number;
-  /** Quando `true`, os filhos quebram para a próxima linha quando não couberem. */
+  /** When `true`, children wrap to the next line when they do not fit. */
   wrap?: boolean;
   /**
-   * Cor de fundo (nome do tema). Útil em desenvolvimento para "ver" os
-   * limites do container; em produção os Views normalmente ficam
-   * transparentes (padrão) e esta prop fica sem uso.
+   * Background color (theme name). Useful in development to "see" the
+   * container bounds; in production Views usually stay transparent
+   * (default) and this prop is unused.
    */
   color?: ColorNamesTypes;
   /**
-   * Alinhamento dos filhos em termos absolutos:
-   * - `vertical`: alinhamento no eixo vertical (top/center/bottom).
-   * - `horizontal`: alinhamento no eixo horizontal (left/center/right).
-   * O mapeamento para `justify-content`/`align-items` depende da `direction`.
+   * Alignment of children in absolute terms:
+   * - `vertical`: alignment on the vertical axis (top/center/bottom).
+   * - `horizontal`: alignment on the horizontal axis (left/center/right).
+   * The mapping to `justify-content`/`align-items` depends on `direction`.
    */
   position?: ViewPosition;
   /**
-   * Respiro vertical (top/bottom) em px. Exceção proposital à escala da lib:
-   * o View segue o modelo numérico do React Native (`paddingVertical`).
+   * Vertical padding (top/bottom) in px. Deliberate exception to the
+   * library scale: View follows the React Native numeric model
+   * (`paddingVertical`).
    */
   paddingVertical?: PaddingValuesTypes;
-  /** Respiro horizontal (left/right) em px (mesma exceção do RN). */
+  /** Horizontal padding (left/right) in px (same RN exception). */
   paddingHorizontal?: PaddingValuesTypes;
   /**
-   * Dimensões do View (número = px, ou string como "100%"/"50vh"), incluindo
-   * limites `minWidth/maxWidth/minHeight/maxHeight` (mesmos nomes do RN).
-   * Divergência conhecida no port RN: `width` numérico é fluida no web
-   * (`min(Npx, 100%)`) e seria fixa no RN; `min*`/`max*` são fiéis nos dois.
+   * View dimensions (number = px, or string like "100%"/"50vh"), including
+   * `minWidth/maxWidth/minHeight/maxHeight` limits (same names as RN).
+   * Known divergence in the RN port: numeric `width` is fluid on web
+   * (`min(Npx, 100%)`) and would be fixed in RN; `min*`/`max*` are
+   * faithful on both.
    */
   dimension?: DimensionProps;
   className?: string;
 }
 
-// Valor absoluto → palavra-chave CSS, por eixo (independe da direction).
-// `Record<string, …>` em vez de chaves literais: `main`/`cross` têm a união
-// dos 6 valores (TS não refina por `direction`), então restringir as chaves
-// geraria erro de indexação em runtime-inalcançável.
+// Absolute value -> CSS keyword, per axis (independent of direction).
+// `Record<string, ...>` instead of literal keys: `main`/`cross` have the union
+// of the 6 values (TS does not narrow by `direction`), so restricting the
+// keys would create an indexing error at unreachable runtime.
 type AlignKeyword = Record<string, string>;
 
 const MAIN_ALIGN: AlignKeyword = {
@@ -91,31 +93,32 @@ const CROSS_ALIGN: AlignKeyword = {
 };
 
 /**
- * View — componente de layout unificado, equivalente ao `<View>` do React Native.
+ * View — unified layout component, equivalent to React Native's `<View>`.
  *
- * O `flex` segue o modelo do React Native: divide o espaço do eixo principal do pai
- * (largura em `row`, altura em `column`). Alinhamentos e paddings são aplicados
- * via variáveis CSS locais (`--view-justify/--view-align/--view-py/--view-px`),
- * sem depender de classes globais.
+ * `flex` follows the React Native model: it divides the parent's main-axis
+ * space (width in `row`, height in `column`). Alignments and paddings are
+ * applied via local CSS variables
+ * (`--view-justify/--view-align/--view-py/--view-px`), without relying on
+ * global classes.
  *
  * @example
  * ```tsx
- * // Seções com respiro e espaçamento entre filhos
+ * // Sections with padding and spacing between children
  * <View direction="column" gap={16} paddingHorizontal={24} paddingVertical={16}>
- *   <Button label="Salvar" />
- *   <Button label="Cancelar" />
+ *   <Button label="Save" />
+ *   <Button label="Cancel" />
  * </View>
  *
- * // Pai com tamanho definido (flex: 1 preenche a tela, como no RN)
+ * // Parent with defined size (flex: 1 fills the screen, as in RN)
  * <View direction="column" flex={1}>
- *   <View flex={1} gap={8} wrap>Filhos que quebram linha</View>
+ *   <View flex={1} gap={8} wrap>Children that wrap to next line</View>
  * </View>
  * ```
  */
-// Nota sobre React.memo: `children` é referência nova a cada render do pai,
-// então o memo só protege quando o próprio subtree do View é estável (ex.:
-// listas memoizadas). O ganho real fica nos useMemos abaixo, que evitam
-// re-diff do objeto `style` quando as props primitivas não mudam.
+// Note about React.memo: `children` is a new reference on every parent
+// render, so memo only helps when the View's own subtree is stable (e.g.
+// memoized lists). The real gain is in the useMemos below, which avoid
+// re-diffing the `style` object when primitive props do not change.
 export const View = React.memo(function View({
   children,
   direction = "column",
@@ -131,8 +134,8 @@ export const View = React.memo(function View({
   dimension,
   className,
 }: ViewProps) {
-  // Em `column`, o eixo principal é vertical (justify) e o transversal é
-  // horizontal (align); em `row`, o contrário.
+  // In `column`, the main axis is vertical (justify) and the cross axis is
+  // horizontal (align); in `row`, the opposite.
   const main = direction === "column" ? position?.vertical : position?.horizontal;
   const cross = direction === "column" ? position?.horizontal : position?.vertical;
 
@@ -148,9 +151,9 @@ export const View = React.memo(function View({
     [direction, className],
   );
 
-  // Deps em primitivos (não o objeto `dimension`): callers criam
-  // `dimension={{...}}` inline a cada render e o memo do style precisaria
-  // sobreviver a isso.
+  // Deps on primitives (not the `dimension` object): callers create
+  // `dimension={{...}}` inline on every render and the style memo needs
+  // to survive that.
   const { width, height, minWidth, maxWidth, minHeight, maxHeight } =
     dimension ?? {};
   const inlineStyle = React.useMemo(
@@ -164,9 +167,9 @@ export const View = React.memo(function View({
           minHeight,
           maxHeight,
         }),
-        // !== undefined preserva gap={0}/flex={0} (valores válidos e falsy).
+        // !== undefined preserves gap={0}/flex={0} (valid, falsy values).
         ...(gap !== undefined ? { gap: `${gap}px` } : {}),
-        // wrap false não injeta nada — `nowrap` já é o default do CSS.
+        // wrap false injects nothing — `nowrap` is already the CSS default.
         ...(wrap ? { flexWrap: "wrap" } : {}),
         ...(flex !== undefined ? { flex } : {}),
         ...(flexShrink !== undefined
@@ -175,10 +178,11 @@ export const View = React.memo(function View({
         ...(flexBasis !== undefined
           ? { flexBasis: `${flexBasis}px` }
           : {}),
-        // Variáveis SEMPRE definidas neste nó: variáveis CSS são herdadas,
-        // então omitir uma (ex.: View sem paddingVertical dentro de um pai
-        // com --view-px: 24) faria o valor "vazar" e ser aplicado como
-        // padding/style próprio deste container e de todos os descendentes.
+        // Variables ALWAYS defined on this node: CSS variables are
+        // inherited, so omitting one (e.g. a View without paddingVertical
+        // inside a parent with --view-px: 24) would "leak" the value and
+        // apply it as this container's and all its descendants' own
+        // padding/style.
         "--view-bg":
           color !== undefined ? `var(--md-sys-color-${color})` : "transparent",
         "--view-py":

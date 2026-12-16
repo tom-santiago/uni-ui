@@ -21,59 +21,59 @@ export interface HeaderLink {
 }
 
 export interface HeaderProps {
-  /** Logo ou ícone à esquerda */
+  /** Logo or icon on the left */
   logo?: React.ReactNode;
-  /** Nome da marca / título */
+  /** Brand name / title */
   title?: string;
-  /** Links de navegação */
+  /** Navigation links */
   links?: HeaderLink[];
-  /** Ações à direita (botões, avatares, etc.) */
+  /** Actions on the right (buttons, avatars, etc.) */
   actions?: React.ReactNode;
   /**
-   * Conteúdo extra exibido apenas no drawer mobile, logo abaixo dos
-   * links de navegação (ex.: um <SideMenu> colapsado).
-   * Não é renderizado na barra de navegação do desktop.
+   * Extra content shown only in the mobile drawer, right below the
+   * navigation links (e.g. a collapsed <SideMenu>).
+   * Not rendered in the desktop navigation bar.
    */
   children?: React.ReactNode;
   /**
-   * Sombra do header.
-   * - Objeto `ShadowProps` com `theme` (usa a sombra pré-definida do tema):
-   *   `shadow={{ theme: "md" }}` → `var(--shadow-md)`.
-   *   `shadow={{ theme: "none" }}` → remove a sombra.
-   * - Objeto `ShadowProps` (controle total):
+   * Header shadow.
+   * - `ShadowProps` object with `theme` (uses the theme preset shadow):
+   *   `shadow={{ theme: "md" }}` -> `var(--shadow-md)`.
+   *   `shadow={{ theme: "none" }}` -> removes the shadow.
+   * - `ShadowProps` object (full control):
    *   `shadow={{ position: { vertical: 2 }, blur: 8, opacity: 0.15 }}`
-   * - String nomeada (`"sm"`, `"md"`, `"lg"`, em qualquer maiúscula):
-   *   usa a sombra do tema (`--shadow-lg`).
-   * - String numérica (ex: `"99"`): usa a sombra numerada do tema.
-   * - String CSS: qualquer valor de `box-shadow`
-   *   (ex: "0 2px 8px rgba(0,0,0,0.15)").
+   * - Named string (`"sm"`, `"md"`, `"lg"`, case-insensitive):
+   *   uses the theme shadow (`--shadow-lg`).
+   * - Numeric string (e.g. `"99"`): uses the numbered theme shadow.
+   * - CSS string: any `box-shadow` value
+   *   (e.g. "0 2px 8px rgba(0,0,0,0.15)").
    */
   shadow?: ShadowProps | string;
-  /** Classe CSS extra */
+  /** Additional CSS class. */
   className?: string;
 }
 
-/** Breakpoint mobile do CSS (drawer) — fonte única em JS e CSS. */
+/** Mobile breakpoint from the CSS (drawer) - single source of truth for JS and CSS. */
 const MOBILE_BREAKPOINT = "(max-width: 768px)";
 
 /**
- * Header — barra de navegação Material 3 com drawer mobile.
+ * Header - Material 3 navigation bar with a mobile drawer.
  *
- * - Desktop: barra sticky; a sombra só aparece após rolar (elevação M3
- *   de Top App Bar — flat no topo, elevada no scroll).
- * - Mobile (≤ 768px): hamburger + drawer lateral renderizado em portal
- *   (imune a stacking contexts de ancestors com transform/filter).
- * - Drawer acessível: `role="dialog"`, foco movido para dentro ao abrir,
- *   devolvido ao hamburger ao fechar, `inert`/`visibility` escondem do
- *   teclado quando fechado, Escape fecha e o menu se autocorrige ao
- *   cruzar o breakpoint.
+ * - Desktop: sticky bar; the shadow only appears after scrolling (M3
+ *   Top App Bar elevation - flat at the top, elevated on scroll).
+ * - Mobile (<= 768px): hamburger + side drawer rendered in a portal
+ *   (immune to stacking contexts from ancestors with transform/filter).
+ * - Accessible drawer: `role="dialog"`, focus moved inside on open,
+ *   returned to the hamburger on close, `inert`/`visibility` hide it
+ *   from the keyboard when closed, Escape closes it and the menu
+ *   self-corrects when crossing the breakpoint.
  *
  * @example
  * ```tsx
  * <Header
  *   title="Uni UI"
- *   links={[{ label: "Início", href: "/" }]}
- *   actions={<Button label="Entrar" />}
+ *   links={[{ label: "Home", href: "/" }]}
+ *   actions={<Button label="Sign in" />}
  * />
  * ```
  */
@@ -87,7 +87,7 @@ function HeaderInner({
   className,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  // Elevação M3: sombra só após o usuário rolar a página.
+  // M3 elevation: shadow only after the user scrolls the page.
   const [scrolled, setScrolled] = useState(false);
   const [, setIsMobile] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -97,30 +97,30 @@ function HeaderInner({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
 
-  // Portal: overlay/drawer precisam ir para o <body> para o z-index não
-  // ser capturado por stacking contexts de ancestors (transform/filter).
+  // Portal: overlay/drawer must go to <body> so the z-index is not
+  // captured by ancestor stacking contexts (transform/filter).
   useEffect(() => setMounted(true), []);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const toggleMenu = useCallback(() => setMenuOpen((prev) => !prev), []);
 
-  // ── Elevação no scroll (comportamento M3 de Top App Bar) ───────────────
+  // ── Elevation on scroll (M3 Top App Bar behavior) ──────────────────────
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 0);
-    handleScroll(); // estado inicial correto (página já rolada?)
+    handleScroll(); // correct initial state (page already scrolled?)
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // ── Breakpoint mobile: fonte única de verdade + autocorreção ───────────
-  // Cruzar para desktop com o drawer aberto o fecharia: sem isso o body
-  // ficaria com overflow travado permanentemente.
+  // ── Mobile breakpoint: single source of truth + self-correction ────────
+  // Crossing to desktop with the drawer open would close it: without this
+  // the body would stay with overflow locked permanently.
   useEffect(() => {
     const media = window.matchMedia(MOBILE_BREAKPOINT);
     const handleChange = (e: MediaQueryListEvent) => {
       setIsMobile(e.matches);
-      // Saiu do breakpoint mobile com o drawer aberto → fecha (senão o
-      // lock de scroll do body ficaria travado para sempre).
+      // Left the mobile breakpoint with the drawer open -> close, otherwise
+      // the body scroll lock would stay locked forever.
       if (!e.matches) closeMenu();
     };
     setIsMobile(media.matches);
@@ -129,17 +129,17 @@ function HeaderInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [closeMenu]);
 
-  // ── Abrir/fechar: foca dentro do drawer, prende o Tab no drawer ────────
-  // e devolve ao hamburger. Trap via utilitário compartilhado (mesmo
-  // comportamento dos `Dialogs`). O foco é agendado pós-paint e sem
-  // scroll: no mesmo frame do clique, o browser devolve o foco ao
-  // hamburger após o handler de click rodar.
+  // ── Open/close: focus inside the drawer, trap Tab in the drawer ────────
+  // and return it to the hamburger. Trap via shared utility (same
+  // behavior as `Dialogs`). Focus is scheduled post-paint without
+  // scroll: in the same frame as the click, the browser returns focus to
+  // the hamburger after the click handler runs.
   useEffect(() => {
     if (!menuOpen) return;
-    // O foco entra no drawer só após a transição de abertura (0.3s no
-    // CSS): enquanto a animação corre, `visibility`/`inert` ainda
-    // impedem foco estável. O trap já está ativo desde o clique, então
-    // um Tab antecipado não escapa do drawer.
+    // Focus enters the drawer only after the opening transition (0.3s in
+    // CSS): while the animation runs, `visibility`/`inert` still
+    // prevent stable focus. The trap is already active since the click,
+    // so an early Tab cannot escape the drawer.
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus({ preventScroll: true });
     }, 320);
@@ -151,7 +151,7 @@ function HeaderInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menuOpen]);
 
-  // ── Escape fecha o menu — escuta ativa só com o drawer aberto ──────────
+  // ── Escape closes the menu - listener active only with the drawer open ──
   useEffect(() => {
     if (!menuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -161,10 +161,10 @@ function HeaderInner({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen, closeMenu]);
 
-  // ── Lock de scroll via utilitário compartilhado ─────────────────────────
-  // Mesmos utilitários que Dialogs/TimePicker usam (contador de
-  // referência): o drawer coexiste com um Dialog aberto sem deixar o
-  // body travado no cleanup.
+  // ── Scroll lock via shared utility ──────────────────────────────────────
+  // Same utilities Dialogs/TimePicker use (reference counter): the drawer
+  // coexists with an open Dialog without leaving the body locked
+  // on cleanup.
   useEffect(() => {
     if (!menuOpen) return;
     lockScroll();
@@ -181,10 +181,11 @@ function HeaderInner({
 
   const headerStyle = useMemo<React.CSSProperties>(
     () => ({
-      // Elevação M3 (Top App Bar): no topo, flat; após rolar, ganha a
-      // sombra do tema. A sombra é resolvida em `--header-elevation` para
-      // o CSS controlar quando aplicá-la — `scrolled` aqui é só gatilho
-      // do re-render (a sombra muda no scroll, não o estilo inline).
+      // M3 elevation (Top App Bar): flat at the top; after scrolling, it
+      // gains the theme shadow. The shadow is resolved into
+      // `--header-elevation` so the CSS controls when to apply it -
+      // `scrolled` here is just the re-render trigger (the shadow changes
+      // on scroll, not the inline style).
       "--header-elevation":
         resolveShadow(shadow) ?? "var(--shadow-md, 0 1px 2px rgba(0,0,0,0.05))",
       transition: "box-shadow 0.2s ease",
@@ -192,7 +193,7 @@ function HeaderInner({
     [shadow],
   );
 
-  // Brand compartilhado entre a barra e o drawer (sem duplicar JSX).
+  // Brand shared between the bar and the drawer (no duplicated JSX).
   const brandNode =
     logo || title ? (
       <div className={styles.brand}>
@@ -201,7 +202,7 @@ function HeaderInner({
       </div>
     ) : null;
 
-  // Link de navegação: chave estável (href) — fecha o menu ao clicar.
+  // Navigation link: stable key (href) - closes the menu on click.
   const renderLinks = (itemClass: string, linkClass: string) =>
     links.map((link, i) => (
       <li key={`${link.href}-${i}`} className={itemClass}>
@@ -213,7 +214,7 @@ function HeaderInner({
 
   const drawer = (
     <>
-      {/* Overlay (portal: cobre a página inteira sem stacking context) */}
+      {/* Overlay (portal: covers the whole page without a stacking context) */}
       <div
         className={`${styles.overlay} ${menuOpen ? styles.overlayVisible : ""}`}
         onClick={closeMenu}
@@ -228,10 +229,10 @@ function HeaderInner({
         role="dialog"
         tabIndex={-1}
         aria-modal="true"
-        aria-label={title ?? "Menu de navegação"}
+        aria-label={title ?? "Navigation menu"}
         aria-hidden={!menuOpen}
-        // `inert`: fechado, sai do fluxo de tabulação e da árvore de
-        // acessibilidade (`visibility` no CSS complementa visualmente).
+        // `inert`: when closed, leaves the tab flow and accessibility
+        // tree (`visibility` in CSS complements it visually).
         inert={!menuOpen ? true : undefined}
       >
         <div className={styles.drawerHeader}>
@@ -240,19 +241,19 @@ function HeaderInner({
             ref={closeButtonRef}
             className={styles.closeBtn}
             onClick={closeMenu}
-            aria-label="Fechar menu"
+            aria-label="Close menu"
           >
             ✕
           </button>
         </div>
 
-        <nav className={styles.drawerNav} aria-label="Navegação mobile">
+        <nav className={styles.drawerNav} aria-label="Mobile navigation">
           <ul className={styles.drawerList}>
             {renderLinks(styles.drawerItem, styles.drawerLink)}
           </ul>
         </nav>
 
-        {/* Conteúdo extra (ex.: SideMenu) — apenas no drawer mobile */}
+        {/* Extra content (e.g. SideMenu) - only in the mobile drawer */}
         {children && (
           <div className={styles.drawerChildren}>{children}</div>
         )}
@@ -265,25 +266,25 @@ function HeaderInner({
   return (
     <>
       <header className={headerClasses} style={headerStyle}>
-        {/* Logo + Título */}
+        {/* Logo + title */}
         {brandNode}
 
-        {/* Navegação desktop */}
-        <nav className={styles.nav} aria-label="Navegação principal">
+        {/* Desktop navigation */}
+        <nav className={styles.nav} aria-label="Main navigation">
           <ul className={styles.navList}>
             {renderLinks(styles.navItem, styles.navLink)}
           </ul>
         </nav>
 
-        {/* Ações à direita */}
+        {/* Actions on the right */}
         {actions && <div className={styles.actions}>{actions}</div>}
 
-        {/* Botão hamburger (mobile) */}
+        {/* Hamburger button (mobile) */}
         <button
           ref={hamburgerRef}
           className={styles.hamburger}
           onClick={toggleMenu}
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls={drawerId}
         >
@@ -305,13 +306,13 @@ function HeaderInner({
         </button>
       </header>
 
-      {/* Overlay + drawer em portal: z-index confiável em qualquer tree */}
+      {/* Overlay + drawer in a portal: reliable z-index in any tree */}
       {mounted && createPortal(drawer, document.body)}
     </>
   );
 }
 
-// `React.memo` perde tipagem de retorno do componente; a assinatura é
-// reafirmada (o componente continua memoizado — padrão do Form).
+// `React.memo` loses the component's return type; the signature is
+// reasserted (the component stays memoized - same pattern as Form).
 export const Header = React.memo(HeaderInner) as typeof HeaderInner;
 

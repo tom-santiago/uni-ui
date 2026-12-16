@@ -24,32 +24,32 @@ export interface TimePickerAppearance {
 }
 
 export interface TimePickerProps {
-  /** Valor atual no formato "HH:MM" (24h). */
+  /** Current value in "HH:MM" (24h) format. */
   value?: string;
-  /** Chamado ao confirmar a seleção. */
+  /** Called when the selection is confirmed. */
   onChange?: (value: string) => void;
-  /** Controla a abertura do modal. */
+  /** Controls the modal open state. */
   open?: boolean;
-  /** Chamado ao fechar o modal (cancelar, scrim, Escape). */
+  /** Called when closing the modal (cancel, scrim, Escape). */
   onClose?: () => void;
-  /** Rótulo acessível do componente. */
+  /** Accessible label for the component. */
   label?: string;
-  /** Desabilita a interação. */
+  /** Disables interaction. */
   disabled?: boolean;
-  /** Aparência do componente (tamanho, cor e variante). */
+  /** Appearance of the component (size, color, variant). */
   appearance?: TimePickerAppearance;
-  /** Formato de hora: "24" para relógio 0–23, "12" para relógio 1–12 com AM/PM.
-   *  Quando ommitido, o usuário escolhe entre 24/12 via botões no modal. */
+  /** Hour format: "24" for a 0-23 clock, "12" for a 1-12 clock with AM/PM.
+   *  When omitted, the user chooses between 24/12 via buttons in the modal. */
   hourFormat?: "24" | "12";
-  /** Classes CSS adicionais. */
+  /** Additional CSS classes. */
   className?: string;
-  /** Aparência do texto (cor, peso e tamanho). */
+  /** Text appearance (color, weight and size). */
   text?: TextAppearanceProps;
-  /** Borda personalizada. */
+  /** Custom border. */
   border?: BorderAppearanceProps;
-  /** Sombra do painel. */
+  /** Panel shadow. */
   shadow?: ShadowProps | string;
-  /** Dimensões do painel (altura e largura). */
+  /** Panel dimensions (height and width). */
   dimension?: DimensionProps;
 }
 
@@ -73,7 +73,7 @@ export function TimePicker({
   onChange,
   open = false,
   onClose,
-  label = "Selecione um horário",
+  label = "Select a time",
   disabled = false,
   appearance,
   hourFormat,
@@ -113,36 +113,36 @@ export function TimePicker({
   const [selectedMinute, setSelectedMinute] = useState(parsed?.minute ?? 0);
   const [isAM, setIsAM] = useState(parsed ? parsed.hour < 12 : true);
   const [dialMode, setDialMode] = useState<"hour" | "minute">("hour");
-  // Quando hourFormat não é fornecido, o usuário escolhe 24h ou 12h via botões
+  // When hourFormat is not provided, the user chooses 24h or 12h via buttons
   const [is24hState, setIs24hState] = useState(false);
   const is24h = hourFormat !== undefined ? hourFormat === "24" : is24hState;
 
-  // Texto em edição nos inputs de digitação (vazio = mostra o valor do estado)
+  // Text being edited in the typing inputs (empty = show the state value)
   const [hourText, setHourText] = useState("");
   const [minuteText, setMinuteText] = useState("");
-  // Campo em digitação: controla a exibição da dica abaixo do seletor de hora
+  // Field being typed in: controls showing the hint below the hour picker
   const [typingHint, setTypingHint] = useState<"hour" | "minute" | null>(null);
 
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
 
-  // Intervalos válidos de cada campo conforme o formato selecionado
+  // Valid ranges for each field according to the selected format
   const hourMax = is24h ? 23 : 12;
   const hourMin = is24h ? 0 : 1;
 
-  // Ao sair de um campo de digitação, valida e normaliza o estado
-  // (ex.: "5" -> "05"). O input é controlado pelo React — não há
-  // mutação imperativa de DOM em `input.value`.
+  // When leaving a typing field, validates and normalizes the state
+  // (e.g. "5" -> "05"). The input is controlled by React - there is no
+  // imperative DOM mutation of `input.value`.
   const normalizeTypedText = (mode: "hour" | "minute") => {
     const text = mode === "hour" ? hourText : minuteText;
-    if (!text) return; // vazio: mantém o valor de exibição do estado
+    if (!text) return; // empty: keep the display value from the state
 
     const max = mode === "minute" ? 59 : hourMax;
     const min = mode === "hour" ? hourMin : 0;
     const num = Number(text);
 
-    // Fora do intervalo: mantém o erro visível e o estado intacto.
-    // O botão OK continuará desabilitado até o usuário corrigir.
+    // Out of range: keeps the error visible and the state intact.
+    // The OK button stays disabled until the user fixes it.
     if (num > max || num < min) return;
 
     const normalized = String(num).padStart(2, "0");
@@ -155,18 +155,19 @@ export function TimePicker({
     }
   };
 
-  // Erro de digitação: texto completo (2 dígitos) fora do intervalo válido.
-  // Com 1 dígito não há erro: o segundo pode ainda completar um valor válido
+  // Typing error: complete text (2 digits) outside the valid range.
+  // With 1 digit there is no error: the second digit may still complete
+  // a valid value
   // (ex.: "0" -> "05").
   const hourOutOfRange =
     hourText.length === 2 &&
     (Number(hourText) < hourMin || Number(hourText) > hourMax);
   const minuteOutOfRange = minuteText.length === 2 && Number(minuteText) > 59;
 
-  // Sincroniza o estado interno quando o valor externo muda.
-  // O reset do dial (dialMode/textos) acontece na abertura (abaixo):
-  // atualizações externas de `value` com o picker aberto não devem
-  // trocar o modo de seleção embaixo do usuário.
+  // Syncs internal state when the external value changes.
+  // The dial reset (dialMode/text) happens on open (below):
+  // external updates to `value` while the picker is open must not
+  // switch the selection mode under the user.
   useEffect(() => {
     const p = parseTime(value);
     if (p) {
@@ -176,7 +177,7 @@ export function TimePicker({
     }
   }, [value]);
 
-  // Na abertura do seletor, reseta o estado da interação
+  // On opening the picker, resets the interaction state
   useEffect(() => {
     if (!open) return;
     setDialMode("hour");
@@ -192,8 +193,8 @@ export function TimePicker({
     const panel = panelRef.current;
     panel?.focus();
 
-    // Usa scroll lock com contador de referência para suportar múltiplos
-    // modais simultâneos sem deixar o body travado ao fechar.
+    // Uses ref-counted scroll lock so multiple simultaneous modals
+    // do not leave the body stuck when one closes.
     lockScroll();
 
     return () => {
@@ -202,7 +203,7 @@ export function TimePicker({
     };
   }, [open, variant]);
 
-  // Teclado: Escape fecha, Tab faz ciclo
+  // Keyboard: Escape closes, Tab cycles
   useEffect(() => {
     if (!open || variant !== "modal") return;
 
@@ -278,13 +279,13 @@ export function TimePicker({
     ...resolveDimensionStyle(dimensionResolved),
   } as React.CSSProperties;
 
-  // Estado desabilitado
+  // Disabled state
   if (disabled) {
     return (
       <div className={classNames} aria-disabled="true">
         <span className={styles["timepicker-placeholder"]}>
           <ClockIcon size={16} />
-          {value ? value : "Selecione um horário"}
+          {value ? value : "Select a time"}
         </span>
       </div>
     );
@@ -315,7 +316,7 @@ export function TimePicker({
                 setDialMode("hour");
               }}
               aria-pressed={!is24h}
-              aria-label="Formato 12 horas"
+              aria-label="12-hour format"
             >
               12h
             </button>
@@ -327,7 +328,7 @@ export function TimePicker({
                 setDialMode("hour");
               }}
               aria-pressed={is24h}
-              aria-label="Formato 24 horas"
+              aria-label="24-hour format"
             >
               24h
             </button>
@@ -350,10 +351,11 @@ export function TimePicker({
                 ? hourText.padStart(2, "0")
                 : String(displayHour).padStart(2, "0")}
             </button>
-            {/* Input controlado sobre o botão: mantém o layout intacto e
-                permite digitar (teclado físico ou numérico no mobile)
-                ao clicar/tocar no campo. O valor é sempre derivado do
-                estado React (`hourText`) — sem mutação imperativa de DOM. */}
+            {/* Controlled input over the button: keeps the layout intact
+                and allows typing (physical or on-screen keyboard on
+                mobile) when clicking/tapping the field. The value is
+                always derived from the React state (`hourText`) - no
+                imperative DOM mutation. */}
             <input
               type="text"
               inputMode="numeric"
@@ -367,7 +369,7 @@ export function TimePicker({
                   ? styles["timepicker-time-input-active"]
                   : styles["timepicker-time-input-inactive"]
               }`}
-              aria-label={is24h ? "Digitar hora (0 a 23)" : "Digitar hora (1 a 12)"}
+              aria-label={is24h ? "Type hour (0 to 23)" : "Type hour (1 to 12)"}
               onClick={() => setDialMode("hour")}
               onFocus={() => {
                 setDialMode("hour");
@@ -376,7 +378,7 @@ export function TimePicker({
                   setHourText(String(displayHour).padStart(2, "0"));
               }}
               onChange={(e) => {
-                // Sincroniza o valor digitado (Backspace entre outros) com o estado
+                // Syncs the typed value (Backspace among others) with the state
                 const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
                 setHourText(digits);
                 const num = Number(digits);
@@ -417,7 +419,7 @@ export function TimePicker({
                   ? styles["timepicker-time-input-active"]
                   : styles["timepicker-time-input-inactive"]
               }`}
-              aria-label="Digitar minuto (0 a 59)"
+              aria-label="Type minute (0 to 59)"
               onClick={() => setDialMode("minute")}
               onFocus={() => {
                 setDialMode("minute");
@@ -461,8 +463,8 @@ export function TimePicker({
           </div>
         )}
 
-        {/* Dica de digitação: o espaço já fica reservado (nenhum componente se
-            move); o texto aparece abaixo do seletor de hora ao clicar no campo */}
+        {/* Typing hint: the space is already reserved (nothing shifts);
+            the text appears below the hour picker when clicking the field */}
         <span
           className={
             hourOutOfRange || minuteOutOfRange
@@ -473,23 +475,23 @@ export function TimePicker({
         >
           {hourOutOfRange
             ? is24h
-              ? `Digite um valor de 0 a 23`
-              : `Digite um valor de 1 a 12`
+              ? `Enter a value from 0 to 23`
+              : `Enter a value from 1 to 12`
             : minuteOutOfRange
-              ? "Digite um valor de 0 a 59"
+              ? "Enter a value from 0 to 59"
               : typingHint === "hour"
                 ? is24h
-                  ? "Digite a hora desejada (00 a 23)"
-                  : "Digite a hora desejada (01 a 12)"
+                  ? "Enter the desired hour (00 to 23)"
+                  : "Enter the desired hour (01 to 12)"
                 : typingHint === "minute"
-                  ? "Digite os minutos desejados (00 a 59)"
+                  ? "Enter the desired minutes (00 to 59)"
                   : ""}
         </span>
       </div>
 
       {/* Actions */}
       <div className={styles["timepicker-actions"]}>
-        <Button label="Cancelar" variant="text" onClick={handleCancel} />
+        <Button label="Cancel" variant="text" onClick={handleCancel} />
         <Button
           label="OK"
           variant="filled"

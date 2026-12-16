@@ -12,20 +12,21 @@ import type { DimensionProps } from "uni-ui-core";
 import { resolveDimensionStyle } from "../../utils/dimension";
 
 /**
- * Radio — seguindo o Material 3 (M3) do Google.
+ * Radio - following Google's Material 3 (M3).
  *
- * Mesma estrutura de props e de CSS do componente Button:
- * usa tokens do tema (--md-sys-color-*) e classes CSS Modules,
- * então mudar as props muda as cores e estilos automaticamente.
+ * Same props and CSS structure as the Button component:
+ * uses theme tokens (--md-sys-color-*) and CSS Modules classes,
+ * so changing props changes colors and styles automatically.
  *
- * Estados visuais:
- * - unselected: círculo vazio com borda
- * - selected: círculo preenchido com ponto central
- * - disabled: opacidade reduzida em qualquer estado
+ * Visual states:
+ * - unselected: empty circle with a border
+ * - selected: filled circle with a center dot
+ * - disabled: reduced opacity in any state
  *
- * Acessibilidade:
- * - Usa <input type="radio"> nativo (oculto) para suporte a teclado e leitores de tela.
- * - Agrupamento via `name` (prop nativa do input) para seleção única.
+ * Accessibility:
+ * - Uses a native <input type="radio"> (hidden) for keyboard and
+ *   screen reader support.
+ * - Grouping via `name` (native input prop) for single selection.
  */
 export interface RadioAppearanceProps {
   size?: SizesNamesTypes;
@@ -37,29 +38,29 @@ export interface RadioProps
     React.InputHTMLAttributes<HTMLInputElement>,
     "type" | "size" | "color" | "onChange" | "value" | "checked"
   > {
-  /** Texto exibido ao lado do círculo. */
+  /** Text shown next to the circle. */
   label?: string;
-  /** Cor de destaque (atalho para `appearance.background`). Padrão: "primary". */
+  /** Accent color (shortcut for `appearance.background`). Default: "primary". */
   color?: AccentColorNamesTypes;
-  /** Valor do radio (usado em grupos com `name`). */
+  /** Radio value (used in groups with `name`). */
   value?: string;
   checked?: boolean;
   disabled?: boolean;
-  /** Chamado com o novo valor (boolean) ao selecionar. */
+  /** Called with the new value (boolean) when selected. */
   onChange?: (checked: boolean) => void;
-  /** Classe CSS adicional aplicada ao contêiner. */
+  /** Additional CSS class applied to the container. */
   className?: string;
-  /** Espaço entre o círculo e o rótulo (px). Padrão: 12. */
+  /** Space between the circle and the label (px). Default: 12. */
   gap?: number;
   /** Sombra (ShadowProps | string). */
   shadow?: ShadowProps | string;
-  /** Configuração de aparência agrupada (tamanho e cor de destaque). */
+  /** Grouped appearance config (size and accent color). */
   appearance?: RadioAppearanceProps;
-  /** Aparência do texto (cor, peso e tamanho). */
+  /** Text appearance (color, weight and size). */
   text?: TextAppearanceProps;
-  /** Aparência da borda (cor, estilo e largura). */
+  /** Border appearance (color, style and width). */
   border?: BorderAppearanceProps;
-  /** Dimensões (altura e largura). */
+  /** Dimensions (height and width). */
   dimension?: DimensionProps;
 }
 

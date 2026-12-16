@@ -1,14 +1,14 @@
 /**
- * Utilidade de texto para o TextField (port do web
+ * Text utility for TextField (port of web
  * `packages/react/src/components/TextField/utils/text.ts`).
  *
- * Diferença em relação ao web: recebe `text: string` em vez de
- * `React.ChangeEvent<HTMLInputElement>` — a lógica é a mesma (remove
- * caracteres fora de a–z/A–Z e, opcionalmente, espaços).
+ * Difference vs web: receives `text: string` instead of
+ * `React.ChangeEvent<HTMLInputElement>` — the logic is the same (removes
+ * characters outside a–z/A–Z and, optionally, spaces).
  */
 
 export interface ChangeText {
-  /** Texto cru digitado no input. */
+  /** Raw text typed in the input. */
   text: string;
   setValue: (next: string) => void;
   isAllowSpaces?: boolean;

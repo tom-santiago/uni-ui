@@ -24,15 +24,15 @@ import { ChevronDownIcon } from "../../icons";
 
 /** Um item do accordion. */
 export interface AccordionItem {
-  /** Identificador único do item (usado em `expanded`/`onExpand`). */
+  /** Unique item id (used in `expanded`/`onExpand`). */
   id: string;
-  /** Título exibido no cabeçalho do item. */
+  /** Title shown in the item header. */
   title: React.ReactNode;
-  /** Conteúdo exibido quando o item está expandido. */
+  /** Content shown when the item is expanded. */
   content: React.ReactNode;
-  /** Ícone opcional exibido à esquerda do título. */
+  /** Optional icon shown to the left of the title. */
   icon?: React.ReactNode;
-  /** Desabilita o item (não expande). */
+  /** Disables the item (prevents expansion). */
   disabled?: boolean;
 }
 
@@ -40,38 +40,36 @@ export interface AccordionItem {
 export type AccordionVariant = "list" | "card";
 
 export interface AccordionProps {
-  /** Variante visual do accordion. Padrão: `"list"`. */
+  /** Visual variant of the accordion. Default: `"list"`. */
   variant?: AccordionVariant;
-  /** Dimensões customizadas do container (apenas números = px em RN). */
+  /** Custom container dimensions (numbers only = px in RN). */
   dimension?: DimensionProps;
-  /** Rótulo acessível do grupo. Padrão: "Accordion". */
+  /** Accessible label for the group. Default: "Accordion". */
   label?: string;
-  /** Cor do cabeçalho dos itens (padrão `"primary"`). */
+  /** Item header color (default `"primary"`). */
   color?: ColorNamesTypes;
   padding?: PaddingSizeNamesTypes;
   /** Lista de itens do accordion. */
   items: AccordionItem[];
   /**
-   * Ids dos itens expandidos (controlado).
-   * Se omitido, o componente gerencia o próprio estado (não controlado).
+   * Ids of expanded items (controlled).
+   * When omitted, the component manages its own state (uncontrolled).
    */
   expanded?: string[];
-  /** Chamado com a nova lista de ids expandidos. */
+  /** Called with the new list of expanded ids. */
   onExpand?: (ids: string[]) => void;
-  /** Permite manter vários itens abertos (padrão: um de cada vez). */
+  /** Allows keeping multiple items open (default: one at a time). */
   allowMultiple?: boolean;
-  /** @deprecated Use `allowMultiple`. Mantido por compatibilidade. */
-  multiple?: boolean;
-  /** Exibe divisores entre os itens. Padrão: `true`. */
+  /** Shows dividers between items. Default: `true`. */
   dividers?: boolean;
-  /** Estilo adicional do container. */
+  /** Additional container style. */
   style?: StyleProp<ViewStyle>;
 }
 
-/** Duração da transição de abrir/fechar (casa com os 250ms do CSS web). */
+/** Open/close transition duration (matches the web CSS 250ms). */
 const COLLAPSE_MS = 250;
 
-/** `DimensionProps` → estilo RN (apenas valores numéricos/px se aplicam). */
+/** `DimensionProps` → RN style (only numeric/px values apply). */
 function resolveDimension(dimension?: DimensionProps): ViewStyle {
   const px = (value: number | string | undefined): number | undefined =>
     typeof value === "number" ? value : undefined;
@@ -93,7 +91,7 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
   };
 }
 
-/** Fallbacks M3 (esquema "light") para uso fora de um ThemeProvider. */
+/** M3 fallbacks ("light" scheme) for use outside a ThemeProvider. */
 const FALLBACK = {
   primary: "#6750a4",
   onPrimary: "#ffffff",
@@ -102,28 +100,28 @@ const FALLBACK = {
   shadow: "#000000",
 };
 
-/** Cores decorativas compartilhadas entre as linhas (fixas por design). */
+/** Decorative colors shared across rows (fixed by design). */
 interface RowColors {
-  /** Cor do cabeçalho resolvida (par `bg`/`fg` do token `color`). */
+  /** Resolved header color (`bg`/`fg` pair from the `color` token). */
   headerBg: string;
   headerFg: string;
-  /** Cor dos divisores (outlineVariant). */
+  /** Divider color (outlineVariant). */
   dividerColor: string;
-  /** Fundo do item na variante `card` (surfaceContainer). */
+  /** Item background in the `card` variant (surfaceContainer). */
   cardBg: string;
-  /** Cor da sombra do item `card`. */
+  /** Shadow color of the `card` item. */
   cardShadow: string;
 }
 
 /**
- * Indicador "+/−" da variante `list` — duas barras; a vertical gira e
- * esmaece quando aberto (espelha o `ToggleIcon` do web).
+ * "+/−" indicator for the `list` variant — two bars; the vertical one
+ * rotates and fades when open (mirrors the web `ToggleIcon`).
  */
 const ToggleIcon: React.FC<{ expanded: boolean; color: string }> = ({
   expanded,
   color,
 }) => {
-  // 1 = barra vertical visível a 90deg (fecha em "+"); 0 = some ("−").
+  // 1 = vertical bar visible at 90deg (forms "+"); 0 = hidden ("−").
   const barAnim = React.useRef(new Animated.Value(expanded ? 0 : 1)).current;
   React.useEffect(() => {
     Animated.timing(barAnim, {
@@ -152,7 +150,7 @@ const ToggleIcon: React.FC<{ expanded: boolean; color: string }> = ({
         borderRadius: 14,
         alignItems: "center",
         justifyContent: "center",
-        // Aproximação do state-layer web: sombra a ~12% de opacidade.
+        // Approximation of the web state-layer: shadow at ~12% opacity.
         backgroundColor: "rgba(0,0,0,0.1)",
       }}
     >
@@ -207,25 +205,25 @@ interface AccordionItemRowProps {
   isOpen: boolean;
   variant: AccordionVariant;
   colors: RowColors;
-  /** Exibe divisor superior entre itens. */
+  /** Shows a top divider between items. */
   showDivider: boolean;
-  /** Callback estável de toggle. */
+  /** Stable toggle callback. */
   onToggle: (id: string) => void;
-  /** Estilo adicional da linha. */
+  /** Additional row style. */
   style?: StyleProp<ViewStyle>;
 }
 
 /**
- * Linha do accordion (cabeçalho + painel). Memoizada: só re-renderiza
- * quando as props do item mudam de fato.
+ * Accordion row (header + panel). Memoized: only re-renders when the
+ * item's props actually change.
  */
 const AccordionItemRow: React.FC<AccordionItemRowProps> = React.memo(
   ({ item, isOpen, variant, colors, showDivider, onToggle, style }) => {
     const card = variant === "card";
     const disabled = Boolean(item.disabled);
 
-    // Painel: renderização condicional + fade de entrada (aproximação
-    // nativa da transição de altura do CSS web).
+    // Panel: conditional rendering + fade-in (native approximation of
+    // the web CSS height transition).
     const [mounted, setMounted] = React.useState(isOpen);
     const fadeAnim = React.useRef(new Animated.Value(isOpen ? 1 : 0)).current;
     React.useEffect(() => {
@@ -312,21 +310,20 @@ const AccordionItemRow: React.FC<AccordionItemRowProps> = React.memo(
 AccordionItemRow.displayName = "AccordionItemRow";
 
 /**
- * Accordion — lista de itens expansíveis (Material 3), espelhando o
- * Accordion web: variantes `"list"` (divisores + indicador "+/−") e
- * `"card"` (itens elevados + chevron), controle controlado/não
- * controlado de `expanded` e suporte a `allowMultiple`.
+ * Accordion — list of expansive items (Material 3), mirroring the web
+ * Accordion: `"list"` variants (dividers + "+/−" indicator) and
+ * `"card"` (raised items + chevron), controlled/uncontrolled `expanded`
+ * handling, and `allowMultiple` support.
  *
- * Diferenças em relação ao web em RN:
- * - o painel usa renderização condicional + fade (a transição de altura
- *   via `grid-template-rows` e a compensação de scroll são específicas
- *   de DOM);
- * - as props `className` e de role ARIA não têm análogo direto.
+ * Differences from the web in RN:
+ * - the panel uses conditional rendering + fade (the height transition
+ *   via `grid-template-rows` and the scroll compensation are DOM-only);
+ * - the `className` and ARIA role props have no direct analog.
  *
  * @example
  * ```tsx
  * <Accordion
- *   items={[{ id: "a", title: "Item A", content: <Text>Conteúdo</Text> }]}
+ *   items={[{ id: "a", title: "Item A", content: <Text>Content</Text> }]}
  *   variant="card"
  *   allowMultiple
  * />
@@ -341,16 +338,16 @@ export const Accordion = React.memo(function Accordion({
   color = "primary",
   label = "Accordion",
   allowMultiple,
-  multiple,
   dividers = true,
   padding = "extra_small",
   style,
 }: AccordionProps) {
   const theme = useThemeOptional()?.theme as object | undefined;
-  const multipleEnabled = allowMultiple ?? multiple ?? false;
+  const multipleEnabled = allowMultiple ?? false;
 
-  // Par de cores do cabeçalho (mesma convenção do `resolveM3ColorPair`
-  // do web): token base + contraste `on-*`, com fallbacks M3.
+  // Header color pair (same convention as the web's
+  // `resolveM3ColorPair`): base token + `on-*` contrast, with M3
+  // fallbacks.
   const colors = React.useMemo<RowColors>(() => {
     const pair = theme ? resolveThemeColorPair(theme, color) : null;
     return {
@@ -366,14 +363,14 @@ export const Accordion = React.memo(function Accordion({
     };
   }, [theme, color]);
 
-  // Estado interno (modo não controlado).
+  // Internal state (uncontrolled mode).
   const [internalExpanded, setInternalExpanded] = React.useState<string[]>([]);
 
   const isControlled = expanded !== undefined;
   const expandedIds = isControlled ? expanded : internalExpanded;
 
-  // Espelha o estado atual em ref para o callback de toggle ser estável
-  // (mesmo padrão do Button): as rows memoizadas dependem só dele.
+  // Mirrors current state in a ref so the toggle callback stays stable
+  // (same pattern as Button): the memoized rows depend only on it.
   const stateRef = React.useRef({ expandedIds, isControlled, multipleEnabled, onExpand });
   React.useEffect(() => {
     stateRef.current = { expandedIds, isControlled, multipleEnabled, onExpand };

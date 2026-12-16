@@ -1,87 +1,87 @@
 import { createContext, useContext } from "react";
 
 /**
- * Tipos de valor aceitos por um campo de formulário. Campos nativos da
- * lib (TextField/SelectField) reportam `string`; controles customizados
- * (ex.: um CheckBox integrado via `useFormContext`) podem reportar
- * `boolean`/`number`. Mantém o mapa agnóstico de plataforma — portável
- * para React Native.
+ * Value types accepted by a form field. The library's native fields
+ * (TextField/SelectField) report `string`; custom controls
+ * (e.g. a CheckBox integrated via `useFormContext`) may report
+ * `boolean`/`number`. Keeps the map platform-agnostic — portable
+ * to React Native.
  */
 export type FormFieldValue = string | boolean | number;
 
 /**
- * Valores do formulário — chaves string (o `name` do campo) e valores
- * escalares. Sem tipos de container (array/objeto aninhado) de propósito:
- * o escalar cobre os campos de UI da lib e continua portável para RN.
+ * Form values — string keys (the field's `name`) and scalar values.
+ * No container types (array/nested object) on purpose: scalars cover the
+ * library's UI fields and stay portable to RN.
  */
 export type FormValues = Record<string, FormFieldValue>;
 
 /**
- * Mensagens de erro por campo. `undefined` = campo sem erro. Usado tanto
- * no registro feito pelos campos (`setError`) quanto no resultado dos
- * validadores (por campo e entre campos), retornando em `errors`.
+ * Per-field error messages. `undefined` = field has no error. Used both
+ * when fields register errors (`setError`) and in validator results
+ * (per-field and cross-field), returned in `errors`.
  */
 export type FormFieldErrors = Record<string, string | undefined>;
 
 /**
- * Validador **entre campos**: recebe o snapshot dos valores e retorna as
- * mensagens de erro por campo (`{}`/valores `undefined` = tudo ok). É o
- * mecanismo de validação cruzada — o caso clássico é confirmação de senha:
+ * **Cross-field** validator: receives the values snapshot and returns
+ * per-field error messages (`{}`/`undefined` values = all good). This is
+ * the cross-validation mechanism — the classic case is password confirmation:
  *
  * ```tsx
  * validate={(v) =>
- *   v.senha !== v.confirmacao ? { confirmacao: "As senhas não conferem" } : {}
+ *   v.password !== v.confirmPassword ? { confirmPassword: "Passwords do not match" } : {}
  * }
  * ```
  */
 export type FormCrossValidator = (values: FormValues) => FormFieldErrors;
 
 export interface FormContextProps {
-  /** Snapshot dos valores, atualizado a cada alteração de campo. */
+  /** Values snapshot, updated on every field change. */
   values: FormValues;
-  /** Valores iniciais informados em `defaultValues` (normalizados). */
+  /** Initial values provided in `defaultValues` (normalized). */
   defaultValues: FormValues;
   /**
-   * Registra o valor de um campo. Chame de qualquer controle dentro de um
-   * `Form` (web ou RN): os campos notificam o Form via esta função.
+   * Registers a field value. Call from any control inside a
+   * `Form` (web or RN): fields notify the Form via this function.
    */
   setFieldValue: (name: string, value: FormFieldValue) => void;
   /**
-   * Registra a validade de um campo. Só campos **obrigatórios** (`required`)
-   * entram na agregação; campos opcionais não bloqueiam o submit.
+   * Registers a field's validity. Only **required** fields
+   * count toward the aggregate; optional fields don't block submit.
    */
   setFieldValidity: (name: string, isValid: boolean) => void;
   /**
-   * Registra a mensagem de erro **do próprio campo** (formato, validador
-   * `validate` do campo, obrigatório vazio). `undefined` remove o erro.
+   * Registers the **field's own** error message (format, the field's
+   * `validate` validator, empty required field). `undefined` clears the error.
    */
   setError: (name: string, message: string | undefined) => void;
-  /** Marca o campo como tocado (chamado no blur) — alimenta `touched`. */
+  /** Marks the field as touched (called on blur) — feeds `touched`. */
   markFieldTouched: (name: string) => void;
-  /** true quando há ao menos um campo obrigatório e todos passaram. */
+  /** true when there is at least one required field and all passed. */
   isValid: boolean;
-  /** Mensagens de erro vigentes (campos + validador entre campos). */
+  /** Current error messages (fields + cross-field validator). */
   errors: FormFieldErrors;
   /**
-   * Somente os erros do validador entre campos (`Form validate`) — os
-   * campos usam esta chave separada para exibir a mensagem cruzada sem
-   * lag de registro.
+   * Only cross-field validator errors (`Form validate`) — fields use
+   * this separate key to display the cross-field message without
+   * registration lag.
    */
   crossErrors: FormFieldErrors;
-  /** true após uma tentativa de submit bloqueada (campos revelam erros). */
+  /** true after a blocked submit attempt (fields reveal errors). */
   submitAttempted: boolean;
-  /** true após pelo menos um submit bem-sucedido. */
+  /** true after at least one successful submit. */
   isSubmitted: boolean;
-  /** Número de tentativas de submit (válidas ou não). */
+  /** Number of submit attempts (valid or not). */
   submitCount: number;
-  /** true quando algum valor difere de `defaultValues` (ou do vazio). */
+  /** true when any value differs from `defaultValues` (or from empty). */
   isDirty: boolean;
-  /** Campos que já receberam foco/interação (blur). */
+  /** Fields that received focus/interaction (blur). */
   touched: Record<string, boolean>;
   /**
-   * Incrementado a cada `reset()` do Form. Campos (web ou RN) observam este
-   * token e limpam o próprio estado interno ao detectá-lo — é o mecanismo
-   * de reset imperativo sem acoplamento entre Form e campos.
+   * Incremented on every Form `reset()`. Fields (web or RN) watch this
+   * token and clear their own internal state when it changes — this is
+   * the imperative reset mechanism without coupling Form and fields.
    */
   resetToken: number;
 }
