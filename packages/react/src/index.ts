@@ -25,11 +25,11 @@ export type {
   DateFormat,
 } from "./components/TextField";
 
+export { ButtonGroup } from "./components/ButtonGroup";
 export type {
   ButtonGroupProps,
   ButtonGroupOption,
   ButtonGroupVariantNamesTypes,
-  ButtonGroup,
 } from "./components/ButtonGroup";
 
 export { Form } from "./components/Form";
@@ -68,11 +68,11 @@ export type {
   DividerWidth,
 } from "./components/Divider";
 
+export { Dialogs } from "./components/Dialogs";
 export type {
   DialogsProps,
   DialogsVariant,
   DialogsSize,
-  Dialogs,
   DialogsButtonConfig,
   DialogsButtons,
 } from "./components/Dialogs";
