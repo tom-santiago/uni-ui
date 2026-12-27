@@ -1,4 +1,33 @@
-import { Button, Header, View, TextField, ButtonGroup, CheckBox, Radio, Space, useTheme, Card, Divider, Dialogs, DatePicker, TimePicker, Switch, SideMenu, Accordion, Text, HomeIcon, SearchIcon, NotificationsIcon, SettingsIcon, LogoutIcon, ProfileIcon, MessagesIcon, Form, ScrollHintIndicator } from "../../packages/react/src";
+import {
+  Button,
+  ButtonIcon,
+  Header,
+  View,
+  TextField,
+  ButtonGroup,
+  CheckBox,
+  Radio,
+  Space,
+  useTheme,
+  Card,
+  Divider,
+  Dialogs,
+  DatePicker,
+  TimePicker,
+  Switch,
+  SideMenu,
+  Accordion,
+  Text,
+  HomeIcon,
+  SearchIcon,
+  NotificationsIcon,
+  SettingsIcon,
+  LogoutIcon,
+  ProfileIcon,
+  MessagesIcon,
+  Form,
+  ScrollHintIndicator,
+} from "../../packages/react/src";
 import type { FormRef } from "../../packages/react/src";
 import { useRef, useState } from "react";
 
@@ -38,7 +67,13 @@ function App() {
   // MODO DE USAR: theme.name === darkTheme.name ? "filled" : "outlined",
 
   return (
-    <View direction="column" flex={1} gap={24} paddingHorizontal={24} paddingVertical={16}>
+    <View
+      direction="column"
+      flex={1}
+      gap={24}
+      paddingHorizontal={24}
+      paddingVertical={16}
+    >
       {/* ===== View (unificado, modelo React Native) ===== */}
       <h3>View — direction="row" (flex divide a LARGURA)</h3>
       <View direction="row">
@@ -130,6 +165,7 @@ function App() {
             // }}
           />
           <Button label="Excluir" variant="filled" />
+          <Button label="Excluir" variant="filled" disabled />
           <Button label="Salvar" variant="tonal" dimension={{ width: 400 }} />
           <Button label="Text" variant="text" dimension={{ width: 400 }} />
           <Button
@@ -148,6 +184,18 @@ function App() {
           <Button label="Error" color="error" />
           <Button label="Error container" color="error" variant="tonal" />
         </View>
+
+        {/* ButtonIcon — mesmo configuração do Button, apenas o icone */}
+        <View direction="row" wrap gap={16} paddingVertical={16}>
+          <ButtonIcon icon={<SearchIcon />} label="Pesquisar" />
+          <ButtonIcon icon={<SearchIcon />} label="Excluir" variant="filled" color="error" />
+          <ButtonIcon icon={<HomeIcon />} label="Inicio" variant="tonal" />
+          <ButtonIcon icon={<SettingsIcon />} label="Configuracoes" variant="outlined" />
+          <ButtonIcon icon={<NotificationsIcon />} label="Notificacoes" variant="elevated" />
+          <ButtonIcon icon={<ProfileIcon />} label="Perfil" variant="text" />
+          <ButtonIcon icon={<SearchIcon />} label="Salvando" loading />
+          <ButtonIcon icon={<SearchIcon />} label="Desabilitado" disabled />
+        </View>
       </View>
 
       {/* >> CARD <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */}
@@ -156,38 +204,43 @@ function App() {
           envolta, ela ocupa sua própria linha logo abaixo da seção de Botão. */}
       <View gap={16} paddingVertical={16}>
         <View direction="column" gap={8} color="error" paddingVertical={10}>
-            <h3>Card — Material 3</h3>
-            <Card
-              variant="filled"
-              title="TESTEEE"
-              onClick={() => console.log("Card clicado!")}
-            >
-              Card elevado com sombra, ideal para destacar conteúdo.
-            </Card>
+          <h3>Card — Material 3</h3>
+          <Card
+            variant="filled"
+            title="TESTEEE"
+            onClick={() => console.log("Card clicado!")}
+          >
+            Card elevado com sombra, ideal para destacar conteúdo.
+          </Card>
 
-            <Card title="Normal">Card Normal de boas.</Card>
+          <Card title="Normal">Card Normal de boas.</Card>
 
-            <Card variant="tonal" title="Tonal">
-              Card tonal.
-            </Card>
+          <Card variant="tonal" title="Tonal">
+            Card tonal.
+          </Card>
 
-            <Card variant="outlined" title="Outlined">
-              Card outlined.
-            </Card>
+          <Card variant="outlined" title="Outlined">
+            Card outlined.
+          </Card>
 
-            <Card variant="elevated" title="Elevated">
-              Card elevado.
-            </Card>
+          <Card variant="elevated" title="Elevated">
+            Card elevado.
+          </Card>
 
-            <Card variant="filled" disabled title="Disabled">
-              Card desabilitado.
-            </Card>
+          <Card variant="filled" disabled title="Disabled">
+            Card desabilitado.
+          </Card>
         </View>
       </View>
 
       {/* >> INNPUT <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */}
 
-      <View flex={1} gap={16} position={{ vertical: "center" }} paddingVertical={16}>
+      <View
+        flex={1}
+        gap={16}
+        position={{ vertical: "center" }}
+        paddingVertical={16}
+      >
         <TextField
           // text={{ color: "primary" }}
           label="filled tonal"
@@ -344,7 +397,11 @@ function App() {
               `required` passarem. Botões de ação comum não são afetados. */}
           <View direction="row" gap={8}>
             <Button label="Entrar" type="submit" />
-            <Button label="Limpar" variant="text" onClick={() => formRef.current?.reset()} />
+            <Button
+              label="Limpar"
+              variant="text"
+              onClick={() => formRef.current?.reset()}
+            />
           </View>
         </Form>
       </View>
@@ -546,7 +603,12 @@ function App() {
             <Switch label="Desabilitado" checked disabled />
           </View>
 
-          <View flex={1} gap={16} position={{ vertical: "top" }} paddingVertical={16}>
+          <View
+            flex={1}
+            gap={16}
+            position={{ vertical: "top" }}
+            paddingVertical={16}
+          >
             <Button label="Um" />
             <Button label="Dois" />
           </View>
@@ -936,7 +998,11 @@ function App() {
 
             <View direction="row" position={{ vertical: "top" }} gap={24} wrap>
               {/* Múltiplos itens abertos (padrão) — controlado */}
-              <View flex={1} dimension={{ minWidth: 280, maxWidth: 480 }} gap={8}>
+              <View
+                flex={1}
+                dimension={{ minWidth: 280, maxWidth: 480 }}
+                gap={8}
+              >
                 <h3>Múltiplos (padrão)</h3>
                 <Accordion
                   allowMultiple
@@ -966,7 +1032,11 @@ function App() {
               </View>
 
               {/* Um de cada vez — não controlado */}
-              <View flex={1} dimension={{ minWidth: 280, maxWidth: 480 }} gap={8}>
+              <View
+                flex={1}
+                dimension={{ minWidth: 280, maxWidth: 480 }}
+                gap={8}
+              >
                 <h3>Um de cada vez</h3>
                 <Accordion
                   items={[
@@ -993,7 +1063,11 @@ function App() {
               </View>
 
               {/* Layout card — itens separados como cards */}
-              <View flex={1} dimension={{ minWidth: 280, maxWidth: 480 }} gap={8}>
+              <View
+                flex={1}
+                dimension={{ minWidth: 280, maxWidth: 480 }}
+                gap={8}
+              >
                 <h3>Layout card</h3>
                 <Accordion
                   variant="card"
@@ -1054,7 +1128,11 @@ function App() {
 
             <View direction="row" position={{ vertical: "top" }} gap={24} wrap>
               {/* Variantes de tamanho */}
-              <View flex={1} dimension={{ minWidth: 280, maxWidth: 480 }} gap={8}>
+              <View
+                flex={1}
+                dimension={{ minWidth: 280, maxWidth: 480 }}
+                gap={8}
+              >
                 <h3>Variantes</h3>
                 <Text appearance={{ variant: "h1" }} gutterBottom>
                   Heading 1
@@ -1096,7 +1174,11 @@ function App() {
               </View>
 
               {/* Cores */}
-              <View flex={1} dimension={{ minWidth: 280, maxWidth: 480 }} gap={8}>
+              <View
+                flex={1}
+                dimension={{ minWidth: 280, maxWidth: 480 }}
+                gap={8}
+              >
                 <h3>Cores</h3>
                 <Text appearance={{ variant: "body1" }} gutterBottom>
                   Cor padrão (texto)
@@ -1158,7 +1240,11 @@ function App() {
               </View>
 
               {/* Alinhamento + extras */}
-              <View flex={1} dimension={{ minWidth: 280, maxWidth: 480 }} gap={8}>
+              <View
+                flex={1}
+                dimension={{ minWidth: 280, maxWidth: 480 }}
+                gap={8}
+              >
                 <h3>Alinhamento e extras</h3>
                 <Text
                   appearance={{ variant: "body1", align: "left" }}

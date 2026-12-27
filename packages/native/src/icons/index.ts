@@ -47,6 +47,12 @@ export { FavoriteIcon } from "./FavoriteIcon";
 export type { FavoriteIconProps } from "./FavoriteIcon";
 export { HomeIcon } from "./HomeIcon";
 export type { HomeIconProps } from "./HomeIcon";
+
+export { SunIcon } from "./SunIcon";
+export type { SunIconProps } from "./SunIcon";
+
+export { MoonIcon } from "./MoonIcon";
+export type { MoonIconProps } from "./MoonIcon";
 export { InfoIcon } from "./InfoIcon";
 export type { InfoIconProps } from "./InfoIcon";
 export { LockIcon } from "./LockIcon";

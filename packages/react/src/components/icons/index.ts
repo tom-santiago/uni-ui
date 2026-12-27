@@ -1,5 +1,16 @@
 export { BaseSvg } from "./BaseSvg";
-export type { IconProps, StrokeIconProps, VariantIconProps, IconVisualVariant } from "./BaseSvg";
+export type {
+  IconProps,
+  StrokeIconProps,
+  VariantIconProps,
+  IconVisualVariant,
+} from "./BaseSvg";
+
+export { SunIcon } from "./SunIcon";
+export type { SunIconProps } from "./SunIcon";
+
+export { MoonIcon } from "./MoonIcon";
+export type { MoonIconProps } from "./MoonIcon";
 
 export { ArrowBackIcon } from "./ArrowBackIcon";
 export type { ArrowBackIconProps } from "./ArrowBackIcon";

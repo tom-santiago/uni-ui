@@ -5,6 +5,9 @@ export type {
   ButtonVariantNamesTypes,
 } from "./components/Button";
 
+export { ButtonIcon } from "./components/ButtonIcon";
+export type { ButtonIconProps } from "./components/ButtonIcon";
+
 export { View } from "./components/View";
 export type { ViewProps, ViewDirection } from "./components/View";
 

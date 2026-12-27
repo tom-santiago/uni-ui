@@ -33,6 +33,9 @@ export type {
 export { Button } from "./components/Button";
 export type { ButtonProps, ButtonVariantNamesTypes } from "./components/Button";
 
+export { ButtonIcon } from "./components/ButtonIcon";
+export type { ButtonIconProps } from "./components/ButtonIcon";
+
 export { Card } from "./components/Card";
 export type { CardProps, CardVariantNamesTypes } from "./components/Card";
 

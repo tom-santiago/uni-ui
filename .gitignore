@@ -10,6 +10,7 @@ dist/
 npm-debug.log*
 
 # React Native / iOS / Android
+rn-test-app/
 rn-test-app/ios/
 rn-test-app/android/
 .rn-test-bundle*
@@ -24,3 +25,5 @@ rn-test-app/android/
 Thumbs.db
 .mcp.json
 .kilo/
+theme-converter-site/index.html
+playground/
