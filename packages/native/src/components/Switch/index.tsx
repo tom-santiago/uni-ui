@@ -18,6 +18,7 @@ import type {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
@@ -193,9 +194,9 @@ export const Switch = React.memo(function Switch({
   // Disabled: track surface-container-highest + border outline-variant,
   // handle surface-container-highest, label outline (mirrors web rules).
   const disabledPalette = {
-    track: theme?.surfaceContainerHighest ?? "#E0E0E0",
-    border: theme?.outlineVariant ?? "#CAC4D0",
-    outline: theme?.outline ?? "#79747E",
+    track: theme?.surfaceContainerHighest ?? LIGHT.surfaceContainerHighest,
+    border: theme?.outlineVariant ?? LIGHT.outlineVariant,
+    outline: theme?.outline ?? LIGHT.outline,
   };
   const trackOff = disabled ? disabledPalette.track : (theme?.surfaceVariant ?? "transparent");
   const trackBorderWidth = border?.width ?? 2;
@@ -298,7 +299,7 @@ export const Switch = React.memo(function Switch({
             // Core uses weight numbers (CSS format); the cast only aligns the types.
             fontWeight: text?.weight as TextStyle["fontWeight"],
             // Web CSS keeps the label in on-surface; disabled uses outline.
-            color: disabled ? (theme?.outline ?? "#79747E") : theme?.onSurface,
+            color: disabled ? (theme?.outline ?? LIGHT.outline) : theme?.onSurface,
           }}
         >
           {label}

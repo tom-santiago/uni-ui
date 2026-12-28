@@ -17,6 +17,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import { CheckIcon } from "../../icons";
 
@@ -82,13 +83,13 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
 
 /** M3 fallbacks ("light" scheme) for use outside a ThemeProvider. */
 const FALLBACK = {
-  primary: "#65558F",
-  onSurface: "#1D1B20",
-  outline: "#79747E",
-  outlineVariant: "#CAC4CF",
-  surfaceContainer: "#F2ECF4",
-  primaryContainer: "#E9DDFF",
-  onPrimaryContainer: "#4D3D75",
+  primary: LIGHT.primary,
+  onSurface: LIGHT.onSurface,
+  outline: LIGHT.outline,
+  outlineVariant: LIGHT.outlineVariant,
+  surfaceContainer: LIGHT.surfaceContainer,
+  primaryContainer: LIGHT.primaryContainer,
+  onPrimaryContainer: LIGHT.onPrimaryContainer,
 };
 
 /** Segment frame thickness (same as outlined TextField, 2dp). */

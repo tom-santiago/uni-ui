@@ -18,6 +18,7 @@ import type {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
@@ -174,9 +175,9 @@ export const Radio = React.memo(function Radio({
   // Disabled: circle surface-container-highest, border outline-variant,
   // dot surface-container-highest, label outline (mirrors web rules).
   const disabledPalette = {
-    box: theme?.surfaceContainerHighest ?? "#E0E0E0",
-    border: theme?.outlineVariant ?? "#CAC4D0",
-    outline: theme?.outline ?? "#79747E",
+    box: theme?.surfaceContainerHighest ?? LIGHT.surfaceContainerHighest,
+    border: theme?.outlineVariant ?? LIGHT.outlineVariant,
+    outline: theme?.outline ?? LIGHT.outline,
   };
   const borderWidth = border?.width ?? DEFAULT_BORDER_WIDTH;
   const borderColor = disabled
@@ -190,7 +191,7 @@ export const Radio = React.memo(function Radio({
 
   // Text (Radio.module.css: 14px, onSurface).
   const textColor = disabled
-    ? (theme?.outline ?? "#79747E")
+    ? (theme?.outline ?? LIGHT.outline)
     : text?.color
       ? (theme
           ? resolveThemeColor(theme, TEXT_COLOR_TOKEN[text.color])

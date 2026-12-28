@@ -17,6 +17,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import type { ButtonVariantNamesTypes } from "../Button";
 
@@ -57,13 +58,13 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 // M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
-  primary: "#6750a4",
-  onPrimary: "#ffffff",
-  outline: "#79747e",
-  outlineVariant: "#cac4d0",
-  surfaceContainerHigh: "#ece6f0",
-  surfaceContainerHighest: "#e0e0e0",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onPrimary: LIGHT.onPrimary,
+  outline: LIGHT.outline,
+  outlineVariant: LIGHT.outlineVariant,
+  surfaceContainerHigh: LIGHT.surfaceContainerHigh,
+  surfaceContainerHighest: LIGHT.surfaceContainerHighest,
+  shadow: LIGHT.shadow,
 };
 
 /** Contrast pair color per variant (undefined when transparent). */

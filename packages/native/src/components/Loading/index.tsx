@@ -11,6 +11,7 @@ import {
 } from "react-native";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
@@ -328,10 +329,14 @@ export const Loading = React.memo(function Loading({
     typeof overlay === "object" ? overlay.opacity ?? 0.7 : 0.7;
 
   // Theme name OR color literal (hex) — tries to resolve in the theme first.
+  // Both call sites use "surface" as the fallback token, so the hardcoded
+  // fallback matches it.
   const resolveBg = React.useCallback(
     (name: string | undefined, fallbackToken: string): string => {
       if (!name) {
-        return resolveThemeColor(theme ?? {}, fallbackToken) ?? "#ffffff";
+        return (
+          resolveThemeColor(theme ?? {}, fallbackToken) ?? LIGHT.surface
+        );
       }
       return resolveThemeColor(theme ?? {}, name) ?? name;
     },
@@ -390,7 +395,7 @@ export const Loading = React.memo(function Loading({
           style={{
             fontSize: 14,
             fontWeight: "500",
-            color: resolveThemeColor(theme ?? {}, "onSurface") ?? "#1d1b20",
+            color: resolveThemeColor(theme ?? {}, "onSurface") ?? LIGHT.onSurface,
           }}
         >
           {label}

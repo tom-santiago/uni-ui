@@ -20,6 +20,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 import { CloseIcon, MenuIcon } from "../../icons";
 
@@ -130,7 +131,7 @@ function HeaderInner({
     () =>
       elevationLevel === 0
         ? undefined
-        : getNativeShadowStyle(elevationLevel, theme?.outline ?? "#000000"),
+        : getNativeShadowStyle(elevationLevel, theme?.outline ?? LIGHT.shadow),
     [elevationLevel, theme?.outline],
   );
 
@@ -161,7 +162,7 @@ function HeaderInner({
           <RNText
             style={[
               styles.title,
-              { color: theme?.onSurface ?? "#1c1b1f" },
+              { color: theme?.onSurface ?? LIGHT.onSurface },
               titleStyle,
             ]}
           >
@@ -172,10 +173,10 @@ function HeaderInner({
     ) : null;
 
   const surface = useMemo(
-    () => resolveThemeColor(theme ?? {}, "surface") ?? "#fef7ff",
+    () => resolveThemeColor(theme ?? {}, "surface") ?? LIGHT.surface,
     [theme],
   );
-  const onSurfaceVariant = theme?.onSurfaceVariant ?? "#49454f";
+  const onSurfaceVariant = theme?.onSurfaceVariant ?? LIGHT.onSurfaceVariant;
 
   const barStyle = useMemo<ViewStyle>(
     () => ({
@@ -209,7 +210,7 @@ function HeaderInner({
             pressed && { opacity: 0.6 },
           ]}
         >
-          <MenuIcon size={24} color={theme?.onSurface ?? "#1c1b1f"} />
+          <MenuIcon size={24} color={theme?.onSurface ?? LIGHT.onSurface} />
         </Pressable>
       </RNView>
 
@@ -269,7 +270,7 @@ function HeaderInner({
                     <RNText
                       style={[
                         styles.drawerLinkLabel,
-                        { color: theme?.onSurface ?? "#1c1b1f" },
+                        { color: theme?.onSurface ?? LIGHT.onSurface },
                       ]}
                     >
                       {link.label}

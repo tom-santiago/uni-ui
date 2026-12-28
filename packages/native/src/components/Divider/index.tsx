@@ -14,6 +14,7 @@ import type {
 import { getPadding } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /**
@@ -74,7 +75,7 @@ export const Divider = React.memo(function Divider({
     const [py, px] = getPadding(padding);
     const fallback =
       (themeContext?.theme as unknown as Record<string, string> | undefined)
-        ?.outlineVariant ?? "#cac4d0";
+        ?.outlineVariant ?? LIGHT.outlineVariant;
 
     return {
       ...(vertical ? { width: line, height: "100%" } : { height: line, width: "100%" }),

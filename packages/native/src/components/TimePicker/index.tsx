@@ -23,6 +23,7 @@ import type { TextAppearanceProps } from "uni-ui-core";
 import { Button } from "../Button";
 import { ClockIcon } from "../../icons";
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /** Variantes do seletor: overlay centralizado (`modal`) ou painel inline (`docked`). */
@@ -78,18 +79,18 @@ export interface TimePickerProps {
 
 // M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
-  primary: "#65558F",
-  onPrimary: "#FFFFFF",
-  secondaryContainer: "#E8DEF8",
-  onSecondaryContainer: "#4A4458",
-  surfaceContainerHigh: "#ECE6EE",
-  surfaceContainerHighest: "#E0E0E0",
-  onSurface: "#1D1B20",
-  onSurfaceVariant: "#49454E",
-  outline: "#7A757F",
-  error: "#BA1A1A",
-  scrim: "#000000",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onPrimary: LIGHT.onPrimary,
+  secondaryContainer: LIGHT.secondaryContainer,
+  onSecondaryContainer: LIGHT.onSecondaryContainer,
+  surfaceContainerHigh: LIGHT.surfaceContainerHigh,
+  surfaceContainerHighest: LIGHT.surfaceContainerHighest,
+  onSurface: LIGHT.onSurface,
+  onSurfaceVariant: LIGHT.onSurfaceVariant,
+  outline: LIGHT.outline,
+  error: LIGHT.error,
+  scrim: LIGHT.scrim,
+  shadow: LIGHT.shadow,
 };
 
 function parseTime(value?: string): { hour: number; minute: number } | null {

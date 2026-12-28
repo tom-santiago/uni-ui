@@ -19,6 +19,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 
 /** Card variants (M3 defines only these four — same as web). */
@@ -77,14 +78,14 @@ export interface CardProps {
 }
 
 const FALLBACK = {
-  primary: "#6750a4",
-  onPrimary: "#ffffff",
-  onSurface: "#1d1b20",
-  outline: "#79747e",
-  outlineVariant: "#cac4d0",
-  surfaceContainerHigh: "#ece6f0",
-  surfaceContainerHighest: "#e0e0e0",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onPrimary: LIGHT.onPrimary,
+  onSurface: LIGHT.onSurface,
+  outline: LIGHT.outline,
+  outlineVariant: LIGHT.outlineVariant,
+  surfaceContainerHigh: LIGHT.surfaceContainerHigh,
+  surfaceContainerHighest: LIGHT.surfaceContainerHighest,
+  shadow: LIGHT.shadow,
 };
 
 /** Base container style per variant (literal theme colors). */

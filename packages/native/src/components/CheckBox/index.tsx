@@ -10,6 +10,7 @@ import {
 import type { ColorNamesTypes, DimensionProps } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import {
   resolveThemeColor,
   resolveThemeColorPair,
@@ -121,9 +122,9 @@ export const CheckBox = React.memo(function CheckBox({
   // Disabled: box surface-container-highest, border outline-variant,
   // label outline (mirrors the web disabled rules).
   const disabledPalette = {
-    box: theme?.surfaceContainerHighest ?? "#E0E0E0",
-    border: theme?.outlineVariant ?? "#CAC4D0",
-    outline: theme?.outline ?? "#79747E",
+    box: theme?.surfaceContainerHighest ?? LIGHT.surfaceContainerHighest,
+    border: theme?.outlineVariant ?? LIGHT.outlineVariant,
+    outline: theme?.outline ?? LIGHT.outline,
   };
   const borderColor = disabled ? disabledPalette.border : accentColor;
   const labelColor = disabled

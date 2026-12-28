@@ -21,6 +21,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 
 export type ButtonVariantNamesTypes =
@@ -94,20 +95,20 @@ export interface ButtonProps {
 
 // M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
-  primary: "#6750a4",
-  onPrimary: "#ffffff",
-  outline: "#79747e",
-  outlineVariant: "#cac4d0",
-  surfaceContainerHigh: "#ece6f0",
-  surfaceContainerHighest: "#e0e0e0",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onPrimary: LIGHT.onPrimary,
+  outline: LIGHT.outline,
+  outlineVariant: LIGHT.outlineVariant,
+  surfaceContainerHigh: LIGHT.surfaceContainerHigh,
+  surfaceContainerHighest: LIGHT.surfaceContainerHighest,
+  shadow: LIGHT.shadow,
 };
 
 // Disabled state palette (mirrors web Button.module.css disabled rules).
 const DISABLED = {
-  bg: "#e0e0e0", // surface-container-highest
-  fg: "#79747e", // outline
-  border: "#cac4d0", // outline-variant
+  bg: LIGHT.surfaceContainerHighest, // surface-container-highest
+  fg: LIGHT.outline, // outline
+  border: LIGHT.outlineVariant, // outline-variant
 };
 
 /** Contrast pair color per variant (undefined when transparent). */

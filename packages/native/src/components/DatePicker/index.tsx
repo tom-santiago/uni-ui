@@ -29,6 +29,7 @@ import {
   ChevronRightIcon,
 } from "../../icons";
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 
 /** Variantes do seletor: overlay centralizado (`modal`) ou painel inline (`docked`). */
@@ -103,17 +104,17 @@ const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 // M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
-  primary: "#65558F",
-  onPrimary: "#FFFFFF",
-  primaryContainer: "#E9DDFF",
-  onPrimaryContainer: "#4D3D75",
-  surfaceContainerHigh: "#ECE6EE",
-  surfaceContainerHighest: "#E0E0E0",
-  onSurface: "#1D1B20",
-  onSurfaceVariant: "#49454E",
-  outline: "#7A757F",
-  scrim: "#000000",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onPrimary: LIGHT.onPrimary,
+  primaryContainer: LIGHT.primaryContainer,
+  onPrimaryContainer: LIGHT.onPrimaryContainer,
+  surfaceContainerHigh: LIGHT.surfaceContainerHigh,
+  surfaceContainerHighest: LIGHT.surfaceContainerHighest,
+  onSurface: LIGHT.onSurface,
+  onSurfaceVariant: LIGHT.onSurfaceVariant,
+  outline: LIGHT.outline,
+  scrim: LIGHT.scrim,
+  shadow: LIGHT.shadow,
 };
 
 function parseDate(value?: Date | string): Date | null {

@@ -15,6 +15,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import { ArrowDownIcon } from "../../icons";
 
@@ -79,7 +80,7 @@ export interface ScrollHintProps {
 }
 
 /** Text fallback when the theme does not resolve the requested color. */
-const ON_SURFACE_FALLBACK = "#1c1b1f";
+const ON_SURFACE_FALLBACK = LIGHT.onSurface;
 
 /** Nominal diameters per `size` (same scale used by the other components). */
 const SIZE_PX: Record<NonNullable<ScrollHintAppearance["size"]>, number> = {
@@ -244,12 +245,12 @@ export const ScrollHintIndicator: React.FC<ScrollHintProps> = ({
       resolveThemeColorPair(theme ?? {}, appearance?.background ?? "primary-container", true),
     [theme, appearance?.background],
   );
-  const surface = resolveThemeColor(theme ?? {}, "surface") ?? "#fef7ff";
+  const surface = resolveThemeColor(theme ?? {}, "surface") ?? LIGHT.surface;
   const arrowColor = useMemo(() => {
     if (text?.color) {
       return resolveThemeColor(theme ?? {}, text.color) ?? ON_SURFACE_FALLBACK;
     }
-    return circleColors?.fg ?? "#ffffff";
+    return circleColors?.fg ?? LIGHT.onPrimary;
   }, [theme, text?.color, circleColors]);
 
   const borderColor = useMemo(() => {

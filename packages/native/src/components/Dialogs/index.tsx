@@ -18,6 +18,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor } from "../../theme/themeColors";
 import { Button, type ButtonProps } from "../Button";
 import { CloseIcon } from "../../icons";
@@ -113,11 +114,11 @@ const SIZE_MAX_WIDTH: Record<DialogsSize, number> = {
 
 // M3 fallbacks ("light" scheme) for use outside a ThemeProvider.
 const FALLBACK = {
-  primary: "#6750a4",
-  onSurface: "#1d1b20",
-  onSurfaceVariant: "#49454f",
-  surfaceContainerHigh: "#ece6f0",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onSurface: LIGHT.onSurface,
+  onSurfaceVariant: LIGHT.onSurfaceVariant,
+  surfaceContainerHigh: LIGHT.surfaceContainerHigh,
+  shadow: LIGHT.shadow,
 };
 
 const TITLE_TYPE = TYPE_SCALE["title-large"];

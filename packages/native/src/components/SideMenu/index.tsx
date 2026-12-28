@@ -18,6 +18,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import {
   resolveThemeColor,
   resolveThemeColorPair,
@@ -199,20 +200,20 @@ export const SideMenu: React.FC<SideMenuProps> = ({
   }, []);
 
   const surface = useMemo(
-    () => resolveThemeColor(theme ?? {}, "surface") ?? "#fef7ff",
+    () => resolveThemeColor(theme ?? {}, "surface") ?? LIGHT.surface,
     [theme],
   );
-  const onSurface = theme?.onSurface ?? "#1c1b1f";
-  const onSurfaceVariant = theme?.onSurfaceVariant ?? "#49454f";
+  const onSurface = theme?.onSurface ?? LIGHT.onSurface;
+  const onSurfaceVariant = theme?.onSurfaceVariant ?? LIGHT.onSurfaceVariant;
   // Disabled item label uses the outline token, matching the library's
   // disabled design.
   const disabledFg = useMemo(
-    () => resolveThemeColor(theme ?? {}, "outline") ?? "#7a757f",
+    () => resolveThemeColor(theme ?? {}, "outline") ?? LIGHT.outline,
     [theme],
   );
   const badgeText = useMemo(
     () =>
-      resolveThemeColorPair(theme ?? {}, "primary", true)?.fg ?? "#ffffff",
+      resolveThemeColorPair(theme ?? {}, "primary", true)?.fg ?? LIGHT.onPrimary,
     [theme],
   );
 
@@ -444,7 +445,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   badgeText: {
-    color: "#ffffff",
+    color: LIGHT.onPrimary,
     fontSize: 11,
     fontWeight: "600",
   },

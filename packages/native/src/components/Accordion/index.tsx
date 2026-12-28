@@ -19,6 +19,7 @@ import {
 } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import { ChevronDownIcon } from "../../icons";
 
@@ -93,13 +94,13 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
 
 /** M3 fallbacks ("light" scheme) for use outside a ThemeProvider. */
 const FALLBACK = {
-  primary: "#6750a4",
-  onPrimary: "#ffffff",
-  outlineVariant: "#CAC4CF",
-  surfaceContainer: "#F2ECF4",
-  surfaceContainerHighest: "#E0E0E0",
-  outline: "#79747E",
-  shadow: "#000000",
+  primary: LIGHT.primary,
+  onPrimary: LIGHT.onPrimary,
+  outlineVariant: LIGHT.outlineVariant,
+  surfaceContainer: LIGHT.surfaceContainer,
+  surfaceContainerHighest: LIGHT.surfaceContainerHighest,
+  outline: LIGHT.outline,
+  shadow: LIGHT.shadow,
 };
 
 /** Decorative colors shared across rows (fixed by design). */

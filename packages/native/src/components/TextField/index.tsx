@@ -13,6 +13,7 @@ import {
 import type { ColorNamesTypes, DimensionProps } from "uni-ui-core";
 
 import { useThemeOptional } from "../../theme/ThemeProvider";
+import { LIGHT } from "../../theme/lightScheme";
 import { resolveThemeColor, resolveThemeColorPair } from "../../theme/themeColors";
 import { useFormContext } from "../../contexts/FormContext";
 import { isValidEmail, isValidPhone } from "../../utils/validate";
@@ -318,13 +319,13 @@ export const TextField: React.FC<TextFieldProps> = ({
   const palette = useMemo(() => {
     const tokens = theme ?? {};
     return {
-      onSurface: resolveThemeColor(tokens, "on-surface") ?? "#1C1B1F",
-      variantFg: resolveThemeColor(tokens, "on-surface-variant") ?? "#49454F",
-      outline: resolveThemeColor(tokens, "outline") ?? "#79747E",
-      primary: resolveThemeColor(tokens, "primary") ?? "#6750A4",
-      error: resolveThemeColor(tokens, "error") ?? "#B3261E",
+      onSurface: resolveThemeColor(tokens, "on-surface") ?? LIGHT.onSurface,
+      variantFg: resolveThemeColor(tokens, "on-surface-variant") ?? LIGHT.onSurfaceVariant,
+      outline: resolveThemeColor(tokens, "outline") ?? LIGHT.outline,
+      primary: resolveThemeColor(tokens, "primary") ?? LIGHT.primary,
+      error: resolveThemeColor(tokens, "error") ?? LIGHT.error,
       surfaceContainerHighest:
-        resolveThemeColor(tokens, "surface-container-highest") ?? "#E6E0E9",
+        resolveThemeColor(tokens, "surface-container-highest") ?? LIGHT.surfaceContainerHighest,
     };
   }, [theme]);
 
@@ -337,7 +338,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   // Disabled (mirrors web rules): surface-container-highest background,
   // outline text, outline-variant border.
   const disabledPalette = {
-    outlineVariant: resolveThemeColor(theme ?? {}, "outline-variant") ?? "#CAC4D0",
+    outlineVariant: resolveThemeColor(theme ?? {}, "outline-variant") ?? LIGHT.outlineVariant,
   };
   const fieldBackground = disabled
     ? palette.surfaceContainerHighest

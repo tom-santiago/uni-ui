@@ -15,7 +15,8 @@
     }
   },
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "sync:themes": "node scripts/sync-themes-from-css.mjs"
   },
   "license": "MIT",
   "author": "Tom Santiago",
