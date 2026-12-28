@@ -334,18 +334,26 @@ export const TextField: React.FC<TextFieldProps> = ({
     () => (color ? resolveThemeColorPair(theme ?? {}, color) : null),
     [color, theme],
   );
-  const fieldBackground =
-    variant === "filled"
+  // Disabled (mirrors web rules): surface-container-highest background,
+  // outline text, outline-variant border.
+  const disabledPalette = {
+    outlineVariant: resolveThemeColor(theme ?? {}, "outline-variant") ?? "#CAC4D0",
+  };
+  const fieldBackground = disabled
+    ? palette.surfaceContainerHighest
+    : variant === "filled"
       ? (colorPair?.bg ?? palette.surfaceContainerHighest)
       : "transparent";
   // With a color pair, text/icons consume the pair's fg (like on web).
   const contentColor = colorPair ? colorPair.fg : palette.onSurface;
 
-  const borderColor = hasError
-    ? palette.error
-    : isFocused
-      ? palette.primary
-      : palette.outline;
+  const borderColor = disabled
+    ? disabledPalette.outlineVariant
+    : hasError
+      ? palette.error
+      : isFocused
+        ? palette.primary
+        : palette.outline;
 
   // ── Support slot (M3): error > character count > helper ────────────────
   const supportText = hasError
@@ -437,7 +445,6 @@ export const TextField: React.FC<TextFieldProps> = ({
     variant === "filled" && styles.field_filled,
     variant === "outlined" && styles.field_outlined,
     fieldHeight != null && { minHeight: fieldHeight },
-    disabled && styles.field_disabled,
   ];
 
   return (
@@ -470,7 +477,7 @@ export const TextField: React.FC<TextFieldProps> = ({
           style={[
             styles.input,
             {
-              color: disabled ? palette.variantFg : contentColor,
+              color: disabled ? palette.outline : contentColor,
               height: multiline ? undefined : (fieldHeight ?? 40),
               textAlignVertical: multiline ? "top" : "center",
             },
@@ -563,9 +570,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 4,
   },
-  field_disabled: {
-    opacity: 0.38,
-  },
+  // Disabled colors are resolved per field (bg/border/text) — no style entry.
   input: {
     flex: 1,
     fontSize: 16,

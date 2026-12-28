@@ -224,26 +224,18 @@
     text-align: right;
 }
 
-/* Disabled (M3): on-surface 12% background, content at 38%,
+/* Disabled (M3): surface-container-highest background, outline content,
    no state layers and no right-slot icons. */
 .variant_filled:has(input:disabled) {
-    --tf-fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
-    background: color-mix(
-        in srgb,
-        var(--md-sys-color-on-surface) 12%,
-        transparent
-    );
+    --tf-fg: var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-highest);
 }
 
 .variant_filled:has(input:disabled) .field,
 .variant_filled:has(input:disabled) .field:hover,
 .variant_filled:has(input:disabled) .field:focus-within {
     background: transparent;
-    border-bottom-color: color-mix(
-        in srgb,
-        var(--md-sys-color-on-surface) 38%,
-        transparent
-    );
+    border-bottom-color: var(--md-sys-color-outline);
     box-shadow: none;
 }
 
@@ -395,21 +387,17 @@
     text-align: right;
 }
 
-/* Disabled (M3): on-surface 12% border, content at 38%,
+/* Disabled (M3): surface-container-highest border, outline content,
    no state layers and no right-slot icons. */
 .variant_outlined:has(input:disabled) {
-    --tf-fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    --tf-fg: var(--md-sys-color-outline);
 }
 
 .variant_outlined:has(input:disabled) .field,
 .variant_outlined:has(input:disabled) .field:hover,
 .variant_outlined:has(input:disabled) .field:focus-within {
     background: transparent;
-    border-color: color-mix(
-        in srgb,
-        var(--md-sys-color-on-surface) 12%,
-        transparent
-    );
+    border-color: var(--md-sys-color-outline-variant);
     box-shadow: none;
 }
 

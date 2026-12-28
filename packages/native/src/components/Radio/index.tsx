@@ -171,21 +171,31 @@ export const Radio = React.memo(function Radio({
   const accentColor = accent ?? theme?.primary;
 
   // Border: `border` prop when given, otherwise the CSS 2px outline.
+  // Disabled: circle surface-container-highest, border outline-variant,
+  // dot surface-container-highest, label outline (mirrors web rules).
+  const disabledPalette = {
+    box: theme?.surfaceContainerHighest ?? "#E0E0E0",
+    border: theme?.outlineVariant ?? "#CAC4D0",
+    outline: theme?.outline ?? "#79747E",
+  };
   const borderWidth = border?.width ?? DEFAULT_BORDER_WIDTH;
-  const borderColor =
-    (border?.color
+  const borderColor = disabled
+    ? disabledPalette.border
+    : (border?.color
       ? theme
         ? resolveThemeColor(theme, border.color === "notFocus" ? "outline" : border.color)
         : undefined
       : undefined) ??
-    (theme?.outline ?? accentColor);
+      (theme?.outline ?? accentColor);
 
   // Text (Radio.module.css: 14px, onSurface).
-  const textColor = text?.color
-    ? (theme
-        ? resolveThemeColor(theme, TEXT_COLOR_TOKEN[text.color])
-        : undefined) ?? theme?.onSurface
-    : theme?.onSurface;
+  const textColor = disabled
+    ? (theme?.outline ?? "#79747E")
+    : text?.color
+      ? (theme
+          ? resolveThemeColor(theme, TEXT_COLOR_TOKEN[text.color])
+          : undefined) ?? theme?.onSurface
+      : theme?.onSurface;
 
   const handlePress = React.useCallback(() => {
     if (isChecked) return; // radio: selection is one-way (like the native input)
@@ -201,7 +211,6 @@ export const Radio = React.memo(function Radio({
         paddingHorizontal: 4,
         // gap={0} is valid — we only ignore `undefined`.
         gap,
-        opacity: disabled ? 0.6 : 1,
       },
       dimension
         ? {
@@ -223,9 +232,13 @@ export const Radio = React.memo(function Radio({
       width: dotSize,
       height: dotSize,
       borderRadius: dotSize / 2,
-      backgroundColor: isChecked ? accentColor : "transparent",
+      backgroundColor: disabled
+        ? disabledPalette.box
+        : isChecked
+          ? accentColor
+          : "transparent",
     }),
-    [dotSize, accentColor, isChecked],
+    [dotSize, accentColor, isChecked, disabled, disabledPalette.box],
   );
 
   return (
@@ -247,7 +260,7 @@ export const Radio = React.memo(function Radio({
           // only supports solid borders — ignored here.
           borderRadius: circleSize / 2,
           borderColor,
-          backgroundColor: "transparent",
+          backgroundColor: disabled ? disabledPalette.box : "transparent",
           alignItems: "center",
           justifyContent: "center",
         }}

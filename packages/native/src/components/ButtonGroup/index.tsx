@@ -84,6 +84,7 @@ function resolveDimension(dimension?: DimensionProps): ViewStyle {
 const FALLBACK = {
   primary: "#65558F",
   onSurface: "#1D1B20",
+  outline: "#79747E",
   outlineVariant: "#CAC4CF",
   surfaceContainer: "#F2ECF4",
   primaryContainer: "#E9DDFF",
@@ -156,11 +157,13 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
         return {
           flex: 1,
           borderWidth: selected ? BORDER_WIDTH * 2 : BORDER_WIDTH,
-          borderColor: selected
-            ? colors.accent
-            : prevSelected
+          borderColor: disabled
+            ? FALLBACK.outlineVariant
+            : selected
               ? colors.accent
-              : colors.outlineVariant,
+              : prevSelected
+                ? colors.accent
+                : colors.outlineVariant,
           // Neighbors overlap so divisors do not double the thickness.
           ...(index > 0 && { marginStart: -BORDER_WIDTH }),
           // Outer corners follow the container radius.
@@ -175,9 +178,14 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
       return {
         flex: 1,
         borderBottomWidth: selected ? 4 : BORDER_WIDTH,
-        borderBottomColor: selected ? colors.accent : colors.railColor,
+        // Disabled: underline follows the web outline-variant pattern.
+        borderBottomColor: disabled
+          ? FALLBACK.outlineVariant
+          : selected
+            ? colors.accent
+            : colors.railColor,
       };
-    }, [segmented, index, total, selected, prevSelected, colors, radius]);
+    }, [segmented, index, total, selected, prevSelected, colors, radius, disabled]);
 
     const textStyle = React.useMemo<StyleProp<TextStyle>>(() => {
       const type = TYPE_SCALE["label-large"];
@@ -186,9 +194,14 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
         lineHeight: type.lineHeight,
         letterSpacing: type.letterSpacing,
         fontWeight: (selected && !segmented ? 600 : type.fontWeight) as TextStyle["fontWeight"],
-        color: selected && segmented ? colors.selectedFg : colors.onSurface,
+        // Disabled text uses outline (mirrors web disabled rules).
+        color: disabled
+          ? FALLBACK.outline
+          : selected && segmented
+            ? colors.selectedFg
+            : colors.onSurface,
       };
-    }, [selected, segmented, colors.selectedFg, colors.onSurface]);
+    }, [selected, segmented, colors.selectedFg, colors.onSurface, disabled]);
 
     return (
       <Pressable
@@ -204,7 +217,7 @@ const ButtonGroupItem: React.FC<ButtonGroupItemProps> = React.memo(
             gap: 8,
             paddingHorizontal: 12,
             minHeight: 40 - BORDER_WIDTH * 2,
-            opacity: disabled ? 0.38 : pressed ? 0.85 : 1,
+            opacity: pressed && !disabled ? 0.85 : 1,
           },
           containerStyle,
         ]}

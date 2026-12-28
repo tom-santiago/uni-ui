@@ -148,8 +148,8 @@
     cursor: not-allowed;
 }
 .disabled .box {
-    --cb-box: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 24%, transparent);
-    --cb-border: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 40%, transparent);
+    --cb-box: var(--md-sys-color-surface-container-highest);
+    --cb-border: var(--md-sys-color-outline);
     /* --cb-mark is overridden by the state rule (checked/indeterminate),
        so the tick/check must be neutralized here too. */
     --cb-mark: transparent;
@@ -160,5 +160,5 @@
     --cb-box: transparent;
 }
 .disabled .label {
-    color: var(--md-sys-color-on-surface-variant);
+    color: var(--md-sys-color-outline);
 }

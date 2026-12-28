@@ -97,8 +97,17 @@ const FALLBACK = {
   primary: "#6750a4",
   onPrimary: "#ffffff",
   outline: "#79747e",
+  outlineVariant: "#cac4d0",
   surfaceContainerHigh: "#ece6f0",
+  surfaceContainerHighest: "#e0e0e0",
   shadow: "#000000",
+};
+
+// Disabled state palette (mirrors web Button.module.css disabled rules).
+const DISABLED = {
+  bg: "#e0e0e0", // surface-container-highest
+  fg: "#79747e", // outline
+  border: "#cac4d0", // outline-variant
 };
 
 /** Contrast pair color per variant (undefined when transparent). */
@@ -179,6 +188,10 @@ export const Button = React.memo(function Button({
 
   const containerStyle = React.useMemo<StyleProp<ViewStyle>>(() => {
     const [py, px] = getPadding(padding);
+    const disabledColors = {
+      bg: resolveThemeColor(theme ?? {}, "surface-container-highest") ?? FALLBACK.surfaceContainerHighest,
+      border: resolveThemeColor(theme ?? {}, "outline-variant") ?? FALLBACK.outlineVariant,
+    };
     return {
       flexDirection: "row",
       alignItems: "center",
@@ -186,15 +199,24 @@ export const Button = React.memo(function Button({
       borderRadius: SHAPE_RADII[padding],
       paddingVertical: py,
       paddingHorizontal: px,
-      backgroundColor: pair.transparent ? "transparent" : pair.bg,
-      ...(variant === "outlined"
+      ...(disabled
         ? {
-            borderWidth: 2,
-            borderColor:
-              resolveThemeColor(theme ?? {}, "outline") ?? FALLBACK.outline,
+            backgroundColor: disabledColors.bg,
+            ...(variant === "outlined"
+              ? { borderWidth: 2, borderColor: disabledColors.border }
+              : {}),
           }
-        : {}),
-      ...(variant === "elevated"
+        : {
+            backgroundColor: pair.transparent ? "transparent" : pair.bg,
+            ...(variant === "outlined"
+              ? {
+                  borderWidth: 2,
+                  borderColor:
+                    resolveThemeColor(theme ?? {}, "outline") ?? FALLBACK.outline,
+                }
+              : {}),
+          }),
+      ...(variant === "elevated" && !disabled
         ? getNativeShadowStyle(
             1,
             resolveThemeColor(theme ?? {}, "shadow") ?? FALLBACK.shadow,
@@ -202,7 +224,12 @@ export const Button = React.memo(function Button({
         : {}),
       ...resolveDimension(dimension),
     };
-  }, [variant, pair, theme, padding, dimension]);
+  }, [variant, pair, theme, padding, dimension, disabled]);
+
+  const disabledFg = React.useMemo(
+    () => resolveThemeColor(theme ?? {}, "outline") ?? FALLBACK.outline,
+    [theme],
+  );
 
   const textStyle = React.useMemo<StyleProp<TextStyle>>(() => {
     const type = TYPE_SCALE[TYPOGRAPHY_ROLE[padding]];
@@ -212,17 +239,18 @@ export const Button = React.memo(function Button({
       letterSpacing: type.letterSpacing,
       // Core's `fontWeight` is a number (CSS format); RN accepts the same family.
       fontWeight: type.fontWeight as TextStyle["fontWeight"],
-      color: pair.fg,
+      // Disabled text uses the outline color (mirrors web disabled rules).
+      color: disabled ? disabledFg : pair.fg,
     };
-  }, [padding, pair.fg]);
+  }, [padding, pair.fg, disabled, disabledFg]);
 
-  const iconColor = pair.fg ?? FALLBACK.onPrimary;
+  const iconColor = disabled ? disabledFg : (pair.fg ?? FALLBACK.onPrimary);
 
   return (
     <AnimatedPressable
       style={[
         containerStyle,
-        { opacity: disabled ? 0.38 : (pressValue as unknown as ViewStyle["opacity"]) },
+        { opacity: pressValue as unknown as ViewStyle["opacity"] },
         style,
       ]}
       disabled={isBusy}

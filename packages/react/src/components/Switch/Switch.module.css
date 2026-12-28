@@ -209,16 +209,8 @@
   opacity: 0.6;
 }
 .uni-switch-disabled .uni-switch-track {
-  background: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 12%,
-    transparent
-  );
-  border-color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 32%,
-    transparent
-  );
+  background: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-outline);
   box-shadow: none;
 }
 .uni-switch-disabled .uni-switch-handle {
@@ -226,13 +218,9 @@
 }
 
 .uni-switch-disabled.uni-switch-checked .uni-switch-track {
-  background: color-mix(
-    in srgb,
-    var(--switch-accent) 32%,
-    transparent
-  );
+  background: var(--md-sys-color-surface-container-highest);
   border-color: transparent;
 }
 .uni-switch-disabled .uni-switch-label {
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-outline);
 }

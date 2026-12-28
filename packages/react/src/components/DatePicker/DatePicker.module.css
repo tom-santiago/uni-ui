@@ -4,7 +4,7 @@
    - Title: label-large/medium in primary color
    - Selected day: 40dp primary circle, on-primary text
    - Today: outline primary
-   - Disabled: on-surface 38%
+   - Disabled: surface-container-highest bg + outline text
    - Scrim: token --md-sys-color-scrim @ 32%
    Uses theme tokens directly — switching the theme changes the colors.
    ============================================================ */
@@ -143,11 +143,7 @@
 }
 
 .uni-datepicker-nav:disabled {
-  color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 38%,
-    transparent
-  );
+  color: var(--md-sys-color-outline);
   cursor: not-allowed;
 }
 
@@ -281,16 +277,8 @@
 }
 
 .uni-datepicker-day-weekend:disabled {
-  background: color-mix(
-    in srgb,
-    var(--md-sys-color-primary-container) 38%,
-    transparent
-  );
-  color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 38%,
-    transparent
-  );
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-outline);
 }
 
 /* Selected day (primary circle) */
@@ -309,13 +297,9 @@
   );
 }
 
-/* Disabled day — on-surface 38% */
+/* Disabled day — outline color */
 .uni-datepicker-day:disabled {
-  color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 38%,
-    transparent
-  );
+  color: var(--md-sys-color-outline);
   cursor: not-allowed;
 }
 
@@ -437,16 +421,8 @@
   gap: 8px;
   padding: 12px 16px;
   border-radius: 8px;
-  background: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 12%,
-    transparent
-  );
-  color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 38%,
-    transparent
-  );
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-outline);
   font-size: 0.9375rem;
 }
 

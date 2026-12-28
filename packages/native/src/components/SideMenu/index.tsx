@@ -204,6 +204,12 @@ export const SideMenu: React.FC<SideMenuProps> = ({
   );
   const onSurface = theme?.onSurface ?? "#1c1b1f";
   const onSurfaceVariant = theme?.onSurfaceVariant ?? "#49454f";
+  // Disabled item label uses the outline token, matching the library's
+  // disabled design.
+  const disabledFg = useMemo(
+    () => resolveThemeColor(theme ?? {}, "outline") ?? "#7a757f",
+    [theme],
+  );
   const badgeText = useMemo(
     () =>
       resolveThemeColorPair(theme ?? {}, "primary", true)?.fg ?? "#ffffff",
@@ -268,7 +274,11 @@ export const SideMenu: React.FC<SideMenuProps> = ({
     };
 
     const bg = isActive && activePair ? activePair.bg : "transparent";
-    const fg = isActive && activePair ? activePair.fg : textColor;
+    const fg = isActive && activePair
+      ? activePair.fg
+      : item.disabled
+        ? disabledFg
+        : textColor;
 
     return (
       <RNView key={item.id}>
@@ -286,7 +296,6 @@ export const SideMenu: React.FC<SideMenuProps> = ({
             collapsed && styles.itemCollapsed,
             depth > 0 && !collapsed && { paddingLeft: 16 + depth * 20 },
             { backgroundColor: bg },
-            item.disabled && { opacity: 0.38 },
             pressed && !item.disabled && { opacity: 0.7 },
           ]}
         >

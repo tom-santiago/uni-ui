@@ -83,8 +83,10 @@ const FALLBACK = {
   secondaryContainer: "#E8DEF8",
   onSecondaryContainer: "#4A4458",
   surfaceContainerHigh: "#ECE6EE",
+  surfaceContainerHighest: "#E0E0E0",
   onSurface: "#1D1B20",
   onSurfaceVariant: "#49454E",
+  outline: "#7A757F",
   error: "#BA1A1A",
   scrim: "#000000",
   shadow: "#000000",
@@ -209,6 +211,10 @@ export function TimePicker({
       resolveThemeColor(theme, "on-secondary-container") ??
       FALLBACK.onSecondaryContainer,
     error: resolveThemeColor(theme, "error") ?? FALLBACK.error,
+    surfaceContainerHighest:
+      resolveThemeColor(theme, "surface-container-highest") ??
+      FALLBACK.surfaceContainerHighest,
+    outline: resolveThemeColor(theme, "outline") ?? FALLBACK.outline,
     shadowColor: resolveThemeColor(theme, "shadow") ?? FALLBACK.shadow,
   };
 
@@ -310,12 +316,13 @@ export function TimePicker({
           paddingHorizontal: 16,
           paddingVertical: 12,
           borderRadius: 8,
-          backgroundColor: colors.onSurface + "1F", // ~12% on-surface
-          opacity: 0.38,
+          // Disabled: use the surface-container-highest token, matching the
+          // library's disabled design.
+          backgroundColor: colors.surfaceContainerHighest,
         }}
       >
-        <ClockIcon size={16} color={colors.onSurfaceVariant} />
-        <RNText style={{ fontSize: 15, color: colors.onSurfaceVariant }}>
+        <ClockIcon size={16} color={colors.outline} />
+        <RNText style={{ fontSize: 15, color: colors.outline }}>
           {value ? value : "Select a time"}
         </RNText>
       </View>

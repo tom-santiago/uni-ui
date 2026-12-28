@@ -60,7 +60,9 @@ const FALLBACK = {
   primary: "#6750a4",
   onPrimary: "#ffffff",
   outline: "#79747e",
+  outlineVariant: "#cac4d0",
   surfaceContainerHigh: "#ece6f0",
+  surfaceContainerHighest: "#e0e0e0",
   shadow: "#000000",
 };
 
@@ -169,21 +171,25 @@ export const ButtonIcon = React.memo(function ButtonIcon({
     // Square container from the padding scale; explicit numeric
     // `dimension` overrides win (applied after, via resolveDimension).
     const side = ICON_BUTTON_SIZES[padding];
+    const disabledBg =
+      resolveThemeColor(theme ?? {}, "surface-container-highest") ??
+      FALLBACK.surfaceContainerHighest;
     return {
       alignItems: "center",
       justifyContent: "center",
       width: side,
       height: side,
       borderRadius: SHAPE_RADII[padding],
-      backgroundColor: pair.transparent ? "transparent" : pair.bg,
+      backgroundColor: disabled ? disabledBg : (pair.transparent ? "transparent" : pair.bg),
       ...(variant === "outlined"
         ? {
             borderWidth: 2,
-            borderColor:
-              resolveThemeColor(theme ?? {}, "outline") ?? FALLBACK.outline,
+            borderColor: disabled
+              ? (resolveThemeColor(theme ?? {}, "outline-variant") ?? FALLBACK.outlineVariant)
+              : (resolveThemeColor(theme ?? {}, "outline") ?? FALLBACK.outline),
           }
         : {}),
-      ...(variant === "elevated"
+      ...(variant === "elevated" && !disabled
         ? getNativeShadowStyle(
             1,
             resolveThemeColor(theme ?? {}, "shadow") ?? FALLBACK.shadow,
@@ -191,15 +197,17 @@ export const ButtonIcon = React.memo(function ButtonIcon({
         : {}),
       ...resolveDimension(dimension),
     };
-  }, [variant, pair, theme, padding, dimension]);
+  }, [variant, pair, theme, padding, dimension, disabled]);
 
-  const iconColor = pair.fg ?? FALLBACK.onPrimary;
+  const iconColor = disabled
+    ? (resolveThemeColor(theme ?? {}, "outline") ?? FALLBACK.outline)
+    : (pair.fg ?? FALLBACK.onPrimary);
 
   return (
     <AnimatedPressable
       style={[
         containerStyle,
-        { opacity: disabled ? 0.38 : (pressValue as unknown as ViewStyle["opacity"]) },
+        { opacity: pressValue as unknown as ViewStyle["opacity"] },
         style,
       ]}
       disabled={isBusy}

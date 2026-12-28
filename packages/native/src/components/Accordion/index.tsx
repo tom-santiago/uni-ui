@@ -97,6 +97,8 @@ const FALLBACK = {
   onPrimary: "#ffffff",
   outlineVariant: "#CAC4CF",
   surfaceContainer: "#F2ECF4",
+  surfaceContainerHighest: "#E0E0E0",
+  outline: "#79747E",
   shadow: "#000000",
 };
 
@@ -107,6 +109,10 @@ interface RowColors {
   headerFg: string;
   /** Divider color (outlineVariant). */
   dividerColor: string;
+  /** Disabled header background (surfaceContainerHighest). */
+  disabledBg: string;
+  /** Disabled header/icon text color (outline). */
+  disabledFg: string;
   /** Item background in the `card` variant (surfaceContainer). */
   cardBg: string;
   /** Shadow color of the `card` item. */
@@ -245,11 +251,11 @@ const AccordionItemRow: React.FC<AccordionItemRowProps> = React.memo(
         lineHeight: type.lineHeight,
         letterSpacing: type.letterSpacing,
         fontWeight: type.fontWeight as TextStyle["fontWeight"],
-        color: colors.headerFg,
+        color: disabled ? colors.disabledFg : colors.headerFg,
       };
-    }, [colors.headerFg]);
+    }, [colors.headerFg, colors.disabledFg, disabled]);
 
-    const iconColor = colors.headerFg;
+    const iconColor = disabled ? colors.disabledFg : colors.headerFg;
 
     return (
       <RNView
@@ -278,8 +284,9 @@ const AccordionItemRow: React.FC<AccordionItemRowProps> = React.memo(
             gap: 12,
             paddingVertical: card ? 18 : 16,
             paddingHorizontal: card ? 20 : 4,
-            backgroundColor: colors.headerBg,
-            opacity: disabled ? 0.38 : 1,
+            // Disabled: use the surface-container-highest token instead of opacity,
+            // matching the rest of the library's disabled design.
+            backgroundColor: disabled ? colors.disabledBg : colors.headerBg,
           }}
         >
           {item.icon != null && <RNView>{item.icon}</RNView>}
@@ -356,6 +363,12 @@ export const Accordion = React.memo(function Accordion({
       dividerColor:
         (theme ? resolveThemeColor(theme, "outline-variant") : undefined) ??
         FALLBACK.outlineVariant,
+      disabledBg:
+        (theme ? resolveThemeColor(theme, "surface-container-highest") : undefined) ??
+        FALLBACK.surfaceContainerHighest,
+      disabledFg:
+        (theme ? resolveThemeColor(theme, "outline") : undefined) ??
+        FALLBACK.outline,
       cardBg:
         (theme ? resolveThemeColor(theme, "surface-container") : undefined) ??
         FALLBACK.surfaceContainer,

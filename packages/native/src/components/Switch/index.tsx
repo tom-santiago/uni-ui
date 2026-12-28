@@ -190,14 +190,23 @@ export const Switch = React.memo(function Switch({
   const accentColor = accent ?? theme?.primary;
 
   // Track/handle colors mirroring Switch.module.css.
-  const trackOff = theme?.surfaceVariant ?? "transparent";
+  // Disabled: track surface-container-highest + border outline-variant,
+  // handle surface-container-highest, label outline (mirrors web rules).
+  const disabledPalette = {
+    track: theme?.surfaceContainerHighest ?? "#E0E0E0",
+    border: theme?.outlineVariant ?? "#CAC4D0",
+    outline: theme?.outline ?? "#79747E",
+  };
+  const trackOff = disabled ? disabledPalette.track : (theme?.surfaceVariant ?? "transparent");
   const trackBorderWidth = border?.width ?? 2;
-  const trackBorderColor = border?.color
-    ? (resolveThemeColor(theme ?? {}, border.color === "notFocus" ? "outline" : border.color) ??
-      theme?.outline)
-    : theme?.outline;
+  const trackBorderColor = disabled
+    ? disabledPalette.border
+    : border?.color
+      ? (resolveThemeColor(theme ?? {}, border.color === "notFocus" ? "outline" : border.color) ??
+        theme?.outline)
+      : theme?.outline;
   const handleOnColor = theme?.onPrimary;
-  const handleOffColor = theme?.outline;
+  const handleOffColor = disabled ? disabledPalette.track : theme?.outline;
 
   // Handle position: travel between off (16px) and on (24px).
   const translateAnim = React.useRef(new Animated.Value(0)).current;
@@ -234,7 +243,6 @@ export const Switch = React.memo(function Switch({
         paddingHorizontal: 4,
         // gap={0} is valid — we only ignore `undefined`.
         gap,
-        opacity: disabled ? 0.6 : 1,
       },
       dimension
         ? {
@@ -265,8 +273,8 @@ export const Switch = React.memo(function Switch({
           height: tokens.trackHeight,
           borderWidth: trackBorderWidth,
           borderRadius: tokens.trackHeight / 2,
-          borderColor: isChecked ? accentColor : trackBorderColor,
-          backgroundColor: isChecked ? accentColor : trackOff,
+          borderColor: isChecked && !disabled ? accentColor : trackBorderColor,
+          backgroundColor: isChecked && !disabled ? accentColor : trackOff,
           justifyContent: "center",
         }}
       >
@@ -289,8 +297,8 @@ export const Switch = React.memo(function Switch({
             fontSize: text?.size ?? 14,
             // Core uses weight numbers (CSS format); the cast only aligns the types.
             fontWeight: text?.weight as TextStyle["fontWeight"],
-            // Web CSS keeps the label in on-surface.
-            color: theme?.onSurface,
+            // Web CSS keeps the label in on-surface; disabled uses outline.
+            color: disabled ? (theme?.outline ?? "#79747E") : theme?.onSurface,
           }}
         >
           {label}

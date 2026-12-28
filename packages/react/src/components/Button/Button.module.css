@@ -161,7 +161,7 @@
   box-shadow: var(--md-sys-elevation-level2);
 }
 
-/* DISABLED — M3 spec: container on-surface 12%, label on-surface 38%,
+/* DISABLED — container surface-container-highest, label outline,
    no state layer or ripple. The component uses aria-disabled (instead of
    the disabled attribute) to keep the button focusable and announced by
    screen readers; the JS blocks interactions. The selectors also cover
@@ -170,12 +170,8 @@
 .container:disabled {
   cursor: default;
   box-shadow: none;
-  background-color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 12%,
-    transparent
-  );
-  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-outline);
 }
 
 /* No hover/focus/active feedback when disabled */
@@ -185,20 +181,12 @@
 .container:disabled:hover,
 .container:disabled:focus-visible,
 .container:disabled:active {
-  background-color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 12%,
-    transparent
-  );
+  background-color: var(--md-sys-color-surface-container-highest);
   box-shadow: none;
 }
 
 /* OUTLINED — when disabled keeps transparent background, only the border changes color */
 .container.outlined[aria-disabled="true"],
 .container.outlined:disabled {
-  border-color: color-mix(
-    in srgb,
-    var(--md-sys-color-on-surface) 12%,
-    transparent
-  );
+  border-color: var(--md-sys-color-outline-variant);
 }

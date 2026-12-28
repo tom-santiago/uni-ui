@@ -152,6 +152,7 @@ function App() {
         <View direction="row" wrap gap={16} paddingVertical={16}>
           <Button
             variant="outlined"
+            disabled
             label="Sombra bottom-8"
             padding="extra_small"
             // text={{ color: "disabled" }}
@@ -188,10 +189,23 @@ function App() {
         {/* ButtonIcon — mesmo configuração do Button, apenas o icone */}
         <View direction="row" wrap gap={16} paddingVertical={16}>
           <ButtonIcon icon={<SearchIcon />} label="Pesquisar" />
-          <ButtonIcon icon={<SearchIcon />} label="Excluir" variant="filled" color="error" />
+          <ButtonIcon
+            icon={<SearchIcon />}
+            label="Excluir"
+            variant="filled"
+            color="error"
+          />
           <ButtonIcon icon={<HomeIcon />} label="Inicio" variant="tonal" />
-          <ButtonIcon icon={<SettingsIcon />} label="Configuracoes" variant="outlined" />
-          <ButtonIcon icon={<NotificationsIcon />} label="Notificacoes" variant="elevated" />
+          <ButtonIcon
+            icon={<SettingsIcon />}
+            label="Configuracoes"
+            variant="outlined"
+          />
+          <ButtonIcon
+            icon={<NotificationsIcon />}
+            label="Notificacoes"
+            variant="elevated"
+          />
           <ButtonIcon icon={<ProfileIcon />} label="Perfil" variant="text" />
           <ButtonIcon icon={<SearchIcon />} label="Salvando" loading />
           <ButtonIcon icon={<SearchIcon />} label="Desabilitado" disabled />
@@ -524,6 +538,7 @@ function App() {
             <h3>CheckBox — Interativo</h3>
             <CheckBox
               label="Aceito os termos"
+              disabled
               checked={aceiteTermos}
               onChange={(checked) => setAceiteTermos(checked)}
               // border={{ color: "primary", style: "solid", width: 2 }}
@@ -571,6 +586,7 @@ function App() {
             <h3>Switch — Material 3</h3>
             <Switch
               label="Wi-Fi"
+              // disabled
               checked={wifiLigado}
               onChange={(v) => setWifiLigado(v)}
             />

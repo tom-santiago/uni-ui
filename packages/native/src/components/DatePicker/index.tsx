@@ -108,6 +108,7 @@ const FALLBACK = {
   primaryContainer: "#E9DDFF",
   onPrimaryContainer: "#4D3D75",
   surfaceContainerHigh: "#ECE6EE",
+  surfaceContainerHighest: "#E0E0E0",
   onSurface: "#1D1B20",
   onSurfaceVariant: "#49454E",
   outline: "#7A757F",
@@ -290,6 +291,10 @@ const DatePicker: React.FC<DatePickerProps> = ({
       primaryContainer:
         resolveThemeColor(theme, "primary-container") ??
         FALLBACK.primaryContainer,
+      surfaceContainerHighest:
+        resolveThemeColor(theme, "surface-container-highest") ??
+        FALLBACK.surfaceContainerHighest,
+      outline: resolveThemeColor(theme, "outline") ?? FALLBACK.outline,
       shadowColor: resolveThemeColor(theme, "shadow") ?? FALLBACK.shadow,
     }),
     [theme],
@@ -413,12 +418,13 @@ const DatePicker: React.FC<DatePickerProps> = ({
           paddingHorizontal: 16,
           paddingVertical: 12,
           borderRadius: 8,
-          backgroundColor: colors.onSurface + "1F", // ~12% de on-surface
-          opacity: 0.38,
+          // Disabled: use the surface-container-highest token, matching the
+          // library's disabled design.
+          backgroundColor: colors.surfaceContainerHighest,
         }}
       >
-        <CalendarIcon size={16} color={colors.onSurfaceVariant} />
-        <RNText style={{ fontSize: 15, color: colors.onSurfaceVariant }}>
+        <CalendarIcon size={16} color={colors.outline} />
+        <RNText style={{ fontSize: 15, color: colors.outline }}>
           {parsed ? formatDate(parsed) : "Select a date"}
         </RNText>
       </View>
@@ -473,10 +479,12 @@ const DatePicker: React.FC<DatePickerProps> = ({
             borderRadius: SHAPE_FULL_RADIUS,
             alignItems: "center",
             justifyContent: "center",
-            opacity: isPrevMonthDisabled ? 0.38 : 1,
           }}
         >
-          <ChevronLeftIcon size={18} color={colors.onSurfaceVariant} />
+          <ChevronLeftIcon
+            size={18}
+            color={isPrevMonthDisabled ? colors.outline : colors.onSurfaceVariant}
+          />
         </Pressable>
         <Pressable
           onPress={() => setView("months")}
@@ -509,10 +517,12 @@ const DatePicker: React.FC<DatePickerProps> = ({
             borderRadius: SHAPE_FULL_RADIUS,
             alignItems: "center",
             justifyContent: "center",
-            opacity: isNextMonthDisabled ? 0.38 : 1,
           }}
         >
-          <ChevronRightIcon size={18} color={colors.onSurfaceVariant} />
+          <ChevronRightIcon
+            size={18}
+            color={isNextMonthDisabled ? colors.outline : colors.onSurfaceVariant}
+          />
         </Pressable>
       </View>
     </View>
@@ -602,7 +612,11 @@ const DatePicker: React.FC<DatePickerProps> = ({
                           borderWidth: 1,
                           borderColor: colors.primary,
                         }),
-                      opacity: dayDisabled ? 0.38 : 1,
+                      // Disabled day: use the surface-container-highest token,
+                      // matching the library's disabled design.
+                      ...(dayDisabled && {
+                        backgroundColor: colors.surfaceContainerHighest,
+                      }),
                     }}
                   >
                     <RNText
@@ -610,7 +624,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
                         fontSize: text?.size ?? 14,
                         fontWeight: text?.weight ?? cellWeight,
                         color: dayDisabled
-                          ? colors.onSurface
+                          ? colors.outline
                           : cell.inMonth
                             ? cellColor
                             : colors.onSurface,
@@ -653,10 +667,12 @@ const DatePicker: React.FC<DatePickerProps> = ({
               borderRadius: SHAPE_FULL_RADIUS,
               alignItems: "center",
               justifyContent: "center",
-              opacity: yearRange.canPrev ? 1 : 0.38,
             }}
           >
-            <ChevronLeftIcon size={18} color={colors.onSurfaceVariant} />
+            <ChevronLeftIcon
+              size={18}
+              color={yearRange.canPrev ? colors.onSurfaceVariant : colors.outline}
+            />
           </Pressable>
           <RNText
             style={{
@@ -680,10 +696,12 @@ const DatePicker: React.FC<DatePickerProps> = ({
               borderRadius: SHAPE_FULL_RADIUS,
               alignItems: "center",
               justifyContent: "center",
-              opacity: yearRange.canNext ? 1 : 0.38,
             }}
           >
-            <ChevronRightIcon size={18} color={colors.onSurfaceVariant} />
+            <ChevronRightIcon
+              size={18}
+              color={yearRange.canNext ? colors.onSurfaceVariant : colors.outline}
+            />
           </Pressable>
         </View>
         <View

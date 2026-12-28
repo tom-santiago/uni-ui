@@ -238,6 +238,12 @@
   background: transparent;
 }
 
+/* Disabled Outlined underline follows the same pattern as Button/ButtonIcon */
+.variant_outlined .item:disabled,
+.variant_outlined .selected:disabled {
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
 /* Hover on Outlined: light background, without changing the underline */
 .variant_outlined .item:hover:not(:disabled) {
   background-color: color-mix(

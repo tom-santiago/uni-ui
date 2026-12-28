@@ -81,7 +81,9 @@ const FALLBACK = {
   onPrimary: "#ffffff",
   onSurface: "#1d1b20",
   outline: "#79747e",
+  outlineVariant: "#cac4d0",
   surfaceContainerHigh: "#ece6f0",
+  surfaceContainerHighest: "#e0e0e0",
   shadow: "#000000",
 };
 
@@ -90,9 +92,31 @@ function cardVariantStyle(
   variant: CardVariantNamesTypes,
   color: ColorNamesTypes,
   theme: object | undefined,
+  disabled = false,
 ): { container: ViewStyle; fg: string } {
   const scheme = theme ?? {};
   const onSurface = resolveThemeColor(scheme, "onSurface") ?? FALLBACK.onSurface;
+
+  // Disabled: background surface-container-highest, text outline,
+  // outlined border outline-variant (mirrors web disabled rules).
+  if (disabled) {
+    return {
+      container: {
+        backgroundColor:
+          resolveThemeColor(scheme, "surface-container-highest") ??
+          FALLBACK.surfaceContainerHighest,
+        ...(variant === "outlined"
+          ? {
+              borderWidth: 1,
+              borderColor:
+                resolveThemeColor(scheme, "outline-variant") ??
+                FALLBACK.outlineVariant,
+            }
+          : {}),
+      },
+      fg: resolveThemeColor(scheme, "outline") ?? FALLBACK.outline,
+    };
+  }
 
   if (variant === "filled" || variant === "tonal") {
     const pair = resolveThemeColorPair(scheme, color, variant === "tonal");
@@ -158,8 +182,8 @@ export const Card = React.memo(function Card({
   const interactive = Boolean(onClick) && !disabled;
 
   const { container: variantStyle, fg } = React.useMemo(
-    () => cardVariantStyle(variant, color, theme),
-    [variant, color, theme],
+    () => cardVariantStyle(variant, color, theme, disabled),
+    [variant, color, theme, disabled],
   );
 
   const containerStyle = React.useMemo<StyleProp<ViewStyle>>(() => {
@@ -169,11 +193,10 @@ export const Card = React.memo(function Card({
       borderRadius: SHAPE_RADII[padding],
       paddingVertical: py,
       paddingHorizontal: px,
-      ...(disabled ? { opacity: 0.38 } : {}),
       ...variantStyle,
       ...resolveDimension(dimension),
     };
-  }, [disabled, variantStyle, padding, dimension]);
+  }, [variantStyle, padding, dimension]);
 
   const titleStyle = React.useMemo<StyleProp<TextStyle>>(() => {
     const type = TYPE_SCALE["title-medium"];

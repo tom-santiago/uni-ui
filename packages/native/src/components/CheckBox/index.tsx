@@ -118,9 +118,16 @@ export const CheckBox = React.memo(function CheckBox({
   const accentColor = pair?.bg ?? accent ?? theme?.primary;
   const markColor = pair?.fg ?? theme?.onPrimary;
   // Unchecked: empty box with border in the accent color (same idea as CSS).
-  const borderColor = accentColor;
+  // Disabled: box surface-container-highest, border outline-variant,
+  // label outline (mirrors the web disabled rules).
+  const disabledPalette = {
+    box: theme?.surfaceContainerHighest ?? "#E0E0E0",
+    border: theme?.outlineVariant ?? "#CAC4D0",
+    outline: theme?.outline ?? "#79747E",
+  };
+  const borderColor = disabled ? disabledPalette.border : accentColor;
   const labelColor = disabled
-    ? (theme?.onSurfaceVariant ?? theme?.onSurface)
+    ? disabledPalette.outline
     : theme?.onSurface;
 
   const handlePress = React.useCallback(() => {
@@ -138,7 +145,6 @@ export const CheckBox = React.memo(function CheckBox({
         paddingHorizontal: H_PADDING,
         // gap={0} is valid — we only ignore `undefined`.
         gap,
-        opacity: disabled ? 0.6 : 1,
       },
       dimension
         ? {
@@ -175,7 +181,11 @@ export const CheckBox = React.memo(function CheckBox({
           borderWidth: BORDER_WIDTH,
           borderRadius: BORDER_RADIUS,
           borderColor: filled ? accentColor : borderColor,
-          backgroundColor: filled ? accentColor : "transparent",
+          backgroundColor: disabled
+            ? disabledPalette.box
+            : filled
+              ? accentColor
+              : "transparent",
           alignItems: "center",
           justifyContent: "center",
         }}
